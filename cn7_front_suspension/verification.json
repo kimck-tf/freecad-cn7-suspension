@@ -1,0 +1,233 @@
+{
+ "freecad": "1.0.2",
+ "objects": 187,
+ "solids": 203,
+ "closure_37_poses": {
+  "joint_err": 6.618353735458992e-13,
+  "tierod_len_dev": 2.8421709430404007e-13,
+  "slink_len_dev": 4.547473508864641e-13,
+  "mesh_common": 0.0,
+  "mesh_gap_min": 0.03529290226632199,
+  "rack_pinion_dev": 0.0,
+  "steer_vs_solver": 2.1316282072803006e-14
+ },
+ "spec_check": {
+  "track_front_mm": [
+   1579.0,
+   1579.0
+  ],
+  "camber_deg": [
+   -0.5,
+   -0.5
+  ],
+  "toe_in_total_deg": [
+   0.1,
+   0.1
+  ],
+  "caster_deg": [
+   4.55,
+   4.55
+  ],
+  "kingpin_deg": [
+   14.5,
+   14.5
+  ],
+  "rack_stroke_mm": [
+   154.0,
+   154.0
+  ],
+  "inner_deg": [
+   39.685,
+   39.7
+  ],
+  "outer_deg": [
+   32.694,
+   32.7
+  ],
+  "turns_lock_to_lock": [
+   2.48,
+   2.48
+  ],
+  "overall_ratio_360": [
+   12.902,
+   12.9
+  ],
+  "min_turning_radius_mm": [
+   5411.3,
+   5401.0
+  ]
+ },
+ "turning": {
+  "r_center": 3757.92,
+  "r_outer_wheel": 5298.81,
+  "r_curb": 5411.31,
+  "r_simple": 5035.65,
+  "ackermann_pct": 53.96
+ },
+ "at_lock": {
+  "sw_deg": 446.4,
+  "solver_rack_s": 77.0,
+  "rack_y": 77.0,
+  "pinion_deg": 86.4,
+  "steer_RH": 32.6938,
+  "camber_RH": -0.6074,
+  "tierod_len_RH": 369.0941,
+  "slink_len_RH": 240.3196,
+  "steer_LH": 39.6851,
+  "camber_LH": 5.8731,
+  "tierod_len_LH": 369.0941,
+  "slink_len_LH": 240.3196,
+  "mesh_common_mm3": 0.0,
+  "mesh_min_gap": 0.0364
+ },
+ "interference_9_poses": {
+  "-446.4": {
+   "pairs_checked": 105,
+   "hits": []
+  },
+  "-334.8": {
+   "pairs_checked": 103,
+   "hits": []
+  },
+  "-223.2": {
+   "pairs_checked": 97,
+   "hits": []
+  },
+  "-111.6": {
+   "pairs_checked": 96,
+   "hits": []
+  },
+  "0.0": {
+   "pairs_checked": 97,
+   "hits": []
+  },
+  "111.6": {
+   "pairs_checked": 96,
+   "hits": []
+  },
+  "223.2": {
+   "pairs_checked": 97,
+   "hits": []
+  },
+  "334.8": {
+   "pairs_checked": 103,
+   "hits": []
+  },
+  "446.4": {
+   "pairs_checked": 105,
+   "hits": []
+  }
+ },
+ "min_clearance_mm_and_sw_deg": {
+  "Tire_RH ~ LowerArm_RH": [
+   24.75,
+   -446.4
+  ],
+  "Tire_RH ~ TieRodAssy_RH": [
+   20.99,
+   -446.4
+  ],
+  "Tire_RH ~ StabBarTube_RH": [
+   28.2,
+   -446.4
+  ],
+  "Tire_RH ~ StabLinkRod_RH": [
+   69.04,
+   -446.4
+  ],
+  "Tire_RH ~ Subframe": [
+   69.3,
+   -446.4
+  ],
+  "Tire_RH ~ RackBar": [
+   214.75,
+   -446.4
+  ],
+  "Wheel_RH ~ LowerArm_RH": [
+   39.33,
+   -446.4
+  ],
+  "Wheel_RH ~ TieRodAssy_RH": [
+   13.13,
+   -446.4
+  ],
+  "Wheel_RH ~ StabBarTube_RH": [
+   39.02,
+   -446.4
+  ],
+  "Wheel_RH ~ StabLinkRod_RH": [
+   77.73,
+   -446.4
+  ],
+  "Wheel_RH ~ Subframe": [
+   148.83,
+   -446.4
+  ],
+  "Wheel_RH ~ RackBar": [
+   257.66,
+   -446.4
+  ],
+  "KnuckleCasting_RH ~ LowerArm_RH": [
+   8.76,
+   -446.4
+  ],
+  "BrakeDisc_RH ~ LowerArm_RH": [
+   9.98,
+   -446.4
+  ],
+  "KnuckleCasting_RH ~ TieRodAssy_RH": [
+   5.94,
+   -446.4
+  ],
+  "TieRodAssy_RH ~ StabBarTube_RH": [
+   22.55,
+   223.2
+  ],
+  "TieRodAssy_RH ~ LowerArm_RH": [
+   8.98,
+   -446.4
+  ],
+  "TieRodAssy_RH ~ Subframe": [
+   24.49,
+   -446.4
+  ],
+  "StabBarTube_RH ~ LowerArm_RH": [
+   24.98,
+   -111.6
+  ],
+  "StabBarTube_RH ~ RackBar": [
+   14.8,
+   446.4
+  ],
+  "StabLinkRod_RH ~ StrutBody_RH": [
+   5.89,
+   -446.4
+  ],
+  "UpperSeat_RH ~ TopMountRubber_RH": [
+   3.52,
+   -446.4
+  ],
+  "PistonRod_RH ~ TopMountRubber_RH": [
+   2.29,
+   -446.4
+  ],
+  "StrutBody_RH ~ Tire_RH": [
+   15.48,
+   446.4
+  ],
+  "RackBar ~ RackHousing": [
+   1.0,
+   -446.4
+  ]
+ },
+ "ball_joint_swing_max_deg": {
+  "otr": 11.23,
+  "itr": 11.1,
+  "slink_top": 25.9,
+  "slink_bot": 20.54
+ },
+ "universal_joint_angle_deg": {
+  "upper": 29.47,
+  "lower": 16.53
+ }
+}

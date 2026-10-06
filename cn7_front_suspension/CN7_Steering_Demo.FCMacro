@@ -1,0 +1,16 @@
+# -*- coding: utf-8 -*-
+# CN7 전륜 서스펜션 조향 데모: FreeCAD 메뉴 [매크로 > 매크로...] 에서 이 파일을 실행한다.
+# 같은 폴더의 CN7_FrontSuspension.FCStd 를 열고(이미 열려 있으면 그대로) 조향 슬라이더 패널을 띄운다.
+import os
+import sys
+import FreeCAD as App
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import cn7_steer
+
+if cn7_steer.DOC_NAME not in App.listDocuments():
+    App.openDocument(os.path.join(HERE, cn7_steer.DOC_NAME + '.FCStd'))
+App.setActiveDocument(cn7_steer.DOC_NAME)
+cn7_steer.show_panel()

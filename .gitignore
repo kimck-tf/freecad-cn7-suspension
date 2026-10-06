@@ -1,0 +1,9 @@
+# 상위 프로젝트(neka-nat/freecad-mcp) 클론: 자체 .git 을 가진 별도 저장소
+freecad-mcp/
+
+# 내려받은 제3자 참고 자료(정비 매뉴얼 그림, 제원 PDF)
+cn7_front_suspension/refs/
+
+__pycache__/
+*.FCBak
+*.stackdump
