@@ -1,0 +1,12 @@
+{
+ "source": "to/runs/h5_w1_vf18",
+ "h": 5.0,
+ "offset": 0.0,
+ "hs": 1.0,
+ "volume": 466337.41494037164,
+ "mass_kg": 3.3109956460766385,
+ "watertight": true,
+ "faces": 355290,
+ "volume_base_cad": 666336.9855179285,
+ "volume_ratio": 0.699852214533609
+}

@@ -1,0 +1,55 @@
+{
+ "d": 12.0,
+ "c": 5.0,
+ "hf": 1.5,
+ "n_pose": 37,
+ "V_knuckle": 667136.25,
+ "V_design": 1445029.875,
+ "V_nondesign": 223330.5,
+ "design_stl": {
+  "watertight": true,
+  "volume": 1439582.663704168,
+  "bounds": [
+   [
+    -135.27349853515625,
+    -812.3548583984375,
+    189.5409814119339
+   ],
+   [
+    161.7240982055664,
+    -674.9163856506348,
+    487.6127166748047
+   ]
+  ]
+ },
+ "nondesign_stl": {
+  "watertight": true,
+  "volume": 219991.59901492298,
+  "parts": 6
+ },
+ "blocked": {
+  "Subframe": 0,
+  "SubframeBushes": 0,
+  "SubframeBolts": 0,
+  "LowerArm_LH": 432,
+  "LowerArmBush_LH": 0,
+  "DustShield_LH": 14563,
+  "LowerBallStud_LH": 4562,
+  "TieRodEndStud_LH": 5691,
+  "BallJointBoots_LH": 5703,
+  "Hub_LH": 30464,
+  "HubBearing_LH": 46065,
+  "HubBearingBolts_LH": 12927,
+  "BrakeDisc_LH": 165,
+  "Caliper_LH": 9623,
+  "CaliperCarrier_LH": 11719,
+  "BrakePads_LH": 294,
+  "StrutBody_LH": 44503,
+  "StrutBolts_LH": 5265,
+  "Wheel_LH": 0,
+  "TieRodAssy_LH": 1545,
+  "StabBarTube_LH": 0,
+  "LinkStudBottom_LH": 0,
+  "StabLinkRod_LH": 0
+ }
+}

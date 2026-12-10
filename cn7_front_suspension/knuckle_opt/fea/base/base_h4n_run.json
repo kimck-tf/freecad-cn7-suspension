@@ -1,0 +1,61 @@
+{
+  "version": "3.0.0",
+  "startTime": "2026-12-09T00:39:07.3722223+09:00",
+  "endTime": "2026-12-09T00:41:02.2286226+09:00",
+  "durationSeconds": 114.85640029999999,
+  "exitCode": 0,
+  "exitStatus": "Ok",
+  "error": null,
+  "invocation": {
+    "arguments": "-f C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/geom/knuckle_base.step -u MM_TON_S_C --script C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/scripts/ppm_knuckle_model.py --scriptArgs 4 1 base_h4n  nodes -g No -x Yes -w C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/fea/base --report C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/fea/base/base_h4n_run.json --timeout 3600",
+    "workDirectory": "C:\\_PYTHON\\0_CK_Project\\20. FreeCad_MCP\\cn7_front_suspension\\knuckle_opt\\fea\\base",
+    "file": "C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/geom/knuckle_base.step",
+    "script": "C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/scripts/ppm_knuckle_model.py",
+    "scriptArguments": "4 1 base_h4n  nodes",
+    "save": null,
+    "journal": null,
+    "regenerationFile": null,
+    "parameters": null,
+    "parametersExport": null,
+    "unitSystem": "MM_TON_S_C",
+    "rpc": "Off",
+    "showGui": "No",
+    "overwrite": "No",
+    "onPrompt": "Fail",
+    "timeoutSeconds": 3600,
+    "settingsFile": null,
+    "settingsSaved": false
+  },
+  "commands": [
+    {
+      "name": "Clear",
+      "seconds": 0.0524622
+    },
+    {
+      "name": "Set new model properties",
+      "seconds": 0.0084719
+    },
+    {
+      "name": "Import file",
+      "seconds": 1.4306522
+    },
+    {
+      "name": "Run Python script",
+      "seconds": 110.2445327
+    }
+  ],
+  "messages": [],
+  "prompts": [],
+  "jobs": [
+    {
+      "name": "base_h4n",
+      "status": "OK",
+      "inputFile": "C:\\_PYTHON\\0_CK_Project\\20. FreeCad_MCP\\cn7_front_suspension\\knuckle_opt\\fea\\base\\base_h4n.inp",
+      "resultFile": "C:\\_PYTHON\\0_CK_Project\\20. FreeCad_MCP\\cn7_front_suspension\\knuckle_opt\\fea\\base\\base_h4n.frd"
+    }
+  ],
+  "artifacts": [
+    "C:\\_PYTHON\\0_CK_Project\\20. FreeCad_MCP\\cn7_front_suspension\\knuckle_opt\\fea\\base\\base_h4n.inp",
+    "C:\\_PYTHON\\0_CK_Project\\20. FreeCad_MCP\\cn7_front_suspension\\knuckle_opt\\fea\\base\\base_h4n.frd"
+  ]
+}

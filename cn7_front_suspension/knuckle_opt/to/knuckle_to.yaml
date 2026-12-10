@@ -1,0 +1,14 @@
+KNUCKLE:
+  material: {E: 169000.0, nu: 0.275, rho: 7.1e-09}
+  targets: {volfrac: 0.3}
+  run:
+    h: 5.0
+    rmin: 1.6
+    penal: 3.0
+    move: 0.2
+    max_iter: 100
+    tol: 0.01
+    pnorm: 8.0
+    backend: cudss
+    projection: {eta: 0.5, beta0: 1.0, beta_max: 16.0, beta_factor: 2.0, stage_iter: 30,
+      max_iter: 160}

@@ -1,0 +1,101 @@
+name: cn7_knuckle_lh
+units: {length: mm, force: N, moment: N.mm, stress: MPa, mass: tonne, time: s}
+grid: {h: 5.0, origin: auto, margin: 1}
+geometry:
+  design: design_space.stl
+  nondesign: [nondesign.stl]
+  keepout: []
+material: {E: 169000.0, nu: 0.275, rho: 7.1e-09}
+supports:
+- id: HB1
+  type: cylinder
+  center: [34.657, -776.61, 334.56]
+  axis: y
+  r: 11.0
+  length: [-802.609, -750.611]
+  dof: xyz
+- id: HB2
+  type: cylinder
+  center: [34.657, -777.215, 265.266]
+  axis: y
+  r: 11.0
+  length: [-803.214, -751.216]
+  dof: xyz
+- id: HB3
+  type: cylinder
+  center: [-34.64, -777.154, 265.266]
+  axis: y
+  r: 11.0
+  length: [-803.153, -751.155]
+  dof: xyz
+- id: HB4
+  type: cylinder
+  center: [-34.639, -776.55, 334.56]
+  axis: y
+  r: 11.0
+  length: [-802.549, -750.551]
+  dof: xyz
+- id: HFACE
+  type: cylinder
+  center: [-0.014, -802.881, 300.14]
+  axis: y
+  r: 54.0
+  length: [-803.381, -798.881]
+  dof: xyz
+reference_points:
+- id: S1
+  coord: [7.495, -705.721, 402.569]
+  attach:
+    type: cylinder
+    center: [7.495, -705.721, 402.569]
+    axis: x
+    r: 11.5
+    length: [-7.45, 22.44]
+  weights: uniform
+- id: S2
+  coord: [11.552, -696.274, 453.543]
+  attach:
+    type: cylinder
+    center: [11.552, -696.274, 453.543]
+    axis: x
+    r: 11.5
+    length: [-3.393, 26.497]
+  weights: uniform
+- id: LBJ
+  coord: [-9.947, -754.242, 175.0]
+  attach:
+    type: cylinder
+    center: [-6.414, -742.758, 219.403]
+    axis: z
+    r: 10.0
+    length: [209.854, 228.952]
+  weights: uniform
+- id: TRE
+  coord: [131.1, -720.5, 227.0]
+  attach:
+    type: cylinder
+    center: [131.1, -720.5, 257.0]
+    axis: z
+    r: 11.0
+    length: [249.0, 265.0]
+  weights: uniform
+- id: CAL_U
+  coord: [-76.141, -758.06, 386.417]
+  attach:
+    type: cylinder
+    center: [-76.141, -758.06, 386.417]
+    axis: y
+    r: 11.0
+    length: [-761.06, -755.06]
+  weights: uniform
+- id: CAL_L
+  coord: [-109.268, -759.11, 262.783]
+  attach:
+    type: cylinder
+    center: [-109.268, -759.11, 262.783]
+    axis: y
+    r: 11.0
+    length: [-762.11, -756.111]
+  weights: uniform
+loads: cases.csv
+constraints: {}

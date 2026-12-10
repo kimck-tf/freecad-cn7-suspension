@@ -1,0 +1,61 @@
+{
+  "version": "3.0.0",
+  "startTime": "2026-12-09T22:10:39.2887034+09:00",
+  "endTime": "2026-12-09T22:15:59.3771870+09:00",
+  "durationSeconds": 320.08848359999996,
+  "exitCode": 0,
+  "exitStatus": "Ok",
+  "error": null,
+  "invocation": {
+    "arguments": "-f C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/fea/pipe/h25w2_vf19_s/h25w2_vf19_s_mesh.inp -u MM_TON_S_C --script C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/scripts/ppm_knuckle_model.py --scriptArgs 4 1 h25w2_vf19_s field nodes -g No -x Yes -w C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/fea/pipe/h25w2_vf19_s --report C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/fea/pipe/h25w2_vf19_s/h25w2_vf19_s_run.json --timeout 3600",
+    "workDirectory": "C:\\_PYTHON\\0_CK_Project\\20. FreeCad_MCP\\cn7_front_suspension\\knuckle_opt\\fea\\pipe\\h25w2_vf19_s",
+    "file": "C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/fea/pipe/h25w2_vf19_s/h25w2_vf19_s_mesh.inp",
+    "script": "C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/scripts/ppm_knuckle_model.py",
+    "scriptArguments": "4 1 h25w2_vf19_s field nodes",
+    "save": null,
+    "journal": null,
+    "regenerationFile": null,
+    "parameters": null,
+    "parametersExport": null,
+    "unitSystem": "MM_TON_S_C",
+    "rpc": "Off",
+    "showGui": "No",
+    "overwrite": "No",
+    "onPrompt": "Fail",
+    "timeoutSeconds": 3600,
+    "settingsFile": null,
+    "settingsSaved": false
+  },
+  "commands": [
+    {
+      "name": "Clear",
+      "seconds": 0.0202502
+    },
+    {
+      "name": "Set new model properties",
+      "seconds": 0.007801
+    },
+    {
+      "name": "Import file",
+      "seconds": 2.9745641999999997
+    },
+    {
+      "name": "Run Python script",
+      "seconds": 313.2963009
+    }
+  ],
+  "messages": [],
+  "prompts": [],
+  "jobs": [
+    {
+      "name": "h25w2_vf19_s",
+      "status": "OK",
+      "inputFile": "C:\\_PYTHON\\0_CK_Project\\20. FreeCad_MCP\\cn7_front_suspension\\knuckle_opt\\fea\\pipe\\h25w2_vf19_s\\h25w2_vf19_s.inp",
+      "resultFile": "C:\\_PYTHON\\0_CK_Project\\20. FreeCad_MCP\\cn7_front_suspension\\knuckle_opt\\fea\\pipe\\h25w2_vf19_s\\h25w2_vf19_s.frd"
+    }
+  ],
+  "artifacts": [
+    "C:\\_PYTHON\\0_CK_Project\\20. FreeCad_MCP\\cn7_front_suspension\\knuckle_opt\\fea\\pipe\\h25w2_vf19_s\\h25w2_vf19_s.inp",
+    "C:\\_PYTHON\\0_CK_Project\\20. FreeCad_MCP\\cn7_front_suspension\\knuckle_opt\\fea\\pipe\\h25w2_vf19_s\\h25w2_vf19_s.frd"
+  ]
+}

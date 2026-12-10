@@ -1,0 +1,103 @@
+
+----------Parameters----------
+File name: C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/geom/knuckle_base_sdf_mmg.stl
+Show GUI: No
+Script file name: C:\Users\zenith\AppData\Local\Temp\ppm_gmsh_test.py
+Unit system: MM_TON_S_C
+Work directory: C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/fea/test_gmsh
+Exit after regeneration : Yes
+
+Set new model properties: Model space: 3D, Unit system: mm, ton, s, °C
+Import file: C:\_PYTHON\0_CK_Project\20. FreeCad_MCP\cn7_front_suspension\knuckle_opt\geom\knuckle_base_sdf_mmg.stl
+Starting script: C:\Users\zenith\AppData\Local\Temp\ppm_gmsh_test.py
+Run Python script: Embedded script
+Add mesh setup item: MP-1
+Add mesh setup item: TG-1
+Create mesh: Solid_part-1
+
+Running command: C:\Users\zenith\AppData\Local\Programs\PrePoMax v3.0.0\lib\GmshCaller.exe gmshData Mesh
+Info: Reading 'C:\_PYTHON\0_CK_Project\20. FreeCad_MCP\cn7_front_suspension\knuckle_opt\fea\test_gmsh\MeshBatch_0001\0000\geometry.stl'...
+
+Info: 59376 facets in solid 0 part
+Info: Done reading 'C:\_PYTHON\0_CK_Project\20. FreeCad_MCP\cn7_front_suspension\knuckle_opt\fea\test_gmsh\MeshBatch_0001\0000\geometry.stl'
+Info: Removing duplicate mesh nodes...
+Info: Found 0 duplicate nodes 
+Info: No duplicate nodes found
+Info: Classifying surfaces (angle: 30)...
+Info: Splitting triangulations to make them parametrizable:
+Info:  - Level 0 partition with 59376 triangles split in 2 parts because poincare characteristic 2 is not 0
+Info:  - Level 1 partition with 29730 triangles split in 2 parts because poincare characteristic 12 is not 0
+Info:  - Level 2 partition with 14882 triangles split in 2 parts because poincare characteristic 8 is not 0
+Info:  - Level 3 partition with 7518 triangles split in 2 parts because poincare characteristic 8 is not 0
+Info:  - Level 4 partition with 3722 triangles split in 2 parts because poincare characteristic 4 is not 0
+Info:  - Level 5 partition with 1888 triangles split in 2 parts because poincare characteristic 4 is not 0
+Info:  - Level 4 partition with 3796 triangles split in 2 parts because poincare characteristic 4 is not 0
+Info:  - Level 5 partition with 1899 triangles split in 2 parts because poincare characteristic 4 is not 0
+Info:  - Level 6 partition with 936 triangles split in 2 parts because parametrized triangles are too small (1.58289e-20)
+Info:  - Level 7 partition with 459 triangles split in 2 parts because parametrized triangles are too small (1.49028e-11)
+Info:  - Level 3 partition with 7364 triangles split in 2 parts because parametrized triangles are too small (3.46961e-09)
+Info:  - Level 4 partition with 3745 triangles split in 2 parts because parametrized triangles are too small (3.88221e-12)
+Info:  - Level 2 partition with 14848 triangles split in 2 parts because poincare characteristic 4 is not 0
+Info:  - Level 3 partition with 7420 triangles split in 2 parts because parametrized triangles are too small (7.93454e-09)
+Info:  - Level 3 partition with 7428 triangles split in 2 parts because poincare characteristic 4 is not 0
+Info:  - Level 4 partition with 3706 triangles split in 2 parts because parametrized triangles are too small (7.23473e-09)
+Info:  - Level 4 partition with 3722 triangles split in 2 parts because poincare characteristic 4 is not 0
+Info:  - Level 5 partition with 1898 triangles split in 2 parts because poincare characteristic 4 is not 0
+Info:  - Level 6 partition with 930 triangles split in 2 parts because parametrized triangles are too small (1.64306e-12)
+Info:  - Level 1 partition with 29646 triangles split in 2 parts because poincare characteristic 8 is not 0
+Info:  - Level 2 partition with 14807 triangles split in 2 parts because poincare characteristic 4 is not 0
+
+Info:  - Level 3 partition with 7356 triangles split in 2 parts because poincare characteristic 4 is not 0
+Info:  - Level 4 partition with 3660 triangles split in 2 parts because poincare characteristic 4 is not 0
+Info:  - Level 5 partition with 1844 triangles split in 2 parts because poincare characteristic 4 is not 0
+Info:  - Level 6 partition with 904 triangles split in 2 parts because poincare characteristic 4 is not 0
+Info:  - Level 7 partition with 459 triangles split in 2 parts because poincare characteristic 4 is not 0
+Info:  - Level 8 partition with 225 triangles split in 2 parts because poincare characteristic 4 is not 0
+Info:  - Level 9 partition with 111 triangles split in 2 parts because parametrized triangles are too small (1.92766e-12)
+Info:  - Level 10 partition with 55 triangles split in 2 parts because parametrized triangles are too small (3.9663e-11)
+Info:  - Level 11 partition with 28 triangles split in 2 parts because parametrized triangles are too small (1.51309e-11)
+Info:  - Level 2 partition with 14839 triangles split in 2 parts because poincare characteristic 4 is not 0
+Info:  - Level 3 partition with 7388 triangles split in 2 parts because poincare characteristic 4 is not 0
+Info:  - Level 4 partition with 3657 triangles split in 2 parts because poincare characteristic 4 is not 0
+Info:  - Level 3 partition with 7451 triangles split in 2 parts because parametrized triangles are too small (8.94483e-09)
+Info:  - Level 4 partition with 3732 triangles split in 2 parts because parametrized triangles are too small (2.16058e-09)
+Info: Found 398 model surfaces
+Info: Found 816 model curves
+Info: Done classifying surfaces (Wall 1.55478s, CPU 1.5s)
+Info: Creating geometry of discrete curves...
+Info: Done creating geometry of discrete curves (Wall 0.0006472s, CPU 0s)
+Info: Creating geometry of discrete surfaces...
+Progress: Creating geometry
+Error: Wrong topology of boundary mesh for parametrization
+
+외부 구성 요소에서 예외를 Throw했습니다.
+
+Elapsed time [s]: 1.9804982
+
+Batch meshing performance [s]
+  Generation: 2.301
+  Validation/parsing: 0.000
+  Bulk removal: 0.000
+  Import: 0.000
+  Adjacency rebuild: 0.000
+  Drawing: 0.000
+  Finalization: 0.000
+  Total: 2.306
+
+Solid_part-1: Mesh generation failed.
+History serialization [s]: 0.000
+part Solid_part-1 mesh_type Tetrahedral is_cad False
+gmsh item accepted
+
+----------Error---------------
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+  File "C:\Users\zenith\AppData\Local\Temp\ppm_gmsh_test.py", line 12, in <module>
+    res = pmx.model.mesh.generate(g.name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 26, in call
+PythonAPIException: No part was meshed. Solid_part-1: Mesh generation failed.
+The script failed, and it was recorded in the command history with the changes it made before the error. Regenerate runs it to the same error.
+----------Finished------------
+Process finished with errors.
+

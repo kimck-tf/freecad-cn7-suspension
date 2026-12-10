@@ -1,0 +1,23 @@
+{
+ "source_run": "to/runs/h25_r5_vf23",
+ "measured": "fea/pipe/h25_vf23/h25_vf23_stiffness.json",
+ "baseline": "C:\\_PYTHON\\0_CK_Project\\20. FreeCad_MCP\\cn7_front_suspension\\knuckle_opt\\fea\\pipe\\base\\base_stiffness.json",
+ "margin": 1.04,
+ "f": {
+  "STRUT_X": 0.9189274182512727,
+  "STRUT_Y": 0.9673244620379401,
+  "STRUT_Z": 0.941893187248209,
+  "LBJ_X": 0.9297598015404062,
+  "LBJ_Y": 0.970154786663811,
+  "LBJ_Z": 0.9356642184187844,
+  "TRE_X": 0.9781105517091022,
+  "TRE_Y": 1.033949875737123,
+  "TRE_Z": 0.9756853295189097,
+  "CAL_U_X": 0.9818941551725346,
+  "CAL_U_Y": 0.9798286380865562,
+  "CAL_U_Z": 0.9849123998315246,
+  "CAL_L_X": 1.1300465965272677,
+  "CAL_L_Y": 1.0459656904855426,
+  "CAL_L_Z": 1.2904900379925668
+ }
+}

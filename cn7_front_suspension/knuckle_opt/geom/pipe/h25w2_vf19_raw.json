@@ -1,0 +1,12 @@
+{
+ "source": "to/runs/h25w2_vf19",
+ "h": 2.5,
+ "offset": 0.0,
+ "hs": 1.0,
+ "volume": 483264.8555265142,
+ "mass_kg": 3.4311804742382503,
+ "watertight": true,
+ "faces": 332416,
+ "volume_base_cad": 666336.9855179285,
+ "volume_ratio": 0.7252559381059772
+}

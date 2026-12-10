@@ -1,0 +1,23 @@
+{
+ "source_run": "to/runs/h5_w1_vf19",
+ "measured": "fea/pipe/w1_vf19/w1_vf19_stiffness.json",
+ "baseline": "C:\\_PYTHON\\0_CK_Project\\20. FreeCad_MCP\\cn7_front_suspension\\knuckle_opt\\fea\\pipe\\base\\base_stiffness.json",
+ "margin": 1.02,
+ "f": {
+  "STRUT_X": 1.02,
+  "STRUT_Y": 1.02,
+  "STRUT_Z": 1.02,
+  "LBJ_X": 1.0462602000977776,
+  "LBJ_Y": 1.0446750605448896,
+  "LBJ_Z": 1.02,
+  "TRE_X": 1.0918673273269532,
+  "TRE_Y": 1.1621614833081808,
+  "TRE_Z": 1.0653956473091666,
+  "CAL_U_X": 1.2465028071288287,
+  "CAL_U_Y": 1.183664562183072,
+  "CAL_U_Z": 1.1588032268443482,
+  "CAL_L_X": 1.5672050091070897,
+  "CAL_L_Y": 1.2227131771143633,
+  "CAL_L_Z": 1.512223151978201
+ }
+}

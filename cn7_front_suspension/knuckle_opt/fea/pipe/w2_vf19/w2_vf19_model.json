@@ -1,0 +1,38 @@
+{
+ "faces": null,
+ "n_set_nodes": {
+  "HUB_FIX": 18394,
+  "STRUT": 3027,
+  "LBJ": 1378,
+  "TRE": 2855,
+  "CAL_U": 1604,
+  "CAL_L": 2153
+ },
+ "nodes": 340809,
+ "elements": 195713,
+ "cases": [
+  "STRUT_X",
+  "STRUT_Y",
+  "STRUT_Z",
+  "LBJ_X",
+  "LBJ_Y",
+  "LBJ_Z",
+  "TRE_X",
+  "TRE_Y",
+  "TRE_Z",
+  "CAL_U_X",
+  "CAL_U_Y",
+  "CAL_U_Z",
+  "CAL_L_X",
+  "CAL_L_Y",
+  "CAL_L_Z",
+  "STRUT_RX",
+  "STRUT_RY",
+  "STRUT_RZ"
+ ],
+ "hmax": 4.0,
+ "hmin": 1.0,
+ "volume_cad": 666336.9855179285,
+ "job": "w2_vf19",
+ "work_dir": "C:\\_PYTHON\\0_CK_Project\\20. FreeCad_MCP\\cn7_front_suspension\\knuckle_opt\\fea\\pipe\\w2_vf19"
+}

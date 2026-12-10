@@ -1,0 +1,24 @@
+{
+ "source": "C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/geom/pipe/w1_vf20_mmg.stl",
+ "facets": 51178,
+ "valid": true,
+ "volume": 463825.3414433436,
+ "mass_kg": 3.2931599242477394,
+ "removed_by_machining": 24977.194408524723,
+ "faces": 41065,
+ "face_kinds": {
+  "Plane": 40998,
+  "BSplineSurface": 28,
+  "Cylinder": 36,
+  "Cone": 3
+ },
+ "n_solids": 1,
+ "bbox": [
+  -123.9259262084961,
+  -803.359051574114,
+  203.1783869452972,
+  145.69419860839844,
+  -680.0167236328125,
+  475.4408264160156
+ ]
+}

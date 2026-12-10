@@ -1,0 +1,51 @@
+{
+  "version": "3.0.0",
+  "startTime": "2026-12-08T23:53:10.4022595+09:00",
+  "endTime": "2026-12-08T23:54:01.1135820+09:00",
+  "durationSeconds": 50.711322499999994,
+  "exitCode": 3,
+  "exitStatus": "ScriptError",
+  "error": "Traceback (most recent call last):\n  File \"<string>\", line 2, in <module>\n  File \"C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/scripts/ppm_knuckle_model.py\", line 223, in <module>\n    _info = build(os.path.join(_d, 'points.json'), float(sys.argv[1]), float(sys.argv[2]), _wd, sys.argv[3],\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/scripts/ppm_knuckle_model.py\", line 157, in build\n    failed = {n: why for n, why in pmx.model.mesh.generate(gpart.name).items() if why}\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 26, in call\nPythonAPIException: No part was meshed. Solid_part-1: Netgen could not create the STL volume mesh for part 'Solid_part-1'.\r\nThe script failed, and it was recorded in the command history with the changes it made before the error. Regenerate runs it to the same error.",
+  "invocation": {
+    "arguments": "-f C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/geom/knuckle_base_sdf_mmg.stl -u MM_TON_S_C --script C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/scripts/ppm_knuckle_model.py --scriptArgs 4 1 base_h4m  nodes -g No -x Yes -w C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/fea/base_mmg --report C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/fea/base_mmg/base_h4m_run.json --timeout 3600",
+    "workDirectory": "C:\\_PYTHON\\0_CK_Project\\20. FreeCad_MCP\\cn7_front_suspension\\knuckle_opt\\fea\\base_mmg",
+    "file": "C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/geom/knuckle_base_sdf_mmg.stl",
+    "script": "C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/scripts/ppm_knuckle_model.py",
+    "scriptArguments": "4 1 base_h4m  nodes",
+    "save": null,
+    "journal": null,
+    "regenerationFile": null,
+    "parameters": null,
+    "parametersExport": null,
+    "unitSystem": "MM_TON_S_C",
+    "rpc": "Off",
+    "showGui": "No",
+    "overwrite": "No",
+    "onPrompt": "Fail",
+    "timeoutSeconds": 3600,
+    "settingsFile": null,
+    "settingsSaved": false
+  },
+  "commands": [
+    {
+      "name": "Clear",
+      "seconds": 0.021569099999999997
+    },
+    {
+      "name": "Set new model properties",
+      "seconds": 0.0076472999999999992
+    },
+    {
+      "name": "Import file",
+      "seconds": 0.9778454
+    },
+    {
+      "name": "Run Python script",
+      "seconds": 0
+    }
+  ],
+  "messages": [],
+  "prompts": [],
+  "jobs": [],
+  "artifacts": []
+}

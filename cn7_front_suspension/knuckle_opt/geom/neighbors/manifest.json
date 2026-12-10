@@ -1,0 +1,140 @@
+{
+ "Subframe": {
+  "body": "Fixed",
+  "label": "서브프레임(둘레형 프레스 프레임)",
+  "facets": 50702,
+  "solids": 5
+ },
+ "SubframeBushes": {
+  "body": "Fixed",
+  "label": "차체 마운트 부시",
+  "facets": 1152,
+  "solids": 4
+ },
+ "SubframeBolts": {
+  "body": "Fixed",
+  "label": "마운트·로어암 체결 볼트",
+  "facets": 4464,
+  "solids": 18
+ },
+ "LowerArm_LH": {
+  "body": "LCA_LH",
+  "label": "LH 로어암(프레스 쉘)",
+  "facets": 13608,
+  "solids": 11
+ },
+ "LowerArmBush_LH": {
+  "body": "LCA_LH",
+  "label": "LH 로어암 부시(A·G)",
+  "facets": 872,
+  "solids": 2
+ },
+ "DustShield_LH": {
+  "body": "Knuckle_LH",
+  "label": "LH 더스트 실드",
+  "facets": 560,
+  "solids": 1
+ },
+ "LowerBallStud_LH": {
+  "body": "Knuckle_LH",
+  "label": "LH 로어 볼조인트 스터드",
+  "facets": 976,
+  "solids": 2
+ },
+ "TieRodEndStud_LH": {
+  "body": "Knuckle_LH",
+  "label": "LH 타이로드 엔드 볼 스터드",
+  "facets": 964,
+  "solids": 2
+ },
+ "BallJointBoots_LH": {
+  "body": "Knuckle_LH",
+  "label": "LH 볼조인트 부트",
+  "facets": 1890,
+  "solids": 2
+ },
+ "Hub_LH": {
+  "body": "Knuckle_LH",
+  "label": "LH 허브·스터드",
+  "facets": 4962,
+  "solids": 1
+ },
+ "HubBearing_LH": {
+  "body": "Knuckle_LH",
+  "label": "LH 허브 베어링 유닛(4볼트 플랜지)",
+  "facets": 1476,
+  "solids": 1
+ },
+ "HubBearingBolts_LH": {
+  "body": "Knuckle_LH",
+  "label": "LH 베어링 볼트",
+  "facets": 704,
+  "solids": 4
+ },
+ "BrakeDisc_LH": {
+  "body": "Knuckle_LH",
+  "label": "LH 브레이크 디스크 Ø280 벤틸레이티드",
+  "facets": 4404,
+  "solids": 1
+ },
+ "Caliper_LH": {
+  "body": "Knuckle_LH",
+  "label": "LH 캘리퍼(부동형)",
+  "facets": 5738,
+  "solids": 2
+ },
+ "CaliperCarrier_LH": {
+  "body": "Knuckle_LH",
+  "label": "LH 캘리퍼 캐리어·가이드 핀",
+  "facets": 1176,
+  "solids": 1
+ },
+ "BrakePads_LH": {
+  "body": "Knuckle_LH",
+  "label": "LH 브레이크 패드",
+  "facets": 184,
+  "solids": 2
+ },
+ "StrutBody_LH": {
+  "body": "Knuckle_LH",
+  "label": "LH 스트럿(튜브·스프링 시트·브래킷)",
+  "facets": 9838,
+  "solids": 1
+ },
+ "StrutBolts_LH": {
+  "body": "Knuckle_LH",
+  "label": "LH 스트럿-너클 볼트",
+  "facets": 408,
+  "solids": 6
+ },
+ "Wheel_LH": {
+  "body": "Knuckle_LH",
+  "label": "LH 휠 7.0Jx17 (5-트윈 스포크)",
+  "facets": 25160,
+  "solids": 1
+ },
+ "TieRodAssy_LH": {
+  "body": "TieRod_LH",
+  "label": "LH 타이로드001",
+  "facets": 3414,
+  "solids": 2
+ },
+ "StabBarTube_LH": {
+  "body": "StabBar_LH",
+  "label": "LH 스태빌라이저 바",
+  "facets": 2248,
+  "solids": 2
+ },
+ "LinkStudBottom_LH": {
+  "body": "StabBar_LH",
+  "label": "LH 스태빌라이저 링크 하단 볼 스터드",
+  "facets": 764,
+  "solids": 2
+ },
+ "StabLinkRod_LH": {
+  "body": "StabLink_LH",
+  "label": "LH 스태빌라이저 링크001",
+  "facets": 3030,
+  "solids": 1
+ }
+}

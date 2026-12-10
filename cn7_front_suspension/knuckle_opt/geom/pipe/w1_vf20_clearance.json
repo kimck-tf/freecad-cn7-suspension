@@ -1,0 +1,145 @@
+{
+ "shape": "geom/pipe/w1_vf20_tess.stl",
+ "n_pose": 37,
+ "clearance": {
+  "Subframe": {
+   "body": "Fixed",
+   "poses": 37,
+   "opt": 15.0,
+   "base": 15.0
+  },
+  "SubframeBushes": {
+   "body": "Fixed",
+   "poses": 37,
+   "opt": 15.0,
+   "base": 15.0
+  },
+  "SubframeBolts": {
+   "body": "Fixed",
+   "poses": 37,
+   "opt": 15.0,
+   "base": 15.0
+  },
+  "LowerArm_LH": {
+   "body": "LCA_LH",
+   "poses": 37,
+   "opt": 14.945781707763672,
+   "base": 13.987215042114258
+  },
+  "LowerArmBush_LH": {
+   "body": "LCA_LH",
+   "poses": 37,
+   "opt": 15.0,
+   "base": 15.0
+  },
+  "DustShield_LH": {
+   "body": "Knuckle_LH",
+   "poses": 1,
+   "opt": -0.6462801098823547,
+   "base": -0.7051758766174316
+  },
+  "LowerBallStud_LH": {
+   "body": "Knuckle_LH",
+   "poses": 1,
+   "opt": -2.4790449142456055,
+   "base": -2.260551691055298
+  },
+  "TieRodEndStud_LH": {
+   "body": "Knuckle_LH",
+   "poses": 1,
+   "opt": -1.785552978515625,
+   "base": -4.962161064147949
+  },
+  "BallJointBoots_LH": {
+   "body": "Knuckle_LH",
+   "poses": 1,
+   "opt": -3.9771728515625,
+   "base": -3.8200881481170654
+  },
+  "Hub_LH": {
+   "body": "Knuckle_LH",
+   "poses": 1,
+   "opt": 10.995136260986328,
+   "base": 5.999922275543213
+  },
+  "HubBearing_LH": {
+   "body": "Knuckle_LH",
+   "poses": 1,
+   "opt": -0.6249023079872131,
+   "base": -0.5268710851669312
+  },
+  "HubBearingBolts_LH": {
+   "body": "Knuckle_LH",
+   "poses": 1,
+   "opt": -4.00009298324585,
+   "base": -4.006753921508789
+  },
+  "BrakeDisc_LH": {
+   "body": "Knuckle_LH",
+   "poses": 1,
+   "opt": 10.675869941711426,
+   "base": 15.0
+  },
+  "Caliper_LH": {
+   "body": "Knuckle_LH",
+   "poses": 1,
+   "opt": -4.362058639526367,
+   "base": -4.366139888763428
+  },
+  "CaliperCarrier_LH": {
+   "body": "Knuckle_LH",
+   "poses": 1,
+   "opt": -6.475210666656494,
+   "base": -7.305347442626953
+  },
+  "BrakePads_LH": {
+   "body": "Knuckle_LH",
+   "poses": 1,
+   "opt": 8.754206657409668,
+   "base": 9.167590141296387
+  },
+  "StrutBody_LH": {
+   "body": "Knuckle_LH",
+   "poses": 1,
+   "opt": -2.496190071105957,
+   "base": -8.111475944519043
+  },
+  "StrutBolts_LH": {
+   "body": "Knuckle_LH",
+   "poses": 1,
+   "opt": 0.4980517029762268,
+   "base": 0.4900417625904083
+  },
+  "Wheel_LH": {
+   "body": "Knuckle_LH",
+   "poses": 1,
+   "opt": 15.0,
+   "base": 15.0
+  },
+  "TieRodAssy_LH": {
+   "body": "TieRod_LH",
+   "poses": 37,
+   "opt": 6.177359104156494,
+   "base": 5.957154273986816
+  },
+  "StabBarTube_LH": {
+   "body": "StabBar_LH",
+   "poses": 37,
+   "opt": 15.0,
+   "base": 15.0
+  },
+  "LinkStudBottom_LH": {
+   "body": "StabBar_LH",
+   "poses": 37,
+   "opt": 15.0,
+   "base": 15.0
+  },
+  "StabLinkRod_LH": {
+   "body": "StabLink_LH",
+   "poses": 37,
+   "opt": 15.0,
+   "base": 15.0
+  }
+ },
+ "worse": []
+}

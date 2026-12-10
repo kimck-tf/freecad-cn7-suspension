@@ -1,0 +1,20 @@
+# 해석·메시·형상 중간 산출물: 용량이 크고 scripts/ 로 다시 만들 수 있다 (합계 약 8 GB)
+*.frd
+*.inp
+*.vis
+*.dat
+*.sta
+*.cvg
+*.12d
+*.log
+*.pmx
+_output_*.txt
+*.npy
+*.npz
+*.stl
+*.step
+*.brep
+to/_mask_cache/
+# 원본 너클 형상은 작고 모든 단계의 입력이라 남긴다
+!geom/knuckle_base.step
+!geom/knuckle_base.brep
