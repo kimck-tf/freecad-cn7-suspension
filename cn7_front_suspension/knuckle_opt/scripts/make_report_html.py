@@ -175,6 +175,10 @@ code { font: 400 .9em var(--mono); background: var(--accent-soft); padding: 1px 
 .tile .v small { font-size: 15px; color: var(--muted); }
 .tile .s { font-size: 13.5px; color: var(--muted); }
 .tile .s b { color: var(--good); font-weight: 600; }
+.brief { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--ink); border-radius: 4px; padding: 14px 18px; }
+.brief h3 { margin: 0 0 8px; }
+.brief blockquote { margin: 0 0 8px; max-width: 66ch; }
+.brief p.note { margin: 0; }
 .caution { background: var(--warn-soft); border-left: 5px solid var(--warn); border-radius: 4px; padding: 14px 18px; }
 .caution h3 { margin: 0 0 6px; color: var(--warn); }
 .caution ol, section ol, section ul { margin: 0; padding-left: 20px; }
@@ -208,6 +212,12 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
   <h1>너클 경량화 결과 보고서</h1>
   <p>입력점 강성을 현재 수준 이상으로 유지하고 볼팅부와 휠 체결부를 보존한 채, 위상최적화로 너클 질량을 줄인 결과입니다. 검증은 CalculiX 로 했습니다.</p>
 </header>
+
+<section class="brief">
+  <h3>첫 번째 최적화 작업 조건</h3>
+  <blockquote>@CN7_FrontSuspension.FCStd 모델에서 "LH 너클(주조)" 부품의 형상을 최적화하자. 목표는 중량 최소화이고, 조건은 각 입력점에서의 입력점강성이 현재 수준에서 저하되지 않아야 해. 볼팅부 및 휠 체결부는 보존되어야 해. PrePoMax와 CalculiX를 이용하여 메싱 및 해석을 진행해. 최적형상은은 현 PC에서 구현한 SIM 위상최적화를 활용할 수 있을지 먼저 검토해.</blockquote>
+  <p class="note">2026-12-08 입력 프롬프트 원문 그대로입니다. "SIM 위상최적화"는 이 PC 의 SIMP 위상최적화로 읽고 진행했습니다.</p>
+</section>
 
 <section class="tiles" aria-label="핵심 결과">
   <div class="tile lead"><div class="k">질량</div><div class="v">%(m1).3f <small>kg</small></div><div class="s">원본 %(m0).3f kg 대비 <b>%(dm).1f %%</b></div></div>
