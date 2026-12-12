@@ -14,7 +14,13 @@ def apply_pose(doc, sw_deg):
     """스티어링 휠 각 sw_deg [deg, 좌회전 +] 자세를 문서에 적용하고 기구학 결과를 돌려준다"""
     p = K.pose(sw_deg)
     for name, T in p['T'].items():
+        if name.startswith('Boot_'):
+            continue                                   # 비강체: 아래에서 형상을 다시 만든다
         doc.getObject(name).Placement = _placement(T)
+    import cn7_build
+    for sd in ('RH', 'LH'):
+        shape = cn7_build.make_boot(p['side'][sd]['boot_len'])
+        doc.getObject('RackBoot_' + sd).Shape = shape if sd == 'RH' else cn7_build.mirror_y(shape)
     c = doc.getObject('Steering_Control')
     c.SteeringWheelAngle = float(sw_deg)
     c.RackTravel = float(p['rack_s'])

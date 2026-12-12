@@ -1,7 +1,7 @@
 {
  "freecad": "1.0.2",
- "objects": 187,
- "solids": 203,
+ "objects": 222,
+ "solids": 189,
  "closure_37_poses": {
   "joint_err": 6.618353735458992e-13,
   "tierod_len_dev": 2.8421709430404007e-13,
@@ -11,6 +11,7 @@
   "rack_pinion_dev": 0.0,
   "steer_vs_solver": 2.1316282072803006e-14
  },
+ "quick": false,
  "spec_check": {
   "track_front_mm": [
    1579.0,
@@ -82,101 +83,101 @@
  },
  "interference_9_poses": {
   "-446.4": {
-   "pairs_checked": 105,
+   "pairs_checked": 142,
    "hits": []
   },
   "-334.8": {
-   "pairs_checked": 103,
+   "pairs_checked": 136,
    "hits": []
   },
   "-223.2": {
-   "pairs_checked": 97,
+   "pairs_checked": 132,
    "hits": []
   },
   "-111.6": {
-   "pairs_checked": 96,
+   "pairs_checked": 130,
    "hits": []
   },
   "0.0": {
-   "pairs_checked": 97,
+   "pairs_checked": 129,
    "hits": []
   },
   "111.6": {
-   "pairs_checked": 96,
+   "pairs_checked": 130,
    "hits": []
   },
   "223.2": {
-   "pairs_checked": 97,
+   "pairs_checked": 132,
    "hits": []
   },
   "334.8": {
-   "pairs_checked": 103,
+   "pairs_checked": 136,
    "hits": []
   },
   "446.4": {
-   "pairs_checked": 105,
+   "pairs_checked": 142,
    "hits": []
   }
  },
  "min_clearance_mm_and_sw_deg": {
   "Tire_RH ~ LowerArm_RH": [
-   24.75,
+   24.2,
    -446.4
   ],
   "Tire_RH ~ TieRodAssy_RH": [
-   20.99,
+   17.55,
    -446.4
   ],
   "Tire_RH ~ StabBarTube_RH": [
-   28.2,
+   27.93,
    -446.4
   ],
   "Tire_RH ~ StabLinkRod_RH": [
-   69.04,
+   70.35,
    -446.4
   ],
   "Tire_RH ~ Subframe": [
-   69.3,
+   72.99,
    -446.4
   ],
   "Tire_RH ~ RackBar": [
-   214.75,
+   216.8,
    -446.4
   ],
   "Wheel_RH ~ LowerArm_RH": [
-   39.33,
-   -446.4
+   28.25,
+   223.2
   ],
   "Wheel_RH ~ TieRodAssy_RH": [
-   13.13,
+   13.82,
    -446.4
   ],
   "Wheel_RH ~ StabBarTube_RH": [
-   39.02,
+   38.43,
    -446.4
   ],
   "Wheel_RH ~ StabLinkRod_RH": [
-   77.73,
+   79.78,
    -446.4
   ],
   "Wheel_RH ~ Subframe": [
-   148.83,
+   153.79,
    -446.4
   ],
   "Wheel_RH ~ RackBar": [
-   257.66,
+   261.67,
    -446.4
   ],
   "KnuckleCasting_RH ~ LowerArm_RH": [
-   8.76,
-   -446.4
+   13.98,
+   446.4
   ],
   "BrakeDisc_RH ~ LowerArm_RH": [
-   9.98,
-   -446.4
+   5.73,
+   223.2
   ],
   "KnuckleCasting_RH ~ TieRodAssy_RH": [
-   5.94,
+   5.95,
    -446.4
   ],
   "TieRodAssy_RH ~ StabBarTube_RH": [
@@ -184,23 +185,23 @@
    223.2
   ],
   "TieRodAssy_RH ~ LowerArm_RH": [
-   8.98,
+   13.31,
    -446.4
   ],
   "TieRodAssy_RH ~ Subframe": [
-   24.49,
+   21.67,
    -446.4
   ],
   "StabBarTube_RH ~ LowerArm_RH": [
-   24.98,
-   -111.6
+   20.93,
+   -446.4
   ],
   "StabBarTube_RH ~ RackBar": [
-   14.8,
+   19.3,
    446.4
   ],
   "StabLinkRod_RH ~ StrutBody_RH": [
-   5.89,
+   7.41,
    -446.4
   ],
   "UpperSeat_RH ~ TopMountRubber_RH": [
@@ -212,11 +213,51 @@
    -446.4
   ],
   "StrutBody_RH ~ Tire_RH": [
-   15.48,
+   15.3,
    446.4
   ],
   "RackBar ~ RackHousing": [
    1.0,
+   446.4
+  ],
+  "RackBoot_RH ~ TieRodAssy_RH": [
+   0.92,
+   -446.4
+  ],
+  "RackBoot_RH ~ RackBar": [
+   2.19,
+   446.4
+  ],
+  "RackBoot_RH ~ StabBarTube_RH": [
+   14.53,
+   446.4
+  ],
+  "DustCover_RH ~ Spring_RH": [
+   15.53,
+   446.4
+  ],
+  "DustShield_RH ~ LowerArm_RH": [
+   2.53,
+   223.2
+  ],
+  "CaliperCarrier_RH ~ LowerArm_RH": [
+   73.92,
+   446.4
+  ],
+  "Wheel_RH ~ Caliper_RH": [
+   10.07,
+   -446.4
+  ],
+  "Wheel_RH ~ StrutBody_RH": [
+   20.17,
+   -446.4
+  ],
+  "LowerArm_RH ~ Subframe": [
+   2.08,
+   -446.4
+  ],
+  "RackBoot_RH ~ Subframe": [
+   4.41,
    -446.4
   ]
  },

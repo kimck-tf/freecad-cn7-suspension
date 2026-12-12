@@ -417,8 +417,8 @@ TO 저장소 `master` 의 원격 푸시, 스트럿 모멘트 강성을 판정에
 - 사용자 결정 대기: 최종 형상(첫 번째 `h25w2_vf19` / 두 번째 8 mm `c8_g`) 선택, `REPORT2` 단독본 유지 여부.
 - [x] **12절 작업 전부 완료.** 비교 표는 `python scripts/cast_table.py "h25w2_vf19=첫 번째(SIMP)" "c8_g=두 번째 8 mm" "c12_e=두 번째 12 mm"` 로 다시 만든다.
 - [x] 커밋·병합(12-12, 사용자 요청 "main으로 merge 해" — 이 저장소의 기본 브랜치는 `master`): 두 번째 최적화(`knuckle_opt/`)와 루트 `CLAUDE.md`·`README.md` 를
-  `feat/knuckle-lightweight` 에 커밋하고 `master` 로 fast-forward 병합. 10-07 모델 v2 변경분(`cn7_geo.py` 도입, `cn7_build.py` 등, FCStd·shots 갱신)은
-  이 작업과 무관해 여전히 미커밋. TO 저장소 문서·`_brain` 도 미커밋.
+  `feat/knuckle-lightweight` 에 커밋하고 `master` 로 fast-forward 병합. 이어서 10-07 모델 v2 변경분(`cn7_geo.py` 도입, `cn7_build.py` 등,
+  FCStd·shots·단일 파일 HTML 보고서)을 사용자 승인을 받아 `master` 에 별도 커밋. TO 저장소 문서·`_brain` 은 미커밋.
 
 새 스크립트 추가분: `scripts/cast_geom.sh <이름> <run_dir> <offset> <t_min> [out 이름]`(재구성+실측만), `scripts/cast_table.py`(비교 표).
 주의: GPU 는 8 GB 라 to_cast·to_eval 은 한 번에 하나만(하나가 5 GB). CalculiX 도 한 번에 하나. 사용자 GUI PrePoMax(PID 41676)·FreeCAD 는 건드리지 않는다.

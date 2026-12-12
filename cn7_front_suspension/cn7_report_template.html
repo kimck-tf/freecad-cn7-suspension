@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CN7 전륜 서스펜션 조향 모델</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 한 칼럼 기술 보고서. 본문 폭 1100px, 그림은 격자, 숫자는 모노스페이스. */
+:root {
+  --bg: #f3f5f7; --surface: #ffffff; --surface-2: #e9edf1; --fg: #182230; --fg-2: #46525f; --muted: #76808c; --line: #d9dfe6;
+  --accent: #b85a0a; --accent-soft: #fbe9d8; --blue: #2a78d6;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --grid: #e1e0d9; --axis: #b9b8b1; --bar: #2a78d6;
+  --font-ui: 'IBM Plex Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', Consolas, 'D2Coding', monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111417; --surface: #1a1f25; --surface-2: #232a32; --fg: #e7ebf0; --fg-2: #b8c1cb; --muted: #8b96a2; --line: #2c343d;
+    --accent: #f09133; --accent-soft: #3a2a18; --blue: #3987e5;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --grid: #2c2c2a; --axis: #4a4a47; --bar: #3987e5;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111417; --surface: #1a1f25; --surface-2: #232a32; --fg: #e7ebf0; --fg-2: #b8c1cb; --muted: #8b96a2; --line: #2c343d;
+  --accent: #f09133; --accent-soft: #3a2a18; --blue: #3987e5;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --grid: #2c2c2a; --axis: #4a4a47; --bar: #3987e5;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.65 var(--font-ui); padding-inline: 16px; padding-block: 0 48px; }
+.wrap { max-width: 1100px; margin: 0 auto; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.25; margin: 0; }
+h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 22px; font-weight: 600; padding-top: 6px; border-top: 2px solid var(--fg); display: inline-block; margin-bottom: 14px; }
+h3 { font-size: 16px; font-weight: 600; margin: 22px 0 8px; color: var(--fg-2); }
+p { margin: 0 0 12px; max-width: 72ch; }
+a { color: var(--accent); }
+.eyebrow { font: 500 12px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.masthead { padding-block: 40px 20px; display: grid; gap: 18px; }
+.lede { font-size: 17px; color: var(--fg-2); max-width: 70ch; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 6px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; gap: 2px; }
+.tile .v { font: 500 24px/1.1 var(--font-mono); color: var(--fg); white-space: nowrap; }
+.tile .v small { font-size: 14px; color: var(--muted); }
+.tile .l { font-size: 12px; color: var(--muted); }
+.tile .ref { font-size: 12px; color: var(--fg-2); }
+nav.toc { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 12px 0 24px; border-bottom: 1px solid var(--line); margin-bottom: 36px; font-size: 13px; }
+nav.toc a { color: var(--fg-2); text-decoration: none; }
+nav.toc a:hover { color: var(--accent); }
+section { margin-bottom: 48px; }
+.callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 12px 0 16px; max-width: 76ch; }
+.callout p:last-child { margin: 0; }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { font-size: 13px; color: var(--fg-2); padding: 8px 12px; border-top: 1px solid var(--line); }
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin: 14px 0; }
+.grid.two { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.grid > * { min-width: 0; }
+.wide { margin: 14px 0; }
+.tablewrap { overflow-x: auto; margin: 10px 0 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { font-weight: 600; color: var(--fg-2); background: var(--surface-2); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+dl.decisions { display: grid; gap: 14px; margin: 14px 0; }
+dl.decisions > div { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 16px; }
+dl.decisions dt { font-weight: 600; margin-bottom: 4px; }
+dl.decisions dd { margin: 0; color: var(--fg-2); }
+ul { padding-left: 20px; margin: 8px 0 12px; }
+li { margin-bottom: 4px; }
+code, .mono { font-family: var(--font-mono); font-size: 0.92em; }
+details { margin: 8px 0; }
+summary { cursor: pointer; color: var(--fg-2); font-weight: 500; }
+.chartbox { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 8px 4px; }
+.chart { width: 100%; height: auto; display: block; }
+.chart .grid { stroke: var(--grid); stroke-width: 1; }
+.chart .axis { stroke: var(--axis); stroke-width: 1; }
+.chart .tick, .chart .label, .chart .note { fill: var(--muted); font: 12px var(--font-ui); }
+.chart .label { fill: var(--fg-2); }
+.chart .series-label { fill: var(--fg-2); font: 600 12px var(--font-ui); }
+.chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .s1 { stroke: var(--s1); } .chart .s2 { stroke: var(--s2); } .chart .s3 { stroke: var(--s3); }
+.chart .dot { stroke: var(--surface); stroke-width: 2; }
+.chart .dot.s1 { fill: var(--s1); } .chart .dot.s2 { fill: var(--s2); } .chart .dot.s3 { fill: var(--s3); }
+.chart .cross { stroke: var(--muted); stroke-dasharray: 3 3; }
+.chart .bar { fill: var(--bar); }
+.chart .value { fill: var(--fg-2); font: 12px var(--font-mono); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--fg-2); padding: 6px 6px 4px; }
+.sw { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; background: var(--s1); }
+.sw.s2 { background: var(--s2); } .sw.s3 { background: var(--s3); }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 6px 9px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); z-index: 2; white-space: nowrap; }
+.tip .tx { color: var(--muted); margin-bottom: 2px; }
+.tip b { font-family: var(--font-mono); font-weight: 500; }
+.viewer { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.viewer canvas { display: block; width: 100%; height: auto; touch-action: none; }
+.viewer .stage { position: relative; aspect-ratio: 16 / 9; max-height: 640px; background: var(--surface-2); }
+.viewer .stage > canvas { width: 100%; height: 100%; }
+.viewer .msg { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: var(--muted); padding: 20px; font-size: 14px; }
+.controls { display: grid; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--line); }
+.controls .row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.controls input[type=range] { flex: 1 1 240px; min-width: 0; accent-color: var(--accent); }
+.controls button, .controls select { font: 500 13px var(--font-ui); padding: 6px 12px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.controls button:hover { border-color: var(--accent); }
+.controls button:focus-visible, .controls input:focus-visible, .controls select:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.controls label { font-size: 13px; color: var(--fg-2); display: inline-flex; align-items: center; gap: 6px; }
+.readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.readout div { background: var(--surface-2); border-radius: 4px; padding: 6px 10px; }
+.readout .k { font-size: 11px; color: var(--muted); }
+.readout .v { font: 500 18px/1.2 var(--font-mono); font-variant-numeric: tabular-nums; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
+.stats div { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; font-size: 13.5px; }
+.stats b { font-family: var(--font-mono); font-weight: 500; }
+footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 14px; }
+@media (max-width: 640px) { .grid.two { grid-template-columns: 1fr; } .tile .v { font-size: 22px; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="eyebrow">FreeCAD MCP 작업 보고 · v2 · __DATE__ · FreeCAD __FREECAD__</div>
+  <h1>현대 아반떼(CN7) 전륜 서스펜션 · 조향 기구 3D 모델 v2</h1>
+  <p class="lede">맥퍼슨 스트럿 전륜 서스펜션과 랙-피니언 조향계를 FreeCAD에 모델링하고, 스티어링 휠 각 하나로 랙·타이로드·너클·휠이 좌우 풀 록까지 움직이게 했다. v2 는 v1 의 하드포인트와 기구학을 그대로 두고 서브프레임·로어암·너클·휠·브레이크·스트럿·조향 기어의 형상을 실물 사진을 참고해 곡면·필렛·프레스 플랜지·주조 보스가 있는 모습으로 다시 만들었다. 하드포인트는 현대 설계 데이터가 아니라 공개 제원에 맞춰 역산·추정한 값이며, 아래 수치는 모두 조립된 형상에서 다시 잰 것이다.</p>
+  <div class="tiles">
+    <div class="tile"><span class="l">최대 조향각 내륜 / 외륜</span><span class="v">__INNER__° <small>/ __OUTER__°</small></span><span class="ref">제원 39.7° / 32.7°</span></div>
+    <div class="tile"><span class="l">조향비 (스티어링 휠 360°)</span><span class="v">__RATIO360__</span><span class="ref">제원 12.9 : 1</span></div>
+    <div class="tile"><span class="l">최소 회전 반경</span><span class="v">__RCURB__ <small>m</small></span><span class="ref">제원 5.40 m (17.72 ft)</span></div>
+    <div class="tile"><span class="l">볼조인트 닫힘 오차 (37개 자세)</span><span class="v">__JOINT_ERR__ <small>mm</small></span><span class="ref">볼–소켓 중심 차이 최대값</span></div>
+    <div class="tile"><span class="l">부품 간 간섭</span><span class="v">__INTER_HITS__ <small>건 / __INTER_PAIRS__ 쌍</small></span><span class="ref">9개 자세, 공통 부피 검사</span></div>
+    <div class="tile"><span class="l">모델 규모</span><span class="v">__N_PARTS__ <small>형상</small></span><span class="ref">강체 15개 · 솔리드 __N_SOLID__개</span></div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="목차">
+  <a href="#summary">요약</a><a href="#v2">v1 → v2</a><a href="#scope">범위와 좌표계</a><a href="#model">모델 구성</a><a href="#design">설계 판단</a>
+  <a href="#steering">조향 작동</a><a href="#viewer">대화형 뷰어</a><a href="#kinematics">조향 기구학 수치</a><a href="#suspension">서스펜션 설계 점검</a>
+  <a href="#verification">검증</a><a href="#limits">한계</a><a href="#files">산출물</a><a href="#sources">출처</a>
+</nav>
+
+<main>
+<section id="summary">
+  <h2>요약</h2>
+  <p>맥퍼슨 스트럿 전륜 서스펜션(서브프레임, 로어암, 너클, 스트럿·코일 스프링, 스태빌라이저)과 조향계(스티어링 휠, MDPS 컬럼, 중간축, 랙-피니언, 타이로드)를 좌우 대칭으로 모델링했다. 강체 15개를 App::Part로 나누고, 스티어링 휠 각을 입력하면 닫힌 해 기구학으로 각 강체의 Placement를 갱신한다.</p>
+  <p>공개 제원 중 입력으로 쓴 값(윤거, 얼라인먼트, 랙 스트로크, 최대 조향각, 록투록 회전수)은 형상에서 그대로 재현됐고, 입력으로 쓰지 않은 조향비 12.9와 최소 회전 반경 5.40 m도 각각 __RATIO360__, __RCURB__ m로 재현됐다. 전 조향 범위에서 볼조인트 닫힘 오차는 1e-12 mm 수준이고 부품 간 간섭은 없다.</p>
+  <div class="callout"><p>이 모델은 공개 제원에 정합하는 기구 모델이다. 로어 볼조인트·상부 마운트·랙 위치 같은 하드포인트는 추정값이므로, 실차 부품 형상이나 치수의 복제로 읽으면 안 된다.</p></div>
+  <figure><img src="__IMG_OVERVIEW__" alt="직진 자세 전체도"><figcaption>직진 자세. 주황 = 조향계(랙·타이로드), 빨강 = 피니언, 노랑 = 컬럼·중간축, 파랑 = 스태빌라이저. 기어 하우징은 반투명.</figcaption></figure>
+</section>
+
+<section id="v2">
+  <h2>v1 → v2 형상 업그레이드</h2>
+  <p>v1 은 상자·원기둥 위주의 각진 형상으로 구조와 기구를 보였고, v2 는 같은 하드포인트 위에서 부품마다 실물 사진(너클 51716-AA000, 크로스멤버 62405-AA100, 휠 52910-AA300, 스태빌라이저 54810-AA000)을 참고해 형상을 다시 만들었다. 표시도 모서리선 있는 평면 음영에서 세분화한 곡면 음영으로 바꿨다.</p>
+  <div class="tablewrap"><table><thead><tr><th>부품</th><th>v1</th><th>v2</th></tr></thead><tbody>
+    <tr><td>서브프레임</td><td>상자 크로스멤버 + 앞으로 뻗은 두 팔</td><td>둘레형 프레스 프레임: 후방 크로스멤버 로프트(끝으로 갈수록 얇아짐), 안쪽으로 굽은 사이드 레일 스윕, 전방 크로스멤버, 용접 플랜지 립, 4점 차체 마운트 슬리브·고무 부시, 경량 구멍, 롤 로드 브래킷</td></tr>
+    <tr><td>로어암</td><td>두꺼운 판 + 원통 부시</td><td>프레스 쉘(피부 4 mm, 아래로 꺾인 플랜지 26 mm), 양끝 칼라가 있는 A 부시 슬리브, 립이 있는 G 부시, 볼조인트 하우징·리벳 3개·고무 부트, 배수 구멍</td></tr>
+    <tr><td>너클</td><td>원통 + 직선 판 암</td><td>주조 형상: 베어링 하우징과 4볼트 보스, 라운드 단면이 변하는 상부 목, 하부 목·볼조인트 보스(테이퍼 구멍), 조향 암, 캘리퍼 러그·웹, ABS 센서 보스, 1.2 mm 더스트 실드(캘리퍼 쪽 절개)</td></tr>
+    <tr><td>허브·베어링</td><td>단순 원통</td><td>4엽 플랜지 베어링 유닛(안쪽에서 체결하는 M12 볼트 4개), 라운드 처리한 허브 플랜지·파일럿, 스터드·너트(와셔 포함)</td></tr>
+    <tr><td>휠</td><td>5 직선 스포크</td><td>52910-AA300 계열 5-트윈 스포크(옵셋 49): 비드 시트·험프·드롭 센터가 있는 림 프로파일, 접시형 로프트 스포크, 너트 카운터보어, 돔형 센터 캡</td></tr>
+    <tr><td>타이어</td><td>다각형 단면</td><td>B-스플라인 사이드월, 세로 홈 4줄, 숄더 사이프 96개</td></tr>
+    <tr><td>브레이크</td><td>상자 캘리퍼</td><td>호형 브리지와 돔형 피스톤 하우징을 가진 부동형 캘리퍼, 가이드 핀·블리더·호스 피팅, 캐리어, 패드, 디스크 챔퍼·고정 나사 구멍</td></tr>
+    <tr><td>스트럿</td><td>원기둥·평판</td><td>말린 테두리의 프레스 스프링 시트, U 형 너클 브래킷, 끝감김이 조밀한 코일 스프링, 주름 더스트 커버, 돔형 인슐레이터·캡</td></tr>
+    <tr><td>조향 기어</td><td>튜브 하우징</td><td>보강 리브·커버 볼트·요크 캡이 있는 하우징, 스토퍼 링, 조향에 따라 신축하는 주름 부트, 단조 형상 타이로드 엔드·부트</td></tr>
+    <tr><td>표시</td><td>Flat Lines, 기본 세분화</td><td>Shaded, 편차 0.12 mm·각 10° 세분화; 뷰어는 면별 꼭짓점 법선으로 매끈한 음영(선형 0.4 mm·각 0.25 rad, 부품당 6만 삼각형 상한)</td></tr>
+  </tbody></table></div>
+  <h3>같은 시점에서 본 v1(왼쪽)과 v2(오른쪽)</h3>
+  <div class="grid two">
+    <figure><img src="__V1_OVERVIEW__" alt="v1 전체도"><figcaption>v1 전체도</figcaption></figure>
+    <figure><img src="__IMG_OVERVIEW__" alt="v2 전체도"><figcaption>v2 전체도</figcaption></figure>
+    <figure><img src="__V1_KNUCKLE__" alt="v1 너클"><figcaption>v1 너클·디스크·캘리퍼</figcaption></figure>
+    <figure><img src="__IMG_KNUCKLE__" alt="v2 너클"><figcaption>v2 너클·디스크·캘리퍼</figcaption></figure>
+    <figure><img src="__V1_LCA__" alt="v1 로어암"><figcaption>v1 로어암</figcaption></figure>
+    <figure><img src="__IMG_LCA__" alt="v2 로어암"><figcaption>v2 로어암</figcaption></figure>
+    <figure><img src="__V1_BOTTOM__" alt="v1 하부"><figcaption>v1 서브프레임(아래에서)</figcaption></figure>
+    <figure><img src="__IMG_BOTTOM__" alt="v2 하부"><figcaption>v2 서브프레임(아래에서)</figcaption></figure>
+    <figure><img src="__V1_STRUT__" alt="v1 스트럿"><figcaption>v1 스트럿 상부</figcaption></figure>
+    <figure><img src="__IMG_STRUT__" alt="v2 스트럿"><figcaption>v2 스트럿 상부</figcaption></figure>
+  </div>
+</section>
+
+<section id="scope">
+  <h2>범위와 좌표계</h2>
+  <div class="grid two">
+    <div>
+      <h3>좌표계</h3>
+      <ul>
+        <li>X = 차량 후방(+), Y = 차량 우측(+), Z = 상방(+). 단위 mm.</li>
+        <li>원점: 전륜 차축 중심선의 차량 중앙, 지면 높이.</li>
+        <li>RH = 우측(Y &gt; 0), LH = 좌측(운전석, Y &lt; 0). LH 형상·하드포인트는 RH의 XZ 평면 대칭.</li>
+        <li>스티어링 휠 각: 운전자 기준 반시계 = 좌회전 = 양(+). 랙 변위는 우측(+Y)이 양.</li>
+      </ul>
+      <h3>포함 · 제외</h3>
+      <ul>
+        <li>포함: 서브프레임, 로어암(A·G 부시), 너클, 허브·베어링, 브레이크 디스크·캘리퍼, 스트럿(댐퍼 튜브·로드·스프링·시트·범퍼 러버·상부 마운트), 스태빌라이저 바·부시·링크, 휠(7.0J×17)·타이어(225/45R17), 랙 바·피니언·기어 하우징·타이로드, 중간축, MDPS 컬럼, 스티어링 휠.</li>
+        <li>제외: 드라이브샤프트, 타이로드·볼조인트 부트, 더스트 커버, 파워트레인, 차체, 부시 변형, 타이어 처짐 형상.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>공개 제원 입력</h3>
+      <ul>
+        <li>축거 2,720 mm, 전륜 윤거 1,579 mm(17인치), 타이어 225/45R17, 휠 7.0J×17, PCD 5×114.3, 허브 보어 67.1.</li>
+        <li>캠버 −0.5°, 캐스터 4.55°, 킹핀 경사각 14.5°, 토인 합계 0.1° (정비 매뉴얼 내수 사양).</li>
+        <li>랙 스트로크 154 ± 1 mm, 최대 조향각 내륜 39.7° (+0.5/−1.5) · 외륜 32.7°.</li>
+        <li>록투록 2.48회전, 조향비(360°) 12.9 : 1, 스티어링 휠 지름 370 mm, 최소 회전 반경 17.72 ft, 전륜 디스크 11.0인치, 스태빌라이저 바 22.2×3.6t 중공.</li>
+      </ul>
+      <h3>배치 근거</h3>
+      <p>정비 매뉴얼 구성도에서 조향 기어박스가 차축 뒤 서브프레임 위에 놓이고(후방 조향), 타이로드 엔드 스터드가 위를 향하며, 스태빌라이저 링크가 스트럿 브래킷에 걸리고, 캘리퍼가 디스크 전방에 있음을 확인해 그대로 배치했다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="model">
+  <h2>모델 구성</h2>
+  <p>형상 __N_PARTS__개, 솔리드 __N_SOLID__개(FreeCAD 문서 객체 __N_OBJ__개). 모든 형상은 설계 자세(직진)의 전역 좌표로 만들었고, 강체마다 App::Part 하나를 두어 조향 시에는 Placement만 바꾼다.</p>
+  <div class="grid">
+    <figure><img src="__IMG_REAR__" alt="후방 위에서 본 전체도"><figcaption>차량 뒤에서 본 전체도. 둘레형 서브프레임 위에 랙과 스태빌라이저 바가 놓이고, 중간축이 운전석 쪽 피니언으로 내려온다.</figcaption></figure>
+    <figure><img src="__IMG_SIDE__" alt="좌측면도"><figcaption>좌측면도(휠 반투명). 스트럿의 캐스터 경사(4.55°), 컬럼 경사 23°, 중간축 경사가 보인다.</figcaption></figure>
+    <figure><img src="__IMG_BOTTOM__" alt="하부에서 본 모습"><figcaption>아래에서 본 모습. 둘레형 서브프레임과 용접 플랜지 립, 로어암 쉘의 플랜지, 차체 마운트 부시.</figcaption></figure>
+  </div>
+  <h3>세부 형상</h3>
+  <div class="grid">
+    <figure><img src="__IMG_STRUT__" alt="스트럿 상부"><figcaption>스트럿 상부: 돔형 인슐레이터와 캡, 3스터드 플레이트, 어퍼 시트·고무 패드, 주름 더스트 커버, 끝감김이 조밀한 코일 스프링(선경 13, 평균 지름 124, 5권).</figcaption></figure>
+    <figure><img src="__IMG_KNUCKLE__" alt="너클 바깥쪽"><figcaption>RH 너클(휠 숨김): 허브 플랜지·스터드 5개, 벤틸레이티드 디스크 Ø280×23(챔퍼·고정 나사 구멍), 부동형 캘리퍼와 캐리어, 더스트 실드, 2볼트 스트럿 클램프.</figcaption></figure>
+    <figure><img src="__IMG_LCA__" alt="로어암 위에서"><figcaption>RH 로어암(프레스 쉘): 전방 A 부시 슬리브, 후방 G 부시, 볼조인트 하우징과 부트. 위로 타이로드와 스태빌라이저 바가 지나간다.</figcaption></figure>
+    <figure><img src="__IMG_COLUMN__" alt="조향 컬럼"><figcaption>MDPS 컬럼: 웜 기어 하우징·모터, 컬럼 슈라우드, 유니버설 조인트 2개로 피니언에 연결. 스티어링 휠은 에어백 패드와 3스포크.</figcaption></figure>
+    <figure><img src="__IMG_LINK__" alt="스태빌라이저 링크"><figcaption>스태빌라이저 링크: 스트럿 튜브 안쪽 뒤의 브래킷에서 바 끝 아이로 거의 수직으로 내려온다.</figcaption></figure>
+    <figure><img src="__IMG_CORNER__" alt="RH 코너 직진과 풀 록"><figcaption>RH 코너를 차량 안쪽에서 본 모습. 직진(좌)과 우회전 풀 록(우).</figcaption></figure>
+  </div>
+  <details><summary>강체별 구성 형상 표</summary>__PARTS_TABLE__</details>
+</section>
+
+<section id="design">
+  <h2>설계 판단</h2>
+  <dl class="decisions">
+    <div><dt>킹핀축과 댐퍼축을 분리했다</dt><dd>킹핀축(로어 볼조인트–상부 마운트)은 제원의 캐스터 4.55°·킹핀각 14.5°로 두고, 댐퍼축은 정면 경사 10.5°로 더 세웠다. 킹핀각 그대로 두면 타이어 안쪽과 스트럿 간극이 모자란다. 그 결과 조향 시 로드가 상부 마운트에서 최대 2.7° 원뿔 운동을 하며, 실차에서는 고무 인슐레이터가 흡수하는 부분이다.</dd></div>
+    <div><dt>타이로드 엔드는 최대 조향각에서 역산했다</dt><dd>랙 ±77 mm에서 내륜 39.7°·외륜 32.7°가 되는 타이로드 엔드 (x, y)를 풀었다. 랙 이동량은 154 mm ÷ 2.48회전 = __CFACTOR__ mm/rev이고, 피니언 피치 반경 __RPITCH__ mm(10매, 모듈 __MODULE__)이 여기서 나온다. 결과로 조향 암이 킹핀축 뒤 137 mm, 안쪽 21 mm에 놓인다.</dd></div>
+    <div><dt>랙 내측 조인트는 범프 스티어로 정했다</dt><dd>랙 높이(Z 236)와 이너 조인트 횡위치(Y 352)는 휠이 50 mm 올라갈 때 토아웃 __BUMP_TOE50__°, 내려갈 때 토인 __REB_TOE50__°가 되도록 골랐다(롤 언더스티어 방향). 이 계산은 설계 점검 스크립트에서만 했고 FreeCAD 모델은 상하 스트로크를 구동하지 않는다.</dd></div>
+    <div><dt>조향만 구동하는 기구학 가정</dt><dd>스트럿 길이(스프링 하중)를 일정으로 두면 너클·스트럿·휠은 킹핀축 둘레로만 회전하고 로어암은 정지한다. 랙은 Y 병진, 피니언·중간축·컬럼은 자기 축 회전, 타이로드와 링크는 양끝 볼조인트를 따른다. 조향 시 접지점 높이 변화(차체 잭킹)는 결과로 나온다.</dd></div>
+    <div><dt>랙-피니언은 창성법으로 만든 평치</dt><dd>랙 커터를 피치 반경에서 굴리며 피니언 이홈을 깎아, 랙과 정확히 공액인 치형을 얻었다(백래시 0.04 mm). 실차는 헬리컬 피니언이지만 치형 교차각은 생략했다. 유니버설 조인트 2개의 부등속성도 무시하고 1:1로 전달한다.</dd></div>
+    <div><dt>스태빌라이저 링크 상단은 바 비틀림이 최소인 곳에</dt><dd>링크 상단 볼을 스트럿 튜브 안쪽 뒤(후방 28, 안쪽 44 mm)에 두어 조향 시 좌우 바 회전이 __STAB_IN__° / __STAB_OUT__°로 거의 같게 했다. 처음 위치에서는 좌우 차이가 8°를 넘어 바가 비틀렸다. 링크는 양끝이 볼조인트라 자기 축 둘레 자전이 자유로우므로 상·하 꺾임각이 같아지도록 반씩 나눴다.</dd></div>
+    <div><dt>로어암 윤곽은 타이어 간극으로 다듬었다</dt><dd>처음 윤곽은 내륜 풀 록에서 타이어와 1.3 mm까지 다가갔다. 가장 가까운 점을 찾아 후방 다리 바깥 윤곽을 20 mm 안쪽으로 옮겨 24.8 mm를 확보했다.</dd></div>
+    <div><dt>v2 형상은 사진 기반 근사다</dt><dd>둘레형 서브프레임·4볼트 허브 베어링·더스트 실드·5-트윈 스포크 휠은 실물 사진에서 확인한 구성이고, 곡률·두께·플랜지 치수는 추정이다. 휠 옵셋은 v1 의 53(윤거 차이 역산)에서 판매 사이트가 적은 49 로 바꿨다. 스플라인 면을 가진 로어암 쉘은 불리언 합치기가 불안정해 조각(쉘·슬리브·부시 링·볼조인트 하우징)을 컴파운드로 두었다.</dd></div>
+    <div><dt>랙 부트는 조향에 따라 다시 만든다</dt><dd>부트는 한쪽이 하우징에, 다른 쪽이 이너 타이로드에 묶여 길이가 랙 변위만큼 변한다. 강체가 아니므로 FreeCAD 에서는 자세마다 주름관을 다시 생성하고, HTML 뷰어에서는 하우징 끝을 고정점으로 Y 방향 스케일 행렬을 쓴다. 풀 록에서 길이 __BOOT_MIN__ ~ __BOOT_MAX__ mm.</dd></div>
+    <div><dt>Assembly 워크벤치 대신 닫힌 해 + Placement</dt><dd>구속 솔버보다 닫힘을 수치로 검증하기 쉽고, 매크로 하나로 재현된다. 대가로 FCStd 자체는 수식으로 움직이지 않고 같은 폴더의 Python 모듈이 필요하다.</dd></div>
+  </dl>
+  <h3>하드포인트 (RH)</h3>
+  __HP_TABLE__
+  <p>파생값: 스크럽 반경 −10 mm, 캐스터 트레일 __TRAIL__ mm, 휠 센터 높이의 킹핀 오프셋 __KPOFF__ mm, 로어암 정면 길이 364 mm, 프런트 뷰 롤 센터 높이 __RC__ mm. 추정값은 모두 LH에 대칭 적용했다.</p>
+</section>
+
+<section id="steering">
+  <h2>조향 작동</h2>
+  <p>스티어링 휠 ±446.4°(2.48회전)를 왕복하는 동안의 전체도와 평면도. 평면도의 휠·타이어는 반투명이다.</p>
+  <figure class="wide"><img src="__GIF_SWEEP__" alt="조향 왕복 애니메이션"><figcaption>록투록 왕복 애니메이션. 왼쪽: 전방 좌측 위에서 본 전체도, 오른쪽: 평면도(앞이 위).</figcaption></figure>
+  <figure class="wide"><img src="__IMG_TOP3__" alt="평면도 세 자세"><figcaption>평면도: 좌회전 풀 록 · 직진 · 우회전 풀 록. 랙이 우측으로 밀리면(좌회전) 뒤쪽 조향 암이 밀려 휠 앞이 왼쪽을 향한다. 안쪽 바퀴가 더 크게 꺾인다.</figcaption></figure>
+  <figure class="wide"><img src="__IMG_FRONT3__" alt="정면도 세 자세"><figcaption>차 앞에서 본 세 자세(휠 반투명). 스티어링 휠 12시 표시(빨강)가 돌아간 양을 보여 준다.</figcaption></figure>
+  <div class="grid two">
+    <figure><img src="__IMG_LEFT__" alt="좌회전 풀 록 전체도"><figcaption>좌회전 풀 록: 랙 +77.0 mm, 좌륜 +39.7°, 우륜 +32.7°.</figcaption></figure>
+    <figure><img src="__IMG_RIGHT__" alt="우회전 풀 록 전체도"><figcaption>우회전 풀 록: 랙 −77.0 mm, 좌륜 −32.7°, 우륜 −39.7°.</figcaption></figure>
+  </div>
+  <h3>랙-피니언 맞물림</h3>
+  <div class="grid two">
+    <figure><img src="__IMG_RACK__" alt="랙-피니언 맞물림 확대"><figcaption>하우징을 투과해 본 랙-피니언. 스티어링 휠 90° 회전에 랙이 15.5 mm 이동한다.</figcaption></figure>
+    <figure><img src="__GIF_RACK__" alt="랙-피니언 애니메이션"><figcaption>스티어링 휠 ±180° 범위의 맞물림 애니메이션. 전 범위에서 치면 공통 부피 0, 최소 간극 0.035 mm.</figcaption></figure>
+  </div>
+  <figure class="wide"><img src="__IMG_CORNER_LOCK__" alt="우회전 풀 록 RH 코너 바깥쪽"><figcaption>우회전 풀 록의 RH 코너를 바깥에서 본 모습(휠 숨김). 너클·디스크·캘리퍼가 킹핀축 둘레로 39.7° 돌아갔다.</figcaption></figure>
+</section>
+
+<section id="viewer">
+  <h2>대화형 뷰어</h2>
+  <p>FreeCAD에서 내보낸 메시(__N_PARTS__개 형상, 삼각형 __N_TRI__개, 면별로 평균한 꼭짓점 법선)를 브라우저에서 같은 기구학으로 움직인다. 랙 부트는 길이가 변하는 비강체라 스케일 행렬로 신축시킨다. 드래그로 회전, 휠로 확대, 오른쪽 버튼 또는 Shift+드래그로 이동. 3D 라이브러리(three.js)를 CDN에서 불러오므로 인터넷 연결이 필요하다.</p>
+  <div class="viewer">
+    <div class="stage"><canvas id="cv" aria-label="3D 뷰어"></canvas><div class="msg" id="viewer-msg">3D 뷰어를 불러오는 중…</div></div>
+    <div class="controls">
+      <div class="row">
+        <label for="sw">스티어링 휠 각</label>
+        <input type="range" id="sw" min="-446.4" max="446.4" step="0.2" value="0">
+        <button type="button" id="b-left">좌 끝</button><button type="button" id="b-center">중립</button><button type="button" id="b-right">우 끝</button><button type="button" id="b-play">재생</button>
+      </div>
+      <div class="row">
+        <label for="view">시점</label>
+        <select id="view"><option value="overview">전체(전방 좌측 위)</option><option value="rear">전체(후방 우측 위)</option><option value="top">평면</option><option value="front">정면</option><option value="rack">랙-피니언 확대</option><option value="corner">RH 코너</option><option value="column">조향 컬럼</option></select>
+        <label><input type="checkbox" id="c-wheels" checked> 휠·타이어 표시</label>
+        <label><input type="checkbox" id="c-ghost"> 휠·타이어 반투명</label>
+      </div>
+      <div class="readout">
+        <div><div class="k">스티어링 휠</div><div class="v" id="r-sw">+0°</div></div>
+        <div><div class="k">랙 변위</div><div class="v" id="r-rack">+0.0 mm</div></div>
+        <div><div class="k">좌륜 조향각</div><div class="v" id="r-lh">+0.00°</div></div>
+        <div><div class="k">우륜 조향각</div><div class="v" id="r-rh">+0.00°</div></div>
+        <div><div class="k">캠버 좌 / 우</div><div class="v" id="r-cam">−0.50° / −0.50°</div></div>
+        <div><div class="k">바 회전 좌 / 우</div><div class="v" id="r-stab">0.00° / 0.00°</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kinematics">
+  <h2>조향 기구학 수치</h2>
+  <div class="grid two">
+    <div class="chartbox">__CHART_STEER__<div class="legend"><span><span class="sw s1"></span>좌륜</span><span><span class="sw s2"></span>우륜</span><span><span class="sw s3"></span>외륜각 기준 100% 애커만 내륜(점선)</span></div></div>
+    <div class="chartbox">__CHART_CAMBER__<div class="legend"><span><span class="sw s1"></span>좌륜 캠버</span><span><span class="sw s2"></span>우륜 캠버</span></div></div>
+  </div>
+  <p>풀 록에서 내륜 __INNER__°, 외륜 __OUTER__°. 외륜각 기준 100% 애커만 내륜은 41.8°이므로 애커만 비율은 __ACK__%다. 내륜은 킹핀각·캐스터 때문에 풀 록에서 캠버가 __CAM_IN__°까지 양으로 변하고, 외륜은 __CAM_OUT__°다. 접지점 높이는 내륜 __JACK_IN__ mm, 외륜 __JACK_OUT__ mm 변해 차체가 들린다.</p>
+  <div class="grid two">
+    <div class="chartbox">__CHART_RATIO__<div class="legend"><span><span class="sw s1"></span>조향비 = 스티어링 휠 각 ÷ 좌우 평균 조향각</span></div></div>
+    <div class="stats">
+      <div>조향비 중립 부근 <b>__RATIO_CENTER__</b>, 360°에서 <b>__RATIO360__</b>(제원 12.9), 풀 록 <b>__RATIO_LOCK__</b></div>
+      <div>회전 반경: 외측 타이어 중심 궤적 <b>__RWHEEL__ m</b>, 타이어 바깥 모서리 <b>__RCURB__ m</b>(제원 5.40 m). 축거 ÷ sin(외륜각) 식으로는 <b>__RSIMPLE__ m</b></div>
+      <div>볼조인트 최대 꺾임각: 타이로드 엔드 <b>__SWING_OTR__°</b>, 이너 타이로드 <b>__SWING_ITR__°</b>, 링크 상단 <b>__SWING_LT__°</b>, 링크 하단 <b>__SWING_LB__°</b></div>
+      <div>유니버설 조인트 꺾임각: 상부 <b>__UJ_UP__°</b>, 하부 <b>__UJ_LO__°</b> (1:1 전달 가정)</div>
+      <div>타이로드 길이 <b>__TIEROD__ mm</b>, 스태빌라이저 링크 길이 <b>__SLINK__ mm</b></div>
+      <div>풀 록 스태빌라이저 바 회전: 내륜 쪽 <b>__STAB_IN__°</b>, 외륜 쪽 <b>__STAB_OUT__°</b> (좌우 차이 = 바 비틀림)</div>
+    </div>
+  </div>
+  <details><summary>스티어링 휠 각별 수치 표</summary>__SW_TABLE__</details>
+</section>
+
+<section id="suspension">
+  <h2>서스펜션 설계 점검</h2>
+  <p>FreeCAD 모델은 조향만 구동하지만, 추정 하드포인트가 서스펜션으로서 말이 되는지 설계 점검 스크립트(cn7_design_check.py)에서 맥퍼슨 일반 기구학으로 확인했다. 로어암을 돌려 휠을 상하로 움직이고, 댐퍼축이 상부 마운트를 지나며 타이로드 길이가 일정하다는 조건을 푼 결과다.</p>
+  <div class="grid two">
+    <div class="chartbox">__CHART_BUMP_TOE__<div class="legend"><span><span class="sw s1"></span>토인 변화(우륜). 양 = 토인, 음 = 토아웃</span></div></div>
+    <div class="chartbox">__CHART_BUMP_CAMBER__<div class="legend"><span><span class="sw s2"></span>캠버(우륜). 설계 자세 −0.5°</span></div></div>
+  </div>
+  <div class="stats">
+    <div>범프 스티어: +50 mm 범프에서 토아웃 <b>__BUMP_TOE50__°</b>, −50 mm 리바운드에서 토인 <b>__REB_TOE50__°</b> (약 −0.03°/10 mm)</div>
+    <div>캠버 변화율 <b>__CAMGAIN__°/50 mm</b> (범프에서 네거티브 증가)</div>
+    <div>프런트 뷰 순간 중심 Y −2,520 / Z 328 mm, 롤 센터 높이 <b>__RC__ mm</b></div>
+    <div>스크럽 반경 <b>−10 mm</b>, 캐스터 트레일 <b>__TRAIL__ mm</b>, 킹핀 오프셋(휠 센터 높이) <b>__KPOFF__ mm</b></div>
+  </div>
+  <details><summary>휠 변위별 수치 표</summary>__BUMP_TABLE__</details>
+</section>
+
+<section id="verification">
+  <h2>검증</h2>
+  <p>기구학 모듈의 숫자를 믿지 않고 조립된 FreeCAD 형상에서 다시 쟀다. 볼은 구면 솔리드, 소켓은 구면 홈으로 만들어 두 구면 중심의 전역 좌표 차이로 닫힘을 확인하고, 조향각은 허브 플랜지 원통면의 축에서 계산했다. 저장한 FCStd는 별도 프로세스(freecadcmd)에서 다시 열어 같은 결과를 확인했다.</p>
+  <h3>공개 제원 대비</h3>
+  __SPEC_TABLE__
+  <h3>닫힘 · 맞물림 · 간섭</h3>
+  __CLOSURE_TABLE__
+  <h3>최소 간극 (RH, 9개 자세)</h3>
+  <div class="grid two">
+    <div class="chartbox">__CHART_CLEAR__</div>
+    <div>__CLR_TABLE__</div>
+  </div>
+  <p>랙 바–하우징 1.0 mm는 풀 록 스토퍼로 의도한 값이다. 피스톤 로드·어퍼 시트와 인슐레이터의 간극은 댐퍼축이 킹핀축 둘레로 원뿔 운동할 때 가장 좁아진다. 너클–타이로드 엔드 5.9 mm, 타이로드–로어암 9.0 mm, 스트럿–타이어 15.5 mm는 실차 기준으로 빠듯한 편이다.</p>
+</section>
+
+<section id="limits">
+  <h2>한계와 미반영</h2>
+  <ul>
+    <li>하드포인트는 공개 제원에 정합하도록 역산·추정한 값이다. 현대 설계 데이터와 일치한다는 근거는 없다.</li>
+    <li>조향만 구동한다. 상하 스트로크·롤·부시 변형은 FreeCAD 모델에 없고, 범프 스티어는 설계 점검 스크립트의 계산값이다.</li>
+    <li>최소 회전 반경 __RCURB__ m는 회전 중심을 내·외륜 cot 평균으로 잡고 외측 타이어 바깥 모서리까지 잰 값이다. 정의를 다르게 두면(축거 ÷ sin 외륜각) __RSIMPLE__ m가 되므로, 제원 5.40 m와의 일치는 이 정의 가정에 달려 있다.</li>
+    <li>스태빌라이저 링크 상단 볼조인트 꺾임각 __SWING_LT__°, 상부 유니버설 조인트 꺾임각 __UJ_UP__°는 일반적인 허용 범위의 경계에 있다. 컬럼·피니언 배치를 추정한 결과다.</li>
+    <li>랙-피니언은 평치로 단순화했고 실차의 헬리컬 치형·가변 기어비는 반영하지 않았다. 유니버설 조인트는 1:1로 전달한다.</li>
+    <li>드라이브샤프트(와 그 CV 부트), 파워트레인, 차체, 타이어 처짐 형상은 없다. 타이어는 자유 반경 317 mm로 그렸고 휠 센터 높이만 정하중 반경 300 mm로 두어 지면 아래로 17 mm 들어간다.</li>
+    <li>v2 형상은 실물 사진을 참고한 근사다. 구성(둘레형 프레임, 4볼트 베어링, 트윈 스포크)은 사진으로 확인했지만 곡률·두께·리브 위치는 추정이고, 주조 필렛은 로프트 단면의 라운드로 표현했을 뿐 접합부 필렛은 넣지 않았다.</li>
+  </ul>
+</section>
+
+<section id="files">
+  <h2>산출물과 재현</h2>
+  <p>폴더 <code>C:\_PYTHON\0_CK_Project\20. FreeCad_MCP\cn7_front_suspension\</code></p>
+  <ul>
+    <li><code>CN7_FrontSuspension.FCStd</code> — 조립 모델(직진 자세로 저장). <code>CN7_Steering_Demo.FCMacro</code>를 FreeCAD 매크로 메뉴에서 실행하면 조향 슬라이더 패널이 뜬다.</li>
+    <li><code>cn7_kinematics.py</code> 제원·하드포인트·닫힌 해 기구학 · <code>cn7_build.py</code> 형상 생성 · <code>cn7_steer.py</code> 자세 적용·패널 · <code>cn7_verify.py</code> 형상 기반 검증 · <code>cn7_design_check.py</code> 역산·범프 스티어·롤 센터 · <code>cn7_render.py</code>, <code>cn7_capture.py</code> 이미지 · <code>cn7_export_mesh.py</code>, <code>cn7_report.py</code> 이 보고서.</li>
+    <li><code>verification.json</code> — 검증 수치 원본. <code>shots/</code> — 이미지와 GIF.</li>
+    <li>재현: FreeCAD 1.0.2에서 <code>cn7_build.build()</code> → <code>cn7_verify.run_all(doc, 'verification.json')</code> → <code>cn7_render.stills()/animation()</code>. 단독 계산은 FreeCAD 번들 Python(numpy·scipy)으로 <code>python cn7_kinematics.py</code>, <code>python cn7_design_check.py</code>.</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <h2>출처</h2>
+  <ul>
+    <li><a href="https://www.hyundainews.com/assets/documents/original/50451-446532021ElantraSpecifications20220713.pdf">2021 Elantra Specifications — Hyundai Newsroom (PDF)</a>: 조향비 12.9, 록투록 2.48, 회전 반경 17.72 ft, 윤거, 스태빌라이저 22.2×3.6t, 디스크 11.0인치</li>
+    <li><a href="https://www.helantra7.com/hyundai_elantra_cn7_specifications-3475.html">Hyundai Elantra (CN7) Service Manual — Suspension Specifications</a>: 캠버·캐스터·킹핀각·토, 휠·타이어 사양</li>
+    <li><a href="https://www.helantra7.com/hyundai_elantra_cn7_specifications-3500.html">Service Manual — Steering Specifications</a>: 랙 스트로크 154 mm, 최대 조향각 39.7°/32.7°</li>
+    <li><a href="https://www.helantra7.com/hyundai_elantra_cn7_components_and_components_location-3478.html">Service Manual — Front Suspension Components</a>: 서브프레임·기어박스·스태빌라이저·로어암 배치 구성도</li>
+    <li><a href="https://namu.wiki/w/%ED%98%84%EB%8C%80%20%EC%95%84%EB%B0%98%EB%96%BC/7%EC%84%B8%EB%8C%80">현대 아반떼/7세대 — 나무위키</a>: 휠 크기별 윤거 1,593/1,585/1,579/1,566 mm</li>
+    <li><a href="https://www.elementwheels.com/wheels/hyundai/elantra">Element Wheels — Elantra fitment</a>: PCD 5×114.3, 허브 보어 67.1, M12×1.5</li>
+    <li><a href="https://awrswheels.com/product/factory-oem-17-wheel-fits-2021-2023-hyundai-elantra-52910aa300">AWRS Wheels — 52910-AA300</a>: 17×7J, 옵셋 49, 5-트윈 스포크 디자인 사진</li>
+    <li><a href="https://ahparts.com/buy-used/2021-hyundai-elantra-front-passenger-spindle-knuckle-hub-51716-aa000-51716aa000/468066-1">AH Parts — 너클 51716-AA000 사진</a>: 4볼트 허브 베어링 유닛, 더스트 실드, 암 배치</li>
+    <li><a href="https://ahparts.com/buy-used/2021-hyundai-elantra-front-stabilizer-sway-bar-w-links-54810-aa000-54810aa000/532282-1">AH Parts — 스태빌라이저 54810-AA000 사진</a>, SFV Auto — 크로스멤버 62405-AA100 사진: 둘레형 프레스 서브프레임 구성</li>
+  </ul>
+</section>
+</main>
+
+<footer>CN7 전륜 서스펜션 조향 모델 보고 · __DATE__ · FreeCAD __FREECAD__ / FreeCAD MCP · 하드포인트는 추정값이며 실차 데이터가 아니다.</footer>
+</div>
+
+<script type="application/json" id="chart-data">__CHART_DATA__</script>
+<script type="application/json" id="mesh-json">__MESH_JSON__</script>
+<script type="text/plain" id="mesh-bin">__MESH_B64__</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script>
+// 차트 호버: 가장 가까운 x 에 십자선과 값 표시
+(function () {
+  const CD = JSON.parse(document.getElementById('chart-data').textContent);
+  document.querySelectorAll('svg[data-chart]').forEach(function (svg) {
+    const d = CD[svg.dataset.chart]; if (!d) return;
+    const box = svg.parentElement;
+    const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; box.appendChild(tip);
+    const hover = svg.querySelector('.hover'), cross = hover.querySelector('.cross'), dots = hover.querySelectorAll('.dot');
+    const dec = parseInt((d.fmt.match(/\.(\d)/) || [0, 1])[1], 10);
+    const toX = v => d.sx[2] + (v - d.sx[0]) / (d.sx[1] - d.sx[0]) * (d.sx[3] - d.sx[2]);
+    const toY = v => d.sy[2] + (v - d.sy[0]) / (d.sy[1] - d.sy[0]) * (d.sy[3] - d.sy[2]);
+    svg.addEventListener('pointermove', function (ev) {
+      const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+      const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      const xv = d.sx[0] + (p.x - d.sx[2]) / (d.sx[3] - d.sx[2]) * (d.sx[1] - d.sx[0]);
+      let i = 0, best = Infinity; d.x.forEach((x, k) => { const e = Math.abs(x - xv); if (e < best) { best = e; i = k; } });
+      const X = toX(d.x[i]); cross.setAttribute('x1', X); cross.setAttribute('x2', X); hover.hidden = false;
+      let rows = '';
+      d.series.forEach((s, k) => {
+        const y = s.y[i], dot = dots[k];
+        if (y === null) { dot.setAttribute('r', 0); return; }
+        dot.setAttribute('r', 4); dot.setAttribute('cx', X); dot.setAttribute('cy', toY(y));
+        rows += '<div><span class="sw ' + s.cls + '"></span>' + s.name + ' <b>' + y.toFixed(dec) + '</b></div>';
+      });
+      tip.innerHTML = '<div class="tx">' + d.xlabel.split('[')[0].trim() + ' ' + d.x[i].toFixed(1) + '</div>' + rows;
+      tip.hidden = false;
+      const r = svg.getBoundingClientRect(), px = X / 640 * r.width;
+      tip.style.left = Math.max(0, Math.min(px + 14, r.width - tip.offsetWidth - 4)) + 'px'; tip.style.top = '10px';
+    });
+    svg.addEventListener('pointerleave', function () { hover.hidden = true; tip.hidden = true; });
+  });
+  // 3D 뷰어가 12초 안에 뜨지 않으면 안내 문구
+  setTimeout(function () {
+    if (!window.__cn7ViewerReady) {
+      const m = document.getElementById('viewer-msg');
+      if (m) m.textContent = '3D 뷰어를 불러오지 못했다(three.js CDN 연결 필요). 위의 애니메이션과 그림으로 같은 내용을 볼 수 있다.';
+    }
+  }, 12000);
+})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+// ---------------- 기구학 (cn7_kinematics.pose 의 JS 이식)
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const scl = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+const norm = a => Math.hypot(a[0], a[1], a[2]);
+const unit = a => scl(a, 1 / norm(a));
+const I3 = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+function rodrigues(k, ang) {
+  k = unit(k); const c = Math.cos(ang), s = Math.sin(ang), C = 1 - c, [x, y, z] = k;
+  return [[c + x * x * C, x * y * C - z * s, x * z * C + y * s], [y * x * C + z * s, c + y * y * C, y * z * C - x * s], [z * x * C - y * s, z * y * C + x * s, c + z * z * C]];
+}
+const mv = (R, v) => [dot(R[0], v), dot(R[1], v), dot(R[2], v)];
+const mm = (A, B) => A.map(r => [0, 1, 2].map(j => r[0] * B[0][j] + r[1] * B[1][j] + r[2] * B[2][j]));
+const mT = R => [[R[0][0], R[1][0], R[2][0]], [R[0][1], R[1][1], R[2][1]], [R[0][2], R[1][2], R[2][2]]];
+const Trot = (c, k, ang) => { const R = rodrigues(k, ang); return { R, t: sub(c, mv(R, c)) }; };
+const Ttrans = d => ({ R: I3, t: d });
+const compose = (A, B) => ({ R: mm(A.R, B.R), t: add(mv(A.R, B.t), A.t) });
+const apply = (T, p) => add(mv(T.R, p), T.t);
+function TtwoPoint(a0, b0, a1, b1) {
+  const d0 = unit(sub(b0, a0)), d1 = unit(sub(b1, a1)), ax = cross(d0, d1), sn = norm(ax);
+  const R = sn < 1e-12 ? I3 : rodrigues(scl(ax, 1 / sn), Math.atan2(sn, dot(d0, d1)));
+  return { R, t: sub(a1, mv(R, a0)) };
+}
+const wrap = x => ((x + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+function solveRotation(c, k, p0, target, L, prefer = 0) {
+  k = unit(k); const p = sub(p0, c), r = sub(target, c), kp = dot(k, p), kr = dot(k, r);
+  const a = dot(r, p) - kr * kp, b = dot(r, cross(k, p)), cc = (dot(p, p) + dot(r, r) - L * L) / 2 - kr * kp;
+  const rho = Math.hypot(a, b); if (Math.abs(cc) > rho) throw new Error('closure');
+  const base = Math.atan2(b, a), d = Math.acos(cc / rho), c1 = wrap(base + d), c2 = wrap(base - d);
+  return Math.abs(c1 - prefer) <= Math.abs(c2 - prefer) ? c1 : c2;
+}
+function twistAbout(a, e0, e1) {
+  const p0 = sub(e0, scl(a, dot(e0, a))), p1 = sub(e1, scl(a, dot(e1, a)));
+  return Math.atan2(dot(cross(p0, p1), a), dot(p0, p1));
+}
+const steerAngle = (n, side) => { let f = cross([0, 0, 1], n); if (side === 'LH') f = scl(f, -1); return Math.atan2(-f[1], -f[0]) * 180 / Math.PI; };
+const camberAngle = n => -Math.asin(n[2]) * 180 / Math.PI;
+
+const M = JSON.parse(document.getElementById('mesh-json').textContent);
+const KIN = M.kin, EY = [0, 1, 0];
+function Tboot(side, s) {                       // 부트: 하우징 끝을 고정점으로 Y 방향 신축(비강체)
+  const sgn = side === 'RH' ? 1 : -1, k = (KIN.BOOT_L0 + sgn * s) / KIN.BOOT_L0, ey = sgn * KIN.HOUSING_HALF;
+  return { R: [[1, 0, 0], [0, k, 0], [0, 0, 1]], t: [0, ey - k * ey, 0] };
+}
+function pose(sw) {
+  const phi = sw * Math.PI / 180, s = KIN.R_PITCH * phi, T = {}, side = {};
+  T.Rack = Ttrans([0, s, 0]); T.Pinion = Trot(KIN.PIN_O, KIN.PIN_A, phi); T.IShaft = Trot(KIN.J2, KIN.ISH_UP, phi); T.Column = Trot(KIN.J1, KIN.COL_UP, phi);
+  for (const sd of ['RH', 'LH']) {
+    const hp = KIN.HP[sd], itr = add(hp.ITR, [0, s, 0]);
+    const th = solveRotation(hp.LBJ, hp.K, hp.OTR, itr, KIN.TIE_ROD_LEN), Tk = Trot(hp.LBJ, hp.K, th);
+    const otr = apply(Tk, hp.OTR), n = mv(Tk.R, hp.N), top = apply(Tk, hp.SLINK_TOP);
+    const psi = solveRotation(KIN.STAB_C, EY, hp.SLINK_BOT, top, KIN.SLINK_LEN), Tb = Trot(KIN.STAB_C, EY, psi), bot = apply(Tb, hp.SLINK_BOT);
+    T['Knuckle_' + sd] = Tk; T['TieRod_' + sd] = TtwoPoint(hp.ITR, hp.OTR, itr, otr); T['StabBar_' + sd] = Tb;
+    const Ttp = TtwoPoint(hp.SLINK_BOT, hp.SLINK_TOP, bot, top), la = unit(sub(hp.SLINK_TOP, hp.SLINK_BOT)), RtpT = mT(Ttp.R);
+    const spin = (twistAbout(la, hp.STRUT_EY, mv(RtpT, mv(Tk.R, hp.STRUT_EY))) + twistAbout(la, EY, mv(RtpT, mv(Tb.R, EY)))) / 2;
+    T['StabLink_' + sd] = compose(Ttp, Trot(hp.SLINK_BOT, la, spin));
+    T['Boot_' + sd] = Tboot(sd, s);
+    side[sd] = { steer: steerAngle(n, sd) - steerAngle(hp.N, sd), camber: camberAngle(n), stab: psi * 180 / Math.PI };
+  }
+  return { s, T, side };
+}
+window.cn7pose = pose;
+
+// ---------------- 장면
+const canvas = document.getElementById('cv'), stage = canvas.parentElement, msg = document.getElementById('viewer-msg');
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(css('--surface-2'));
+const camera = new THREE.PerspectiveCamera(32, 16 / 9, 20, 30000);
+camera.up.set(0, 0, 1);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x6b7785, 0.85));
+const sun = new THREE.DirectionalLight(0xffffff, 1.3); sun.position.set(-1800, -2600, 3200); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, 0.5); fill.position.set(2500, 1500, 1200); scene.add(fill);
+const grid = new THREE.GridHelper(4400, 22, new THREE.Color(css('--axis')), new THREE.Color(css('--line')));
+grid.rotation.x = Math.PI / 2; grid.position.set(300, 0, 0); scene.add(grid);
+
+const bin = Uint8Array.from(atob(document.getElementById('mesh-bin').textContent.trim()), c => c.charCodeAt(0));
+const groups = {}, wheelMeshes = [];
+for (const b of M.bodies) { const g = new THREE.Group(); g.matrixAutoUpdate = false; groups[b] = g; scene.add(g); }
+for (const p of M.parts) {
+  const geo = new THREE.BufferGeometry();
+  const q = new Int16Array(bin.buffer, p.pos_offset, p.nv * 3), pos = new Float32Array(p.nv * 3);
+  for (let i = 0; i < pos.length; i++) { const k = i % 3; pos[i] = p.lo[k] + (q[i] + 32768) / 65535 * (p.hi[k] - p.lo[k]); }
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(bin.buffer, p.nrm_offset, p.nv * 3), 3, true));
+  geo.setIndex(new THREE.BufferAttribute(p.idx_type === 'u16' ? new Uint16Array(bin.buffer, p.idx_offset, p.nt * 3) : new Uint32Array(bin.buffer, p.idx_offset, p.nt * 3), 1));
+  const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(...p.color), roughness: 0.58, metalness: 0.15 });
+  if (p.transparency > 0) { mat.transparent = true; mat.opacity = 1 - p.transparency / 100; mat.side = THREE.DoubleSide; mat.depthWrite = false; }
+  else mat.side = THREE.DoubleSide;
+  const mesh = new THREE.Mesh(geo, mat); mesh.userData.base = { transparent: mat.transparent, opacity: mat.opacity };
+  groups[p.body].add(mesh);
+  if (/^(Wheel|Tire|WheelNuts|CenterCap)_/.test(p.name)) wheelMeshes.push(mesh);
+}
+
+// 궤도 카메라: Z-up 구면 좌표
+const cam = { target: new THREE.Vector3(190, -90, 400), r: 3000, az: 0, el: 0 };
+function setView(dir, target, height) {
+  const d = new THREE.Vector3(...dir).normalize();
+  cam.target.set(...target); cam.r = height / (2 * Math.tan(camera.fov * Math.PI / 360));
+  cam.el = Math.max(-1.5, Math.min(1.5, Math.asin(-d.z))); cam.az = Math.atan2(-d.y, -d.x); updateCamera();
+}
+function updateCamera() {
+  const ce = Math.cos(cam.el);
+  camera.position.set(cam.target.x + cam.r * ce * Math.cos(cam.az), cam.target.y + cam.r * ce * Math.sin(cam.az), cam.target.z + cam.r * Math.sin(cam.el));
+  camera.lookAt(cam.target); render();
+}
+const VIEWS = {
+  overview: [[0.72, 0.52, -0.46], [190, -90, 400], 1900], rear: [[-0.70, -0.50, -0.50], [250, 0, 450], 1900],
+  top: [[-0.001, 0, -1], [250, 0, 0], 1900], front: [[1, 0, 0.001], [0, 0, 500], 1500],
+  rack: [[0.55, 0.25, -0.80], [150, -190, 255], 170], corner: [[-0.55, 0.75, -0.35], [40, 640, 420], 780], column: [[-0.75, 0.45, -0.48], [560, -300, 600], 900],
+};
+let drag = null;
+canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey }; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', e => {
+  if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
+  if (drag.pan) {
+    const right = new THREE.Vector3(), up = new THREE.Vector3(); camera.matrixWorld.extractBasis(right, up, new THREE.Vector3());
+    const k = cam.r * 0.0012; cam.target.addScaledVector(right, -dx * k).addScaledVector(up, dy * k);
+  } else { cam.az -= dx * 0.006; cam.el = Math.max(-1.5, Math.min(1.55, cam.el + dy * 0.006)); }
+  updateCamera();
+});
+canvas.addEventListener('pointerup', () => { drag = null; });
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+canvas.addEventListener('wheel', e => { e.preventDefault(); cam.r = Math.max(150, Math.min(15000, cam.r * (e.deltaY > 0 ? 1.12 : 0.89))); updateCamera(); }, { passive: false });
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); render();
+}
+new ResizeObserver(resize).observe(stage);
+function render() { renderer.render(scene, camera); }
+
+// ---------------- 조향 입력
+const slider = document.getElementById('sw'), out = id => document.getElementById(id);
+const f1 = (v, u) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + u, f2 = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2) + '°';
+function applyPose(sw) {
+  const p = pose(sw);
+  for (const [name, T] of Object.entries(p.T)) {
+    const g = groups[name]; if (!g) continue; const R = T.R, t = T.t;
+    g.matrix.set(R[0][0], R[0][1], R[0][2], t[0], R[1][0], R[1][1], R[1][2], t[1], R[2][0], R[2][1], R[2][2], t[2], 0, 0, 0, 1);
+    g.matrixWorldNeedsUpdate = true;
+  }
+  out('r-sw').textContent = (sw >= 0 ? '+' : '−') + Math.abs(sw).toFixed(0) + '°';
+  out('r-rack').textContent = f1(p.s, ' mm');
+  out('r-lh').textContent = f2(p.side.LH.steer); out('r-rh').textContent = f2(p.side.RH.steer);
+  out('r-cam').textContent = f2(p.side.LH.camber) + ' / ' + f2(p.side.RH.camber);
+  out('r-stab').textContent = f2(p.side.LH.stab) + ' / ' + f2(p.side.RH.stab);
+  render();
+}
+slider.addEventListener('input', () => applyPose(+slider.value));
+const LOCK = KIN.SW_LOCK_DEG;
+document.getElementById('b-left').onclick = () => { slider.value = LOCK; applyPose(LOCK); };
+document.getElementById('b-center').onclick = () => { slider.value = 0; applyPose(0); };
+document.getElementById('b-right').onclick = () => { slider.value = -LOCK; applyPose(-LOCK); };
+let playing = false, dir = 1;
+const playBtn = document.getElementById('b-play');
+function tick() {
+  if (!playing) return;
+  let v = +slider.value + dir * 6; if (v >= LOCK) { v = LOCK; dir = -1; } else if (v <= -LOCK) { v = -LOCK; dir = 1; }
+  v = Math.round(v * 5) / 5;
+  slider.value = v; applyPose(v); requestAnimationFrame(tick);
+}
+playBtn.onclick = () => { playing = !playing; playBtn.textContent = playing ? '정지' : '재생'; if (playing) requestAnimationFrame(tick); };
+document.getElementById('view').addEventListener('change', e => setView(...VIEWS[e.target.value]));
+document.getElementById('c-wheels').addEventListener('change', e => { wheelMeshes.forEach(m => m.visible = e.target.checked); render(); });
+document.getElementById('c-ghost').addEventListener('change', e => {
+  wheelMeshes.forEach(m => { m.material.transparent = e.target.checked; m.material.opacity = e.target.checked ? 0.3 : 1; m.material.depthWrite = !e.target.checked; m.material.needsUpdate = true; });
+  render();
+});
+if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { scene.background = new THREE.Color(css('--surface-2')); render(); });
+
+setView(...VIEWS.overview);
+resize();
+applyPose(0);
+msg.hidden = true;
+window.__cn7ViewerReady = true;
+</script>
+</body>
+</html>

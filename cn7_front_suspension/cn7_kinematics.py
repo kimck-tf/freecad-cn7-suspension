@@ -201,7 +201,23 @@ UJ_ANGLE_UPPER = degrees(acos(ISH_UP @ COL_UP))
 UJ_ANGLE_LOWER = degrees(acos(ISH_UP @ PIN_A))
 
 BODIES = ['Rack', 'Pinion', 'IShaft', 'Column', 'Knuckle_RH', 'Knuckle_LH', 'TieRod_RH', 'TieRod_LH',
-          'StabBar_RH', 'StabBar_LH', 'StabLink_RH', 'StabLink_LH']
+          'StabBar_RH', 'StabBar_LH', 'StabLink_RH', 'StabLink_LH', 'Boot_RH', 'Boot_LH']
+
+# 랙 부트(주름관): 하우징 끝에 고정, 반대쪽은 이너 타이로드와 함께 움직인다 -> 길이가 랙 변위만큼 변한다
+RACK_HALF = EST['itr_y'] - 22.0                                          # 랙 바 끝(이너 타이로드 소켓 시작)
+HOUSING_HALF = RACK_HALF - S_MAX - 31.0                                  # 하우징 끝(풀 록에서 소켓과 스토퍼 사이 21 mm)
+BOOT_L0 = RACK_HALF + 34.0 + 10.0 - HOUSING_HALF                         # 직진 자세의 부트 길이(작은 칼라는 소켓 바로 밖)
+
+
+def T_boot(side, s):
+    """부트의 비강체(축 방향 신축) 변환: 하우징 끝을 고정점으로 Y 방향 스케일"""
+    sgn = 1.0 if side == 'RH' else -1.0
+    L = BOOT_L0 + sgn * s
+    e = np.array([EST['rack_x'], sgn * HOUSING_HALF, EST['rack_z']])
+    T = np.eye(4)
+    T[1, 1] = L / BOOT_L0
+    T[:3, 3] = e - T[:3, :3] @ e
+    return T, L
 
 
 def steer_angle(n, side):
@@ -247,6 +263,7 @@ def pose(sw_deg):
         spin = (twist_about(la, hp['STRUT_EY'], Ttp[:3, :3].T @ e_t1) + twist_about(la, EY, Ttp[:3, :3].T @ e_b1)) / 2
         Tl = Ttp @ T_rot(hp['SLINK_BOT'], la, spin)
         T['StabLink_' + side] = Tl
+        T['Boot_' + side], boot_len = T_boot(side, s)
         Tt = T['TieRod_' + side]
         swing = dict(                                    # 볼조인트 꺾임각(스터드 축과 소켓 축 사이) [deg]
             otr=angle_between(Tk[:3, :3] @ Z, Tt[:3, :3] @ Z),
@@ -256,7 +273,7 @@ def pose(sw_deg):
         out['side'][side] = dict(
             theta_deg=degrees(th), steer_deg=steer_angle(n, side) - steer_angle(hp['N'], side),
             camber_deg=camber_angle(n), stab_deg=degrees(psi), itr=itr, otr=otr, n=n,
-            wc=apply(Tk, hp['WC']), cp_dz=apply(Tk, hp['CP'])[2], slink_top=top, slink_bot=bot, swing=swing)
+            wc=apply(Tk, hp['WC']), cp_dz=apply(Tk, hp['CP'])[2], slink_top=top, slink_bot=bot, swing=swing, boot_len=boot_len)
     return out
 
 

@@ -30,7 +30,6 @@ def wheel_transparency(val):
         for s in ('RH', 'LH'):
             vo = doc().getObject('%s_%s' % (n, s)).ViewObject
             vo.Transparency = val
-            vo.DisplayMode = 'Shaded' if val else 'Flat Lines'   # 반투명일 때는 모서리선을 숨긴다
 
 
 def shot(view, path, size):
@@ -157,3 +156,36 @@ def rack_animation(path=None):
     os.remove(tmp)
     frames[0].save(path, save_all=True, append_images=frames[1:], duration=80, loop=0, optimize=True)
     return path, len(frames)
+
+
+DETAIL_VIEWS = {  # 보고서용 추가 각도: 이름 -> (방향, 중심, 세로 범위, 위, 원근, 휠 표시, 조향각)
+    'rear_iso': ((-0.70, -0.50, -0.50), (250, 0, 450), 1800, (0, 0, 1), True, True, 0.0),
+    'side_lh': ((0, 1, 0), (420, 0, 500), 1250, (0, 0, 1), False, True, 0.0),
+    'bottom': ((0.25, 0.1, 0.96), (150, 0, 200), 1500, (-1, 0, 0), False, True, 0.0),
+    'strut_top': ((0.6, 0.55, -0.58), (40, 600, 800), 420, (0, 0, 1), True, False, 0.0),
+    'knuckle_outer': ((0.3, -0.9, -0.3), (20, 760, 320), 520, (0, 0, 1), True, False, 0.0),
+    'lca_above': ((-0.25, 0.30, -0.92), (150, 570, 190), 760, (0, 0, 1), True, False, 0.0),
+    'column': ((-0.75, 0.45, -0.48), (560, -300, 600), 900, (0, 0, 1), True, True, 0.0),
+    'stab_link': ((0.75, -0.55, -0.35), (120, 520, 330), 520, (0, 0, 1), True, False, 0.0),
+    'corner_lock_outer': ((0.3, -0.9, -0.3), (20, 760, 320), 620, (0, 0, 1), True, False, -LOCK),
+}
+
+
+def details(size=(1200, 800)):
+    """추가 각도 스크린샷 -> shots/detail_<이름>.png"""
+    os.makedirs(OUT, exist_ok=True)
+    out = []
+    for name, (d, t, h, up, persp, wheels, sw) in DETAIL_VIEWS.items():
+        p = cn7_steer.apply_pose(doc(), sw)
+        C.show_wheels(wheels)
+        C.set_camera(d, t, h, up, persp)
+        path = os.path.join(OUT, 'detail_%s.png' % name)
+        C.save(path, size)
+        img = Image.open(path).convert('RGB')
+        if abs(sw) > 0.5:
+            label(img, short(p), 22)
+        img.save(path)
+        out.append(path)
+    C.show_wheels(True)
+    cn7_steer.apply_pose(doc(), 0.0)
+    return out

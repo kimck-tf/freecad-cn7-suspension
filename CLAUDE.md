@@ -7,8 +7,8 @@ FreeCAD 1.1 + freecad-mcp 로 차량 섀시 기구(서스펜션·조향·브레�
 
 - git 이 추적하는 것은 루트 문서(`CLAUDE.md`·`README.md`)와 **`cn7_front_suspension/`** 뿐이다(현대 아반떼 CN7 전륜 맥퍼슨 +
   랙-피니언 조향 모델과 LH 너클 경량화 `knuckle_opt/`). 기본 브랜치는 `master`, 원격 저장소는 없다.
-- 모델 v2(10-07, `cn7_geo.py` 도입·`cn7_build.py` 등 수정·FCStd·`shots/` 갱신)는 작업 트리에만 있고 아직 커밋되지 않았다 — 커밋된
-  모델은 v1 이다. 너클 경량화는 작업 트리의 v2 모델에서 출발했다.
+- 모델은 v2(`cn7_build.VERSION`, 실물형 곡면·필렛·랙 부트)이고 너클 경량화도 v2 에서 출발했다. v1 결과는 `CN7_report_v1.html`·`shots/v1/`
+  와 커밋 fe9511c 에 있다.
 - 추적하지 않는 형제 폴더: `cn7_rear_suspension/`(후륜 멀티링크) · `brake_module/`(디스크 브레이크) · `cn7_damper_bracket_poc/` ·
   `freecad-mcp/`(상위 프로젝트 neka-nat/freecad-mcp 클론, 자체 .git — `.gitignore`) · `cn7_front_suspension/refs/`(내려받은 제3자
   자료 — `.gitignore`). 커밋에 섞지 않는다(`git add .`·`git add -A` 금지, 파일을 지정해 add).

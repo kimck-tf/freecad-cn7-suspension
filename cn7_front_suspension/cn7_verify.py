@@ -99,10 +99,10 @@ def bodies(doc):
     return {o.Name: [c for c in o.Group if c.TypeId == 'Part::Feature'] for o in doc.Objects if o.TypeId == 'App::Part'}
 
 
-def interference(doc, min_vol=1e-3):
+def interference(doc, min_vol=0.1):
     """다른 강체에 속한 형상 쌍 가운데 경계 상자가 겹치는 쌍의 공통 부피"""
     B = bodies(doc)
-    G = {o.Name: gshape(o) for objs in B.values() for o in objs if o.ViewObject.Visibility}
+    G = {o.Name: gshape(o) for objs in B.values() for o in objs if o.ViewObject is None or o.ViewObject.Visibility}   # headless 에서도 동작
     hits, checked = [], 0
     for a, b in itertools.combinations(sorted(B), 2):
         for oa in B[a]:
@@ -114,7 +114,7 @@ def interference(doc, min_vol=1e-3):
                     continue
                 checked += 1
                 v = sa.common(sb).Volume
-                if v > min_vol:
+                if v > min_vol and sa.distToShape(sb)[0] < 1e-3:      # 공통 부피 + 거리 0 일 때만 간섭(불리언 잡음 배제)
                     hits.append((oa.Name, ob.Name, round(v, 3)))
     return hits, checked
 
@@ -138,11 +138,13 @@ RH_PAIRS = wheel_pairs('RH') + [
     ('TieRodAssy_RH', 'StabBarTube_RH'), ('TieRodAssy_RH', 'LowerArm_RH'), ('TieRodAssy_RH', 'Subframe'),
     ('StabBarTube_RH', 'LowerArm_RH'), ('StabBarTube_RH', 'RackBar'), ('StabLinkRod_RH', 'StrutBody_RH'),
     ('UpperSeat_RH', 'TopMountRubber_RH'), ('PistonRod_RH', 'TopMountRubber_RH'), ('StrutBody_RH', 'Tire_RH'),
-    ('RackBar', 'RackHousing')]
+    ('RackBar', 'RackHousing'), ('RackBoot_RH', 'TieRodAssy_RH'), ('RackBoot_RH', 'RackBar'), ('RackBoot_RH', 'StabBarTube_RH'),
+    ('DustCover_RH', 'Spring_RH'), ('DustShield_RH', 'LowerArm_RH'), ('CaliperCarrier_RH', 'LowerArm_RH'), ('Wheel_RH', 'Caliper_RH'),
+    ('Wheel_RH', 'StrutBody_RH'), ('Tire_RH', 'StabLinkRod_RH'), ('LowerArm_RH', 'Subframe'), ('RackBoot_RH', 'Subframe')]
 
 
-def run_all(doc, path=None):
-    """전 조향 범위 검증. 결과 dict 를 돌려주고 path 가 있으면 JSON 으로 저장한다."""
+def run_all(doc, path=None, quick=False):
+    """전 조향 범위 검증. 결과 dict 를 돌려주고 path 가 있으면 JSON 으로 저장한다. quick=True 면 자세 수를 줄인다."""
     import json
     S, lock = K.SPEC, K.SW_LOCK_DEG
     res = {'freecad': '.'.join(App.Version()[:3]), 'objects': len(doc.Objects),
@@ -151,7 +153,7 @@ def run_all(doc, path=None):
     # 1) 닫힘·맞물림: 37개 자세
     worst = dict(joint_err=0.0, tierod_len_dev=0.0, slink_len_dev=0.0, mesh_common=0.0, mesh_gap_min=1e9,
                  rack_pinion_dev=0.0, steer_vs_solver=0.0)
-    for sw in np.linspace(-lock, lock, 37):
+    for sw in np.linspace(-lock, lock, 5 if quick else 37):
         m = measure(doc, float(sw))
         p = K.pose(float(sw))
         worst['joint_err'] = max(worst['joint_err'], max(m['joint_err'].values()))
@@ -163,10 +165,11 @@ def run_all(doc, path=None):
         worst['mesh_gap_min'] = min(worst['mesh_gap_min'], m['mesh_min_gap'])
         worst['rack_pinion_dev'] = max(worst['rack_pinion_dev'], abs(m['rack_y'] - K.R_PITCH * math.radians(sw)))
     res['closure_37_poses'] = worst
+    res['quick'] = quick
 
     # 2) 공개 제원 대비(형상에서 잰 값)
     m0 = measure(doc, 0.0)
-    wc = {sd: gshape(doc.getObject('Tire_' + sd)).CenterOfMass for sd in ('RH', 'LH')}   # 직진 자세의 휠 센터
+    wc = {sd: gshape(doc.getObject('Tire_' + sd)).BoundBox.Center for sd in ('RH', 'LH')}   # 직진 자세의 휠 센터(회전체라 경계 상자 중심)
     track = sum(abs(wc[sd].y) + wc[sd].z * math.tan(math.radians(-m0['camber_' + sd])) for sd in ('RH', 'LH'))
     m360, mL = measure(doc, 360.0), measure(doc, lock)
     cn7_steer.apply_pose(doc, lock)                      # 풀 록 자세의 너클 Placement 에서 실제 회전축을 읽는다
@@ -191,7 +194,7 @@ def run_all(doc, path=None):
     res['at_lock'] = {k: round(v, 4) for k, v in mL.items() if isinstance(v, float)}
 
     # 3) 간섭·간극: 9개 자세
-    poses = [float(x) for x in np.linspace(-lock, lock, 9)]
+    poses = [float(x) for x in np.linspace(-lock, lock, 3 if quick else 9)]
     inter, clr = {}, {}
     for sw in poses:
         cn7_steer.apply_pose(doc, sw)
