@@ -423,3 +423,10 @@ TO 저장소 `master` 의 원격 푸시, 스트럿 모멘트 강성을 판정에
 새 스크립트 추가분: `scripts/cast_geom.sh <이름> <run_dir> <offset> <t_min> [out 이름]`(재구성+실측만), `scripts/cast_table.py`(비교 표).
 주의: GPU 는 8 GB 라 to_cast·to_eval 은 한 번에 하나만(하나가 5 GB). CalculiX 도 한 번에 하나. 사용자 GUI PrePoMax(PID 41676)·FreeCAD 는 건드리지 않는다.
 진단용 임시 스크립트(스크래치패드): `diag_topo.py`, `diag_slice.py`, `diag_zoom.py`(점 둘레 단면), `diag_thin.py`(얇은 표본 위치), `diag_holes.py`, `dbg3.py`(이웃 겹침).
+
+## 13. 고도화 방안·양산 곡면화 조사 (2026-12-12, 제안만 — 실행한 실험 없음)
+
+- 사용자 요청: 너클 최적화를 파악하고 문헌·논문·오픈 저장소를 조사해 고도화 방안을 제안, 최적화 형상을 양산 수준 매끄러운 곡면 CAD(또는 메시)로 만드는 방법 포함.
+- 보고서 `reports/너클 최적화 고도화와 양산 곡면화.md`, 근거 노트 5편 `research_notes/너클 최적화 고도화와 양산 곡면화/`(실무·하중, 주조 제약 TO, TO→CAD 재구성, CAD 친화 최적화, 형상최적화·검증 도구). 둘 다 미커밋.
+- 요지: ① 절감률(−10 %/−31 %)은 공개 사례 범위 안, 격차는 정식화(스트럿 모멘트·응력·미스유즈·휠단 캠버/SAT 강성) ② 2차 높이장 형상은 FreeCAD `Part.BSplineSurface.approximate`(정규격자 높이장) + 구배 벽 + OCC 필렛으로 NURBS B-rep 직행(경로 B1), 중기엔 최적화 변수를 B-spline 제어점으로(S1) ③ 1차 유기형은 고품질 메시(A1) 기본, NURBS 는 상용(Rhino/Inspire) 기준선 — 공개 SubD→STEP 도구 없음.
+- 단기 PoC 후보(사용자 결정 대기): P0 형상 품질 검사 스크립트, P1 `c8_g` B1 재현(PrePoMax 메싱 성공·강성 ±2 %), P2 구배·필렛 스윕, P3 단위하중 응력 텐서 중첩으로 상대 강도 기준선, P4 pyLife FKM-linear, P5 CalculiX C3D10 좌표 감도 시험편. 상세 기준은 보고서 4장.
