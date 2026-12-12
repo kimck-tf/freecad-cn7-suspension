@@ -1,0 +1,179 @@
+{
+ "shape": "geom/pipe/c8_d_o75_tess.stl",
+ "volume_mesh": 610482.9928277369,
+ "watertight": false,
+ "voxel": 1.0,
+ "volume_voxel": 610544.0,
+ "topology": {
+  "bodies": 1,
+  "cavities": 0,
+  "through_holes": 10,
+  "through_holes_not_functional": 1,
+  "not_functional_unlocated": 0,
+  "other_openings": [
+   {
+    "at": [
+     7.4,
+     -727.5,
+     405.2
+    ],
+    "cells": 15629,
+    "closes": 1,
+    "radius": 11.0,
+    "in_base": false
+   }
+  ],
+  "base_through_holes": 10,
+  "base_not_functional": 1,
+  "new_openings": 1
+ },
+ "functional_holes": {
+  "bore": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 0.0
+  },
+  "hub_bolt1": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 0.0
+  },
+  "hub_bolt2": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 0.0
+  },
+  "hub_bolt3": {
+   "blocked_mm_in_tool": 4.0,
+   "blocked_mm_in_extension": 0.0
+  },
+  "hub_bolt4": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 0.0
+  },
+  "strut_bolt1": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 0.0
+  },
+  "strut_bolt2": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 0.0
+  },
+  "lbj_taper": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 9.0
+  },
+  "tre_taper": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 0.0
+  }
+ },
+ "draw_y": {
+  "columns": 18089,
+  "multi_interval_columns": 1980,
+  "footprint_holes": 6,
+  "footprint_hole_cells": [
+   5507,
+   187,
+   129,
+   128,
+   127,
+   61
+  ],
+  "base_multi_interval_columns": 1961,
+  "columns_with_more_intervals_than_base": 207,
+  "more_interval_patches": [
+   23,
+   18,
+   11,
+   8,
+   8,
+   6,
+   6,
+   6,
+   5,
+   5
+  ]
+ },
+ "thickness": {
+  "t_min_required": 8.0,
+  "samples_design": 78246,
+  "samples_wall": 69775,
+  "samples_original_wall": 8506,
+  "original_wall_below": 28,
+  "inherited_wall_below": 1062,
+  "original_wall_min": 5.032601974159479,
+  "min": 5.5104846565052865,
+  "p0_1": 7.7344123772010205,
+  "p1": 8.578025532220492,
+  "p5": 9.511086201667787,
+  "median": 18.139570728479885,
+  "frac_below": 0.0017107645290414736,
+  "frac_below_minus_half": 0.0006975933031042902,
+  "frac_below_8": 0.0017107645290414736,
+  "frac_below_12": 0.21432723769661335,
+  "thinnest": [
+   {
+    "p": [
+     -6.7,
+     -712.6,
+     382.1
+    ],
+    "t": 5.5104846565052865
+   },
+   {
+    "p": [
+     -7.1,
+     -713.4,
+     381.5
+    ],
+    "t": 5.916640141233802
+   },
+   {
+    "p": [
+     -6.9,
+     -711.8,
+     379.7
+    ],
+    "t": 6.043491552770138
+   },
+   {
+    "p": [
+     -7.1,
+     -713.5,
+     381.9
+    ],
+    "t": 6.08780048340559
+   },
+   {
+    "p": [
+     -7.2,
+     -713.7,
+     381.0
+    ],
+    "t": 6.105189915001392
+   },
+   {
+    "p": [
+     12.6,
+     -713.9,
+     381.0
+    ],
+    "t": 6.152707138517871
+   },
+   {
+    "p": [
+     -7.5,
+     -714.1,
+     382.2
+    ],
+    "t": 6.253877837397158
+   },
+   {
+    "p": [
+     -7.4,
+     -713.8,
+     382.7
+    ],
+    "t": 6.270584033755585
+   }
+  ]
+ }
+}

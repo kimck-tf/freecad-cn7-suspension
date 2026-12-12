@@ -1,0 +1,43 @@
+{
+ "h": 2.5,
+ "origin": [
+  -137.5,
+  -815.0,
+  187.5
+ ],
+ "grid": [
+  121,
+  57,
+  121
+ ],
+ "drop_void": true,
+ "method": "cast",
+ "nw": 5,
+ "tweb": 12.5,
+ "penal": 2.0,
+ "volfrac": 0.3005371092628651,
+ "V_over_V0": 0.8309249484911433,
+ "best_iter": 211,
+ "V_voxel": 585564.7085732259,
+ "mass_est_kg": 4.157509430869903,
+ "factors": {
+  "STRUT_X": 1.0,
+  "STRUT_Y": 1.0,
+  "STRUT_Z": 1.0,
+  "LBJ_X": 1.0,
+  "LBJ_Y": 1.0,
+  "LBJ_Z": 1.0,
+  "TRE_X": 1.0,
+  "TRE_Y": 1.0,
+  "TRE_Z": 1.0,
+  "CAL_U_X": 1.0,
+  "CAL_U_Y": 1.0,
+  "CAL_U_Z": 1.0,
+  "CAL_L_X": 1.0,
+  "CAL_L_Y": 1.0,
+  "CAL_L_Z": 1.0
+ },
+ "factors_file": null,
+ "init": null,
+ "iters": 243
+}

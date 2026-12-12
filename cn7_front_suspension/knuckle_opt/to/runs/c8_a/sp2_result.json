@@ -1,0 +1,43 @@
+{
+ "h": 2.5,
+ "origin": [
+  -137.5,
+  -815.0,
+  187.5
+ ],
+ "grid": [
+  121,
+  57,
+  121
+ ],
+ "drop_void": true,
+ "method": "cast",
+ "nw": 3,
+ "tweb": 7.5,
+ "penal": 2.0,
+ "volfrac": 0.2613869690193559,
+ "V_over_V0": 0.72199079082285,
+ "best_iter": 118,
+ "V_voxel": 537911.0355246381,
+ "mass_est_kg": 3.8191683522249305,
+ "factors": {
+  "STRUT_X": 1.0,
+  "STRUT_Y": 1.0,
+  "STRUT_Z": 1.0,
+  "LBJ_X": 1.0,
+  "LBJ_Y": 1.0,
+  "LBJ_Z": 1.0,
+  "TRE_X": 1.0,
+  "TRE_Y": 1.0,
+  "TRE_Z": 1.0,
+  "CAL_U_X": 1.0,
+  "CAL_U_Y": 1.0,
+  "CAL_U_Z": 1.0,
+  "CAL_L_X": 1.0,
+  "CAL_L_Y": 1.0,
+  "CAL_L_Z": 1.0
+ },
+ "factors_file": null,
+ "init": "to/runs/c8_a_x80.npy",
+ "iters": 150
+}

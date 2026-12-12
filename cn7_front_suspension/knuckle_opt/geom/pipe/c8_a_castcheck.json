@@ -1,0 +1,120 @@
+{
+ "shape": "geom/pipe/c8_a_tess.stl",
+ "volume_mesh": 567143.7490075566,
+ "watertight": false,
+ "voxel": 1.0,
+ "volume_voxel": 564976.0,
+ "topology": {
+  "bodies": 1,
+  "cavities": 1,
+  "euler": -12,
+  "through_holes": 14
+ },
+ "draw_y": {
+  "columns": 19040,
+  "multi_interval_columns": 2067,
+  "footprint_holes": 5,
+  "footprint_hole_cells": [
+   5507,
+   130,
+   128,
+   127,
+   61
+  ],
+  "base_multi_interval_columns": 1961,
+  "columns_with_more_intervals_than_base": 312,
+  "more_interval_patches": [
+   62,
+   19,
+   10,
+   9,
+   8,
+   8,
+   8,
+   7,
+   7,
+   6
+  ],
+  "base_footprint_holes": 5,
+  "base_through_holes": 10
+ },
+ "thickness": {
+  "t_min_required": 8.0,
+  "samples_design": 72193,
+  "samples_wall": 62200,
+  "samples_original_feature": 1,
+  "min": 2.185121062863618,
+  "p0_1": 2.6061679541487246,
+  "p1": 4.018364186771214,
+  "p5": 7.438695332966745,
+  "median": 15.58731894446537,
+  "frac_below": 0.06590138105114231,
+  "frac_below_minus_half": 0.050885062460811266,
+  "thinnest": [
+   {
+    "p": [
+     -57.3,
+     -776.0,
+     296.7
+    ],
+    "t": 2.185121062863618
+   },
+   {
+    "p": [
+     -55.5,
+     -776.2,
+     296.3
+    ],
+    "t": 2.2064666666090487
+   },
+   {
+    "p": [
+     -56.9,
+     -778.0,
+     302.1
+    ],
+    "t": 2.2638693779706953
+   },
+   {
+    "p": [
+     -56.9,
+     -778.0,
+     302.2
+    ],
+    "t": 2.2680076548829673
+   },
+   {
+    "p": [
+     -57.3,
+     -777.0,
+     300.7
+    ],
+    "t": 2.340457749739289
+   },
+   {
+    "p": [
+     -57.3,
+     -776.8,
+     300.3
+    ],
+    "t": 2.348966923262924
+   },
+   {
+    "p": [
+     -57.3,
+     -776.9,
+     300.5
+    ],
+    "t": 2.3698041194118558
+   },
+   {
+    "p": [
+     -57.3,
+     -775.9,
+     296.9
+    ],
+    "t": 2.3739784529432653
+   }
+  ]
+ }
+}

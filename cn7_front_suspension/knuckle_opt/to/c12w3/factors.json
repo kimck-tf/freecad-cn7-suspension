@@ -1,0 +1,23 @@
+{
+ "source_run": "to/runs/c12_d",
+ "measured": "fea/pipe/c12_d/c12_d_stiffness.json",
+ "baseline": "C:\\_PYTHON\\0_CK_Project\\20. FreeCad_MCP\\cn7_front_suspension\\knuckle_opt\\fea\\pipe\\base\\base_stiffness.json",
+ "margin": 1.02,
+ "f": {
+  "STRUT_X": 0.9204028472945228,
+  "STRUT_Y": 0.9269631565928645,
+  "STRUT_Z": 0.929841184957195,
+  "LBJ_X": 0.9844994448211571,
+  "LBJ_Y": 0.9776272202645866,
+  "LBJ_Z": 0.9862641270581989,
+  "TRE_X": 0.9397553676363266,
+  "TRE_Y": 0.9602199369532105,
+  "TRE_Z": 0.8938781848193086,
+  "CAL_U_X": 0.7998287086316801,
+  "CAL_U_Y": 0.8941117100377359,
+  "CAL_U_Z": 0.796239988739211,
+  "CAL_L_X": 0.9097000847859957,
+  "CAL_L_Y": 0.8777282922400672,
+  "CAL_L_Z": 0.9631510135873109
+ }
+}

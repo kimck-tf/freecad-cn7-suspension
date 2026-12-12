@@ -1,0 +1,24 @@
+{
+ "source": "C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/geom/pipe/c12_e_mmg.stl",
+ "facets": 34078,
+ "valid": true,
+ "volume": 627069.123245242,
+ "mass_kg": 4.452190775041219,
+ "removed_by_machining": 24674.33606953197,
+ "faces": 24045,
+ "face_kinds": {
+  "Plane": 23962,
+  "Cylinder": 45,
+  "Cone": 3,
+  "BSplineSurface": 35
+ },
+ "n_solids": 1,
+ "bbox": [
+  -123.35428619384766,
+  -803.3429342258703,
+  201.63360595703125,
+  150.66598510742188,
+  -680.0293579101562,
+  475.430908203125
+ ]
+}

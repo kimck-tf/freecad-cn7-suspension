@@ -1,0 +1,12 @@
+{
+ "source": "to/runs/c12_a",
+ "h": 2.5,
+ "offset": -0.25,
+ "hs": 1.0,
+ "volume": 597210.8063256842,
+ "mass_kg": 4.240196724912358,
+ "watertight": true,
+ "faces": 323284,
+ "volume_base_cad": 666336.9855179285,
+ "volume_ratio": 0.896259429245828
+}

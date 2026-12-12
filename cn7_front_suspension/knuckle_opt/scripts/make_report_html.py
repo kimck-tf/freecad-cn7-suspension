@@ -128,13 +128,242 @@ mom = ', '.join('%s %.2f' % (k.split('_')[1], ratio[k]) for k in tw if '_R' in k
 MESH3 = ('3 mm 로 다시 풀어도 최소값은 %.3f 입니다.' % min(op3[k]['k'] / tw3[k]['k'] for k in trans)) if op3 else \
     '채택 형상의 3 mm 메시 재확인은 PC 메모리 부족으로 해석이 중단돼 아직 없습니다(이전 최종안에서는 4 mm 와 3 mm 의 최소값이 같았습니다).'
 
+# ---- 두 번째 최적화(주조성 제약): 8 mm 채택 형상과 12 mm 비교 형상. 수치는 cast_table.py 와 같은 파일에서 읽는다
+C8, C12 = 'c8_g', 'c12_e'
+SH = (FIN, C8, C12)
+rc = {n: {k: J('fea/pipe/%s/%s_stiffness.json' % (n, n))['cases'][k]['k'] / tw[k]['k'] for k in tw} for n in SH}
+b3 = J('fea/pipe/base_h3/base_h3_stiffness.json')['cases']
+rc3 = {n: {k: J('fea/pipe/%s_h3/%s_h3_stiffness.json' % (n, n))['cases'][k]['k'] / b3[k]['k'] for k in tw} for n in (C8, C12)}
+kc8 = J('fea/pipe/%s/%s_stiffness.json' % (C8, C8))['cases']
+mc = {n: J('geom/pipe/%s_cad.json' % n)['mass_kg'] for n in ('base',) + SH}
+cc = {n: J('geom/pipe/%s_castcheck.json' % n) for n in ('base',) + SH}
+sc = {n: J('fea/pipe/%s_stress_compare.json' % n) for n in SH}
+qs = {n: {c: sc[n]['opt'][c]['p999'] / sc[n]['base'][c]['p999'] for c in sc[n]['base']} for n in SH}
+clc = {n: J('geom/pipe/%s_clearance.json' % n)['clearance'] for n in (C8, C12)}
+pct = lambda v, d=1: ('%+.*f %%' % (d, v)).replace('-', '−')
+dm2 = {n: 100 * (mc[n] / mc['base'] - 1) for n in SH}
+kmn = {n: min(trans, key=rc[n].get) for n in SH}
+tp, dy, th = ({n: cc[n][key] for n in cc} for key in ('topology', 'draw_y', 'thickness'))
+moms = [k for k in tw if '_R' in k]
+
+
+def cmp_row(name, base, f):
+    return [name, base] + [f(n) for n in SH]
+
+
+CMP = rows([
+    cmp_row('질량 [kg]', '%.3f' % mc['base'], lambda n: '%.3f' % mc[n]),
+    cmp_row('질량 변화', '—', lambda n: pct(dm2[n])),
+    cmp_row('병진 최소 강성비', '1.000', lambda n: '%.3f (%s)' % (rc[n][kmn[n]], label(kmn[n]))),
+    cmp_row('스트럿 모멘트 강성비 RX / RY / RZ (판정 제외)', '1.000', lambda n: ' / '.join('%.3f' % rc[n][k] for k in moms)),
+    cmp_row('응력비, 병진 15개 범위', '1.00', lambda n: '%.2f~%.2f' % (min(qs[n][c] for c in trans), max(qs[n][c] for c in trans))),
+    cmp_row('응력비, 타이로드 X / Y / Z', '1.00', lambda n: ' / '.join('%.2f' % qs[n]['TRE_' + a] for a in 'XYZ')),
+    cmp_row('응력비, 스트럿 모멘트 RX / RY / RZ', '1.00', lambda n: ' / '.join('%.2f' % qs[n][k] for k in moms)),
+    cmp_row('덩어리 / 내부 공동', '%d / %d' % (tp['base']['bodies'], tp['base']['cavities']), lambda n: '%d / %d' % (tp[n]['bodies'], tp[n]['cavities'])),
+    cmp_row('관통 구멍 수 (기능 구멍 포함)', '%d' % tp['base']['through_holes'], lambda n: '%d' % tp[n]['through_holes']),
+    cmp_row('기능 구멍 외 관통 개구부', '%d (원본)' % tp['base']['through_holes_not_functional'], lambda n: '%d' % tp[n]['new_openings']),
+    cmp_row('기준보다 Y 구간이 많은 기둥', '—', lambda n: '%d' % dy[n]['columns_with_more_intervals_than_base']),
+    cmp_row('판정 대상 벽 두께 최소 / 1 % / 5 % [mm]', '%.1f / %.1f / %.1f' % (th['base']['min'], th['base']['p1'], th['base']['p5']),
+            lambda n: '%.1f / %.1f / %.1f' % (th[n]['min'], th[n]['p1'], th[n]['p5'])),
+    cmp_row('8 mm 미만 표본', '%.2f %%' % (100 * th['base']['frac_below_8']), lambda n: '%.2f %%' % (100 * th[n]['frac_below_8'])),
+    cmp_row('12 mm 미만 표본', '%.2f %%' % (100 * th['base']['frac_below_12']), lambda n: '%.2f %%' % (100 * th[n]['frac_below_12']))])
+SUMMARY = rows([['기준 형상', '%.3f' % mc['base'], '—', '1.000', '%d (원본)' % tp['base']['through_holes_not_functional']]] +
+               [[nm, '%.3f' % mc[n], pct(dm2[n]), '%.3f' % rc[n][kmn[n]], '%d' % tp[n]['new_openings']]
+                for n, nm in ((FIN, '첫 번째 (SIMP 위상최적화)'), (C8, '두 번째, 최소 두께 8 mm'), (C12, '두 번째, 최소 두께 12 mm'))])
+STIFF2 = rows([[label(k), '%.4g' % tw[k]['k'], '%.3f' % rc[FIN][k], '%.4g' % kc8[k]['k'], '%.3f' % rc[C8][k], '%.3f' % rc3[C8][k], '%.3f' % rc[C12][k], '%.3f' % rc3[C12][k]] for k in trans])
+STRESS2 = rows([[slabel(c), '%.1f' % sc[C8]['base'][c]['p999'], '%.2f' % qs[FIN][c], '%.1f' % sc[C8]['opt'][c]['p999'], '%.2f' % qs[C8][c],
+                 '%.1f' % sc[C12]['opt'][c]['p999'], '%.2f' % qs[C12][c]] for c in qs[C8]])
+CLEAR2 = rows([[nm, g(clc[C8][k]['base']), g(clc[C8][k]['opt']), g(clc[C12][k]['opt'])] for k, nm in (('TieRodAssy_LH', '타이로드'), ('BrakePads_LH', '브레이크 패드'), ('BrakeDisc_LH', '브레이크 디스크'),
+                                                                                                ('Hub_LH', '허브'), ('LowerArm_LH', '로어암'))])
+cand2 = [('c8_a', '8 mm, 1차', '공동 1, 관통 구멍 14, 두께 최소 2.2 mm', 'bad', '불합격'), ('c12_a', '12 mm, 1차', '관통 구멍 14', 'bad', '불합격'),
+         ('c8_c', '8 mm, 2차 (체결부 둘레 원본 살 유지)', '새 개구부 0, 8 mm 미만 1.1 %', 'bad', '강성 3개 미달'),
+         ('c12_b', '12 mm, 2차', '공동 0, 12 mm 미만 7.2 %', 'bad', '강성 5개 미달'),
+         ('c8_d', '8 mm, 3차 (가는 살 제거)', '새 개구부 1, 리브 폭 7.0~8.0 mm', 'bad', '강성 미달, 새 개구부'),
+         ('c8_e', '8 mm, 4차 (치수 겨냥 9.0 / 8.5 mm)', '새 개구부 0, 8 mm 미만 0.2 %', 'ok', '합격, 여유 과다'),
+         ('c12_d', '12 mm, 3차 (치수 겨냥 13.0 / 12.5 mm)', '새 개구부 0, 12 mm 미만 0.01 %', 'ok', '합격, 여유 과다'),
+         ('c8_f', '8 mm, 5차 (보정)', '새 개구부 0, 8 mm 미만 0.05 %', 'bad', '1개 0.3 % 미달'),
+         (C8, '8 mm, 6차 (보정)', '새 개구부 0, 8 mm 미만 %.2f %%' % (100 * th[C8]['frac_below_8']), 'pick', '채택'),
+         (C12, '12 mm, 4차 (보정)', '새 개구부 0, 12 mm 미만 %.2f %%' % (100 * th[C12]['frac_below_12']), 'pick', '비교용')]
+CANDS2 = '\n'.join('<tr%s><th scope="row"><code>%s</code></th><td>%s</td><td class="n">%s</td><td class="n">%s</td><td>%s</td><td><span class="pill %s">%s</span></td></tr>'
+                   % (' class="picked"' if c[3] == 'pick' else '', c[0], c[1], _m(c[0]), _r(c[0]), c[2], c[3], c[4]) for c in cand2)
+SVG2 = bars(trans, rc[C8], {kmn[C8]}, 2.2, '8 mm 형상의 입력점 15개 강성비 막대 그림. 모두 1.0 이상이다.', label)
+SVG2S = bars(list(qs[C8]), qs[C8], {c for c in qs[C8] if qs[C8][c] > 1.2}, 2.5, '8 mm 형상의 18개 하중 케이스 응력비 막대 그림. 병진 15개는 1.2 아래이고 스트럿 모멘트 세 케이스만 1.2 를 넘는다.', slabel)
+_t8, _t12 = th[C8], th[C12]
+SECOND = f'''
+<div class="part" id="second">
+  <div class="eyebrow">두 번째 최적화 · 2026-12-11</div>
+  <h2>주조성 제약을 넣은 형상 최적화</h2>
+  <p>첫 번째 결과는 암이 여러 갈래로 갈라지고 창이 뚫린 형상이라 주조하기 어렵습니다. 같은 목적과 강성 제약에 주조성 제약 네 가지를 더해 다시 풀었습니다.</p>
+</div>
+
+<section class="brief">
+  <h3>두 번째 최적화 작업 조건</h3>
+  <blockquote>
+    <p>CN7_FrontSuspension.FCStd 의 "LH 너클(주조)"에 대해 두 번째 형상 최적화를 진행하자.</p>
+    <p>[유지] 첫 번째 최적화 작업 조건 전부</p>
+    <ul><li>목적: 질량 최소화</li><li>제약: 각 입력점의 입력점강성 ≥ 현재(원본) 수준</li><li>볼팅부·휠 체결부는 비설계 영역으로 보존</li><li>메싱·해석은 PrePoMax + CalculiX</li></ul>
+    <p>[추가] 주조성 제약</p>
+    <ol><li>단일 중실체: 하나로 이어진 중실(solid) 주조품이어야 하며 내부 공동은 금지한다.</li>
+      <li>관통 개구부 금지: 원본의 기능 구멍(허브 보어, 볼트 구멍, 테이퍼 구멍, 클램프 슬릿) 외에 살을 관통하는 창을 새로 만들지 않는다. 암이 여러 갈래로 갈라지는 트러스형 형상은 불가 (첫 번째 결과의 타이로드 암 같은 형태).</li>
+      <li>살빼기는 외곽 단면 축소와, 금형 빼기 방향으로 열린 비관통 포켓(리브·웹 구조)만 허용한다.</li>
+      <li>최소 두께: 설계 영역의 모든 벽·리브·웹 두께 ≥ 8 mm. 비교용으로 12 mm 조건도 풀어 질량 차이를 확인한다.</li></ol>
+    <p>[진행]</p>
+    <ul><li>현 PC 의 SIMP 위상최적화가 1~4번 제약을 다룰 수 있는지 먼저 검토하고, 안 되면 대안(솔버 확장, 형상 최적화 등)을 제안한 뒤 진행한다.</li>
+      <li>최종 형상에서 관통 개구부 유무와 최소 두께를 실측해 제약 충족을 확인하고, 첫 번째 최적화 결과와 질량·강성비·응력비를 같은 표로 비교한다.</li></ul>
+  </blockquote>
+  <p class="note">2026-12-10 입력 프롬프트 원문 그대로입니다.</p>
+</section>
+
+<section class="tiles" aria-label="두 번째 최적화 핵심 결과">
+  <div class="tile lead"><div class="k">질량, 최소 두께 8 mm</div><div class="v">{mc[C8]:.3f} <small>kg</small></div><div class="s">기준 {mc['base']:.3f} kg 대비 <b>{pct(dm2[C8])}</b></div></div>
+  <div class="tile"><div class="k">질량, 최소 두께 12 mm</div><div class="v">{mc[C12]:.3f} <small>kg</small></div><div class="s">{pct(dm2[C12])}, 8 mm 보다 {1000 * (mc[C12] - mc[C8]):.0f} g 무거움</div></div>
+  <div class="tile"><div class="k">최소 강성비 (8 mm)</div><div class="v">{rc[C8][kmn[C8]]:.3f}</div><div class="s">{label(kmn[C8])}, 병진 15개 모두 1.0 이상</div></div>
+  <div class="tile"><div class="k">새 관통 개구부 · 내부 공동</div><div class="v">{tp[C8]['new_openings']} <small>· {tp[C8]['cavities']}</small></div><div class="s">첫 번째 결과는 개구부 {tp[FIN]['new_openings']}개</div></div>
+</section>
+
+<section class="caution">
+  <h3>먼저 알아둘 점</h3>
+  <ol>
+    <li><b>"모든 벽 ≥ 8 mm"를 완전히 채우지는 못했습니다.</b> 판정 대상 벽 표본의 {100 * _t8['frac_below_8']:.2f} % 가 8 mm 아래이고, 가장 얇은 곳은 스트럿 클램프 아래 리브 끝 두 군데로 {_t8['min']:.1f}~7.2 mm 입니다. 12 mm 조건은 {100 * _t12['frac_below_12']:.2f} % 가 12 mm 아래이고 최소 {_t12['min']:.1f} mm 입니다. 손으로 다듬어야 할 곳입니다.</li>
+    <li><b>체결부 자체의 원본 벽은 판정에서 따로 셌습니다.</b> 보어 링 5 mm, 허브 볼트 보스 5.8 mm, 클램프 면판 5.5 mm 는 비설계 영역의 원본 치수라 그대로입니다.</li>
+    <li><b>빼기 방향은 Y(허브 축) 하나로 정했습니다.</b> 구배, 필렛, 분할선, 코어 설계는 넣지 않았습니다. 원본 형상도 Y 방향으로는 언더컷이 있어 실제 금형 분할은 다를 수 있습니다.</li>
+    <li><b>스트럿 모멘트 강성은 첫 번째와 같이 판정에서 뺐습니다.</b> 8 mm 형상에서 {', '.join('%s %.2f' % (k.split('_')[1], rc[C8][k]) for k in moms)} 입니다.</li>
+    <li><b>강도와 피로는 검토하지 않았습니다.</b> 최적 형상의 메싱은 첫 번째와 같이 gmsh 입니다.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>형상 (두 번째)</h2>
+  <figure><div class="scroll"><img src="{img('geom/pipe/render_c8_g_c12_e.png')}" alt="너클 네 가지를 네 방향에서 본 음영 그림. 위에서부터 기준 형상, 첫 번째 결과, 두 번째 8 mm, 두 번째 12 mm. 첫 번째 결과는 타이로드 암과 캘리퍼 암이 갈라져 창이 뚫려 있고, 두 번째 형상들은 암이 한 덩어리이며 겉에 얕은 포켓만 있다."></div><figcaption>위에서부터 기준 형상 {mc['base']:.3f} kg, 첫 번째 결과 {mc[FIN]:.3f} kg, 두 번째 8 mm {mc[C8]:.3f} kg, 두 번째 12 mm {mc[C12]:.3f} kg. 두 번째 형상은 암이 갈라지지 않고 창이 없습니다.</figcaption></figure>
+  <figure style="margin-top:12px"><div class="scroll"><img src="{img('geom/pipe/sections_c8_g.png')}" alt="8 mm 형상의 단면 다섯 개를 기준 형상의 윤곽선과 겹쳐 그린 그림. 타이로드 암은 I 형 단면, 스트럿 목은 H 형 단면이고, 포켓은 모두 Y 방향으로 열려 있다."></div><figcaption>8 mm 형상의 단면입니다. 회색이 최적 형상, 파란 선이 기준 형상이고 Y 가 금형 빼기 방향입니다. 타이로드 암은 I 형, 스트럿 목은 H 형 단면이 됐고 포켓은 ±Y 로 열려 있습니다.</figcaption></figure>
+</section>
+
+<section>
+  <h2>SIMP 위상최적화로 풀 수 있는가</h2>
+  <p>현 PC 의 SIMP 코드(밀도 + 필터 + Heaviside 투영)는 네 제약을 다루지 못합니다.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>제약</th><th>현 SIMP 코드</th><th>첫 번째 결과에서 잰 값</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1. 단일 중실체</th><td>연결성과 공동을 제약하는 항이 없음</td><td>덩어리 {tp[FIN]['bodies']}, 공동 {tp[FIN]['cavities']} (보장은 아님)</td></tr>
+      <tr><th scope="row">2. 관통 개구부 금지</th><td>트러스형이 나오는 것이 본래 성질</td><td>기능 구멍 외 개구부 {tp[FIN]['new_openings']}개</td></tr>
+      <tr><th scope="row">3. 빼기 방향 포켓만</th><td>빼기 방향 개념이 없음</td><td>기준보다 Y 구간이 많은 기둥 {dy[FIN]['columns_with_more_intervals_than_base']:,}개</td></tr>
+      <tr><th scope="row">4. 최소 두께</th><td>필터 반경은 하한을 보장하지 않음</td><td>8 mm 미만 표본 {100 * th[FIN]['frac_below_8']:.1f} %</td></tr>
+    </tbody></table></div>
+  <p style="margin-top:10px">그래서 <b>빼기 방향 Y 의 높이장으로 형상을 표현하는 주조 형상 최적화</b>를 새로 만들어 풀었습니다. Y 기둥마다 살이 한 구간뿐이라 제약 1과 3이 표현 자체로 성립하고, 윤곽을 이어진 뼈대에서 자라는 폭으로 표현해 제약 2가, 높이와 폭에 하한을 두어 제약 4가 성립합니다.</p>
+  <p class="note">SIMP 에 주조 방향 투영을 더하는 솔버 확장도 검토했습니다. 언더컷은 막지만 관통 창과 갈라지는 암은 막지 못하고, 동결된 위상최적화 저장소의 정식화를 바꿔야 해서 채택하지 않았습니다. 저장소는 고치지 않았고 유한요소와 솔버 모듈만 불러 썼습니다.</p>
+</section>
+
+<section>
+  <h2>첫 번째 결과와의 비교</h2>
+  <p>강성비와 응력비는 기준 형상 대비 값이고 메시는 모두 4 mm 입니다. 주조성 항목은 세 형상과 기준 형상을 같은 스크립트로 쟀습니다.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>항목</th><th class="n">기준</th><th class="n">첫 번째 (SIMP)</th><th class="n">두 번째 8 mm</th><th class="n">두 번째 12 mm</th></tr></thead>
+    <tbody>
+{CMP}
+    </tbody></table></div>
+  <p class="note" style="margin-top:8px">주조성 제약의 질량 비용은 8 mm 조건에서 {mc[C8] - mc[FIN]:.2f} kg 입니다. 기준 형상의 12 mm 미만 {100 * th['base']['frac_below_12']:.1f} % 는 원본 자체에 8~12 mm 벽이 많다는 뜻이고, 12 mm 조건에서 경량화 여지가 작은 이유입니다.</p>
+  <p class="note">기준 형상의 관통 구멍이 하나 더 많은 것은 허브 볼트 4번 구멍과 보어 사이의 0.5 mm 벽 조각이 고리를 이루기 때문입니다. 두 번째 형상에서는 이 조각이 가는 살 제거로 없어졌습니다.</p>
+</section>
+
+<section>
+  <h2>입력점 강성 (두 번째)</h2>
+  <figure><div class="scroll">{SVG2}</div><figcaption>8 mm 형상의 강성비입니다. 주황 막대가 가장 여유가 적은 케이스입니다.</figcaption></figure>
+  <h3>수치</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>입력점, 방향</th><th class="n">기준 k [N/mm]</th><th class="n">첫 번째 강성비</th><th class="n">8 mm k [N/mm]</th><th class="n">8 mm 강성비</th><th class="n">8 mm, 3 mm 메시</th><th class="n">12 mm 강성비</th><th class="n">12 mm, 3 mm 메시</th></tr></thead>
+    <tbody>
+{STIFF2}
+    </tbody></table></div>
+  <p class="note" style="margin-top:8px">3 mm 메시로 다시 풀어도 병진 최소 강성비는 8 mm 형상 {min(rc3[C8][k] for k in trans):.3f}, 12 mm 형상 {min(rc3[C12][k] for k in trans):.3f} 로 4 mm 결과와 같습니다.</p>
+</section>
+
+<section>
+  <h2>주조성 실측</h2>
+  <p>최종 솔리드의 표면 메시에서 쟀습니다.</p>
+  <ul>
+    <li><b>위상</b>: 1 mm 복셀로 덩어리 수, 밀폐 공동 수, 관통 구멍 수를 셉니다. 기능 구멍 9개(보어, 허브 볼트 4, 스트럿 볼트 2, 테이퍼 2)를 메운 뒤에도 남는 관통 구멍이 기능 구멍 외 개구부입니다. 두 형상 모두 0개입니다.</li>
+    <li><b>빼기 방향</b>: Y 기둥마다 살 구간 수를 세어 기준 형상과 기둥별로 비교합니다. 8 mm 형상에서 기준보다 구간이 많은 기둥은 {dy[C8]['columns']:,}개 중 {dy[C8]['columns_with_more_intervals_than_base']}개({100 * dy[C8]['columns_with_more_intervals_than_base'] / dy[C8]['columns']:.1f} %)이고, 가장 큰 조각이 23 mm² 입니다. 원본에도 있는 허브 플랜지 판 아래 오목부의 가장자리가 1~3 mm 옮겨진 띠입니다.</li>
+    <li><b>두께</b>: 설계 영역 표면의 표본점에서 안쪽 법선으로 광선을 쏘아 마주 보는 면까지의 거리를 잽니다. 8 mm 형상의 판정 대상 벽은 1 백분위 {_t8['p1']:.1f} mm, 5 백분위 {_t8['p5']:.1f} mm 입니다.</li>
+    <li><b>따로 센 벽</b>: 양쪽 면이 모두 원본 표면이거나 체결부, 가공면, 설계 공간 경계인 벽은 늘릴 수 없는 벽으로, 한쪽만 그런 면이고 기준 형상의 같은 자리 벽보다 얇지 않은 벽은 원본에서 물려받은 벽으로 따로 셌습니다. 8 mm 미만 표본이 각각 {_t8['original_wall_below']}개와 {_t8['inherited_wall_below']:,}개입니다(12 mm 형상은 12 mm 미만 {_t12['original_wall_below']:,}개와 {_t12['inherited_wall_below']:,}개).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>거쳐 온 후보 (두 번째)</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>실행</th><th>조건</th><th class="n">질량 [kg]</th><th class="n">최소 강성비</th><th>주조성 실측</th><th>판정</th></tr></thead>
+    <tbody>
+{CANDS2}
+    </tbody></table></div>
+  <p class="note" style="margin-top:8px">2.5 mm 복셀 해석은 살 붙임을 한 실제 형상보다 강성비를 낮게 봅니다(8 mm 조건 10~36 %, 12 mm 조건 3~25 %). 그 차이를 케이스별 보정계수로 되먹여 다시 최적화했습니다. 1차와 2차 후보의 실측은 당시의 옛 실측 스크립트 값입니다.</p>
+</section>
+
+<section>
+  <h2>이웃 부품과의 틈 (두 번째)</h2>
+  <p>조향 37자세에서 가장 가까운 거리입니다. 두 형상 모두 "원본 틈과 5 mm 중 작은 값"보다 0.5 mm 넘게 좁아진 이웃이 없습니다.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>이웃 부품</th><th class="n">원본 [mm]</th><th class="n">8 mm [mm]</th><th class="n">12 mm [mm]</th></tr></thead>
+    <tbody>
+{CLEAR2}
+    </tbody></table></div>
+</section>
+
+<section>
+  <h2>응력 비교 (두 번째)</h2>
+  <p>강성 해석과 같은 18개 단위 하중에서 von Mises 99.9 백분위를 기준 형상과 비교했습니다. 8 mm 형상은 병진 15개가 {min(qs[C8][c] for c in trans):.2f}~{max(qs[C8][c] for c in trans):.2f}배이고, 첫 번째 결과에서 {min(qs[FIN]['TRE_' + a] for a in 'XYZ'):.2f}~{max(qs[FIN]['TRE_' + a] for a in 'XYZ'):.2f}배였던 타이로드 세 케이스가 {min(qs[C8]['TRE_' + a] for a in 'XYZ'):.2f}~{max(qs[C8]['TRE_' + a] for a in 'XYZ'):.2f}배로 내려갔습니다. 스트럿 모멘트 세 케이스(판정 제외)는 {min(qs[C8][k] for k in moms):.1f}~{max(qs[C8][k] for k in moms):.1f}배로 첫 번째와 비슷합니다.</p>
+  <figure><div class="scroll">{SVG2S}</div><figcaption>8 mm 형상의 응력비입니다. 주황 막대는 20 % 넘게 오른 케이스입니다.</figcaption></figure>
+  <h3>수치</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>케이스</th><th class="n">기준 [MPa]</th><th class="n">첫 번째 응력비</th><th class="n">8 mm [MPa]</th><th class="n">8 mm 응력비</th><th class="n">12 mm [MPa]</th><th class="n">12 mm 응력비</th></tr></thead>
+    <tbody>
+{STRESS2}
+    </tbody></table></div>
+  <p class="note" style="margin-top:8px">구속과 하중이 걸리는 절점 둘레 4 mm 는 통계에서 뺐습니다. 강성만 제약한 최적화라 응력은 따라 나온 값입니다.</p>
+</section>
+
+<section>
+  <h2>방법 (두 번째)</h2>
+  <ol>
+    <li>X–Z 평면의 기둥(2.5 × 2.5 mm)마다 살을 Y 방향 한 구간으로 둡니다. 구간은 체결부 살과 중간면 웹을 반드시 품고, 변수는 그 위아래로 더 쌓는 높이입니다.</li>
+    <li>윤곽은 뼈대(체결부의 투영과 원본 암의 중심선)에서 자라는 폭으로 정합니다. 뼈대가 고리를 이루는 스트럿 클램프 안쪽은 늘 채웁니다.</li>
+    <li>최소 두께는 높이 변수의 열림 연산으로 리브 폭을, 웹 두께 하한으로 웹을 보장합니다. 2.5 mm 격자라 8 mm 조건은 리브 9.0 mm · 웹 8.5 mm, 12 mm 조건은 13.0 mm · 12.5 mm 를 겨냥했습니다.</li>
+    <li>벽이 얇은 체결부는 그 둘레의 원본 살을 9 mm(12 mm 조건은 13 mm)까지 그대로 남깁니다.</li>
+    <li>체적을 최소화하되 병진 15개 케이스의 컴플라이언스가 기준 이하가 되게 MMA 로 풉니다. 반복당 약 4초, 한 번에 130~240회입니다.</li>
+    <li>재구성, 공구 절삭, gmsh 메시, PrePoMax 모델 구성, CalculiX 18스텝 해석은 첫 번째와 같습니다. 재구성 뒤에는 지름 약 7.5 mm(12 mm 조건은 11.5 mm)의 공이 들어가지 않는 가는 살을 지웁니다.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>그 밖의 한계 (두 번째)</h2>
+  <ul>
+    <li>체결부 둘레에 원본 살을 남긴 것이 질량 절감을 줄입니다. 치수 겨냥을 한계보다 0.5~1.0 mm 위로 잡은 것도 마찬가지입니다.</li>
+    <li>두께는 광선이 마주 보는 면에 닿는 거리로 정의했습니다. 비스듬한 모서리나 뿌리의 국부 두께는 이 정의로 가려지지 않을 수 있습니다.</li>
+    <li>경사 기반 최적화의 한 해입니다. 보정을 한 번 더 했을 때 질량이 4.257 kg 에서 {mc[C8]:.3f} kg 으로 내려갔으므로 더 가벼운 해가 있을 수 있습니다.</li>
+    <li>볼조인트와 타이로드 테이퍼 구멍은 원본 모델에서 끝이 막혀 있어 그 살을 원본대로 남겼습니다. 실제 부품에서 관통 구멍이라면 그 자리는 다시 봐야 합니다.</li>
+    <li>조립 FCStd 는 헤드리스로 만들었고 GUI 에서 열어 확인하지는 않았습니다. LH 만 바꿨습니다.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>산출물 (두 번째)</h2>
+  <ul>
+    <li><code>CN7_FrontSuspension_KnuckleOpt_v3_cast8.FCStd</code> 8 mm 형상을 넣은 조립 모델. 원본과 첫 번째 결과의 파일은 수정하지 않았습니다.</li>
+    <li><code>geom/pipe/c8_g.step</code> 8 mm 형상 솔리드(채택), <code>geom/pipe/c12_e.step</code> 12 mm 형상 솔리드(비교용).</li>
+    <li><code>geom/pipe/c8_g_castcheck.json</code>, <code>c12_e_castcheck.json</code> 주조성 실측 결과.</li>
+    <li><code>fea/pipe/c8_g/</code>, <code>fea/pipe/c12_e/</code> CalculiX 입력과 결과. 3 mm 메시는 <code>_h3</code>, 응력 비교는 <code>fea/pipe/*_stress_compare.json</code>.</li>
+    <li><code>scripts/cast_param.py</code>, <code>to_cast.py</code>, <code>check_cast.py</code>, <code>cast_table.py</code> 매개변수화, 최적화, 실측, 비교 표.</li>
+    <li><code>REPORT_knuckle_lightweight.md</code> 7절, <code>HANDOFF.md</code> 12절 보고서 원문과 진행 기록.</li>
+  </ul>
+</section>
+'''
+
 HTML = '''<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CN7 너클 경량화 결과 보고서</title>
-<meta name="claude:search" content="자동차 전륜 너클(주조) 부품을 위상최적화로 경량화한 결과 보고서. 질량 변화, 입력점 15개의 강성비 막대 그림과 표, 후보 형상 비교, 이웃 부품과의 틈, 응력 비교, 한계를 한 페이지로 읽는다. 밝은 테마와 어두운 테마를 지원하는 기술 보고서 형식이다.">
+<meta name="claude:search" content="자동차 전륜 너클(주조) 부품을 위상최적화로 경량화한 결과와, 주조성 제약을 넣어 다시 최적화한 두 번째 결과를 함께 담은 보고서. 질량 변화, 입력점 15개의 강성비 막대 그림과 표, 주조성 실측, 후보 형상 비교, 이웃 부품과의 틈, 응력 비교, 한계를 한 페이지로 읽는다. 밝은 테마와 어두운 테마를 지원하는 기술 보고서 형식이다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Gowun+Batang:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -159,13 +388,14 @@ html { -webkit-text-size-adjust: 100%%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.7 var(--body); }
 main { max-width: 860px; margin: 0 auto; padding: 28px 18px 64px; display: flex; flex-direction: column; gap: 34px; }
 main > *, section > * { min-width: 0; }
-header .eyebrow { font: 500 12.5px/1.4 var(--mono); color: var(--accent); letter-spacing: .04em; }
+header .eyebrow, .part .eyebrow { font: 500 12.5px/1.4 var(--mono); color: var(--accent); letter-spacing: .04em; }
 h1 { font: 700 clamp(26px, 6vw, 38px)/1.25 var(--display); margin: 8px 0 10px; text-wrap: balance; }
 header p { margin: 0; color: var(--muted); max-width: 62ch; }
 h2 { font: 700 22px/1.35 var(--display); margin: 0 0 12px; padding-top: 14px; border-top: 2px solid var(--ink); text-wrap: balance; }
 h3 { font: 600 16px/1.4 var(--body); margin: 20px 0 8px; }
 p { margin: 0 0 10px; max-width: 66ch; }
 section > p.note, figcaption { color: var(--muted); font-size: 14px; }
+a { color: var(--accent); }
 code { font: 400 .9em var(--mono); background: var(--accent-soft); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
 .tile { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
@@ -202,16 +432,30 @@ tr.picked th, tr.picked td { background: var(--accent-soft); font-weight: 600; }
 .pill { display: inline-block; font-size: 12.5px; padding: 1px 9px; border-radius: 10px; border: 1px solid currentColor; }
 .pill.ok { color: var(--good); } .pill.bad { color: var(--bad); } .pill.pick { color: var(--accent); font-weight: 600; }
 .tablewrap { border: 1px solid var(--line); border-radius: 6px; overflow-x: auto; }
+.part { border-top: 6px double var(--ink); padding-top: 22px; margin-top: 10px; }
+.part h2 { border-top: 0; padding-top: 0; font-size: clamp(22px, 5vw, 30px); margin: 8px 0 10px; }
+.part p { color: var(--muted); margin: 0; }
+.brief blockquote p { margin: 0 0 4px; } .brief blockquote ul, .brief blockquote ol { margin: 0 0 8px; padding-left: 20px; }
 footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 14px; }
 </style>
 </head>
 <body>
 <main>
 <header>
-  <div class="eyebrow">CN7 전륜 서스펜션 · LH 너클(주조) · 2026-12-09</div>
+  <div class="eyebrow">CN7 전륜 서스펜션 · LH 너클(주조) · 2026-12-09 · 12-11 두 번째 최적화 추가</div>
   <h1>너클 경량화 결과 보고서</h1>
-  <p>입력점 강성을 현재 수준 이상으로 유지하고 볼팅부와 휠 체결부를 보존한 채, 위상최적화로 너클 질량을 줄인 결과입니다. 검증은 CalculiX 로 했습니다.</p>
+  <p>입력점 강성을 현재 수준 이상으로 유지하고 볼팅부와 휠 체결부를 보존한 채, 위상최적화로 너클 질량을 줄인 결과입니다. 검증은 CalculiX 로 했습니다. 뒤쪽에 주조성 제약을 넣어 다시 푼 두 번째 최적화 결과를 붙였습니다.</p>
 </header>
+
+<section>
+  <h2>두 번의 최적화 한눈에</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>형상</th><th class="n">질량 [kg]</th><th class="n">기준 대비</th><th class="n">병진 최소 강성비</th><th class="n">기능 구멍 외 관통 개구부</th></tr></thead>
+    <tbody>
+%(summary)s
+    </tbody></table></div>
+  <p class="note" style="margin-top:8px">기준은 원본을 같은 재구성 경로로 만든 형상입니다. 첫 번째 결과가 가장 가볍지만 창이 뚫린 트러스형이라 주조하기 어렵고, 두 번째는 주조성 제약을 지킨 형상입니다. <a href="#second">두 번째 최적화로 가기</a></p>
+</section>
 
 <section class="brief">
   <h3>첫 번째 최적화 작업 조건</h3>
@@ -300,7 +544,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
     <li>같은 경로로 만든 기준 형상이 원본 STEP 직접 해석보다 0.7~7.9 %% 강하게 나옵니다. 원인은 밝히지 못했고, 더 엄격한 쪽을 판정 기준으로 썼습니다.</li>
     <li>합격 여유는 %(margin).1f %% 입니다. 이전 최종안(5 mm 격자, %(mold).3f kg, 여유 3.1 %%)보다 %(dmass).0f g 무겁습니다.</li>
     <li>LH 만 바꿨습니다. RH 는 원본 그대로입니다.</li>
-    <li>필터 반경 12.5 mm 는 막대 굵기 약 8 mm, 벽 두께 약 5 mm 이상을 노리고 정한 값입니다. 결과 형상의 최소 굵기를 따로 재지는 않았습니다.</li>
+    <li>필터 반경 12.5 mm 는 막대 굵기 약 8 mm, 벽 두께 약 5 mm 이상을 노리고 정한 값입니다. 두 번째 최적화 때 재 보니 기능 구멍 외 관통 개구부가 %(o1)d개, 벽 두께 8 mm 미만 표본이 %(t1).1f %% 였습니다.</li>
     <li>원본 모델에서 본 것: 볼조인트 테이퍼 구멍 위가 하부 목으로 막혀 스터드, 너트와 겹칩니다. 보어와 허브 볼트 구멍 사이 벽이 0.5 mm 입니다. 캘리퍼 러그에 구멍이 없습니다.</li>
   </ul>
 </section>
@@ -316,11 +560,12 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
   </ul>
 </section>
 
+%(second)s
 <footer>수치는 해석 결과 파일에서 직접 읽어 넣었습니다. 강성비 = 최적 형상 강성 ÷ 기준 형상 강성.</footer>
 </main>
 </body>
 </html>
-''' % dict(m1=M1, m0=M0, dm=100 * (M1 / M0 - 1), rmin=ratio[kmin], rminname=label(kmin), mom=mom, svg=SVG, stiff=stiff, cands=cands, clear=clear, stress=STRESS,
+''' % dict(second=SECOND, summary=SUMMARY, o1=tp[FIN]['new_openings'], t1=100 * th[FIN]['frac_below_8'], m1=M1, m0=M0, dm=100 * (M1 / M0 - 1), rmin=ratio[kmin], rminname=label(kmin), mom=mom, svg=SVG, stiff=stiff, cands=cands, clear=clear, stress=STRESS,
            col6=COL6, mesh3=MESH3, mold=M_OLD, margin=100 * (ratio[kmin] - 1), dmass=1000 * (M1 - M_OLD),
            pending=(('같은 단위 하중에서 타이로드 케이스의 응력이 %+.0f~%+.0f %% 올랐고, 나머지 병진 케이스는 %+.0f~%+.0f %% 범위입니다.' % (TRE_LO, TRE_HI, OTH_LO, OTH_HI))
                     if st else '채택 형상의 응력 비교는 PC 메모리 부족으로 해석이 중단돼 아직 없습니다.'),

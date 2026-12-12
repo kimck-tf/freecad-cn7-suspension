@@ -1,0 +1,166 @@
+{
+ "shape": "geom/pipe/c8_e_tess.stl",
+ "volume_mesh": 620467.797072814,
+ "watertight": true,
+ "voxel": 1.0,
+ "volume_voxel": 620481.0,
+ "topology": {
+  "bodies": 1,
+  "cavities": 0,
+  "through_holes": 9,
+  "through_holes_not_functional": 0,
+  "not_functional_unlocated": 0,
+  "other_openings": [],
+  "base_through_holes": 10,
+  "base_not_functional": 1,
+  "new_openings": 0
+ },
+ "functional_holes": {
+  "bore": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 0.0
+  },
+  "hub_bolt1": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 0.0
+  },
+  "hub_bolt2": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 0.0
+  },
+  "hub_bolt3": {
+   "blocked_mm_in_tool": 4.0,
+   "blocked_mm_in_extension": 0.0
+  },
+  "hub_bolt4": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 0.0
+  },
+  "strut_bolt1": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 0.0
+  },
+  "strut_bolt2": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 0.0
+  },
+  "lbj_taper": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 9.0
+  },
+  "tre_taper": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 3.0
+  }
+ },
+ "draw_y": {
+  "columns": 18133,
+  "multi_interval_columns": 1994,
+  "footprint_holes": 5,
+  "footprint_hole_cells": [
+   5508,
+   129,
+   128,
+   127,
+   61
+  ],
+  "base_multi_interval_columns": 1961,
+  "columns_with_more_intervals_than_base": 224,
+  "more_interval_patches": [
+   26,
+   18,
+   13,
+   12,
+   8,
+   8,
+   7,
+   6,
+   6,
+   5
+  ]
+ },
+ "thickness": {
+  "t_min_required": 8.0,
+  "samples_design": 76112,
+  "samples_wall": 68440,
+  "samples_original_wall": 9637,
+  "original_wall_below": 26,
+  "inherited_wall_below": 1187,
+  "original_wall_min": 2.453046952560544,
+  "min": 5.137544829118997,
+  "p0_1": 7.231226311493665,
+  "p1": 8.741240730285645,
+  "p5": 9.656489098444581,
+  "median": 20.705550171621145,
+  "frac_below": 0.002339695663646759,
+  "frac_below_minus_half": 0.0014601108276893306,
+  "frac_below_8": 0.002339695663646759,
+  "frac_below_12": 0.1748262819948984,
+  "thinnest": [
+   {
+    "p": [
+     17.3,
+     -710.9,
+     379.3
+    ],
+    "t": 5.137544829118997
+   },
+   {
+    "p": [
+     17.3,
+     -711.1,
+     379.4
+    ],
+    "t": 5.412105868756771
+   },
+   {
+    "p": [
+     17.5,
+     -711.0,
+     379.8
+    ],
+    "t": 5.5734862393699585
+   },
+   {
+    "p": [
+     -7.2,
+     -712.2,
+     380.7
+    ],
+    "t": 5.634605953656137
+   },
+   {
+    "p": [
+     12.5,
+     -710.4,
+     380.8
+    ],
+    "t": 5.654497130960226
+   },
+   {
+    "p": [
+     12.4,
+     -711.4,
+     380.3
+    ],
+    "t": 5.655404855683446
+   },
+   {
+    "p": [
+     17.5,
+     -712.2,
+     379.1
+    ],
+    "t": 5.694000694621354
+   },
+   {
+    "p": [
+     17.6,
+     -711.7,
+     379.8
+    ],
+    "t": 5.753075437340885
+   }
+  ]
+ }
+}

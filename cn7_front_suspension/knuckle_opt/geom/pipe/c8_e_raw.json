@@ -1,0 +1,12 @@
+{
+ "source": "to/runs/c8_e",
+ "h": 2.5,
+ "offset": 0.75,
+ "hs": 1.0,
+ "volume": 647186.3221176685,
+ "mass_kg": 4.595022887035446,
+ "watertight": true,
+ "faces": 301146,
+ "volume_base_cad": 666336.9855179285,
+ "volume_ratio": 0.9712597922425473
+}

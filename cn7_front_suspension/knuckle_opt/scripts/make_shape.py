@@ -70,25 +70,28 @@ def with_stock(fK, P):
     return np.maximum(fK, np.minimum(fK + STOCK, tools_sdf(P) + 0.3))
 
 
-def nondesign_prims(P):
-    """비설계 체결부를 감싸는 해석적 영역(안쪽 +) — make_design_space.py 의 비설계 정의와 같다"""
+def nondesign_prims(P, tmin=0.0):
+    """비설계 체결부를 감싸는 해석적 영역(안쪽 +) — make_design_space.py 의 비설계 정의와 같다.
+    tmin > 0 이면 벽이 tmin 보다 얇은 체결부(보어 링 5 mm, 볼트 보스 6 mm, 클램프 면판 5.5 mm …)를 모자라는 만큼 벽 두께 방향으로만
+    부풀린다(원통은 반경, 판은 두께, 막힌 테이퍼 구멍은 끝 너머로도) — 주조 형상에서 그 둘레에 남길 살의 범위(to_cast.py --keep)."""
     hub, st, lbj, tre, cal, ab = pts['hub'], pts['strut'], pts['lbj'], pts['tre'], pts['cal'], pts['abs']
+    g = lambda wall: max(tmin - wall, 0.0)
     N = unit(hub['axis'])
     c_in, c_out = np.asarray(hub['c_in']), np.asarray(hub['c_out'])
-    d = cyl_in(P, c_in, c_out, hub['bore_r'] + 5.0)
+    d = cyl_in(P, c_in, c_out, hub['bore_r'] + 5.0 + g(5.0))
     for b in hub['bolts']:
-        d = np.maximum(d, cyl_in(P, b['c0'], b['c1'], b['r_boss'] + 0.5))
-    d = np.maximum(d, cyl_in(P, c_out - N * 8.0, c_out, hub['housing_r'] + 0.5))
+        d = np.maximum(d, cyl_in(P, b['c0'], b['c1'], b['r_boss'] + 0.5 + g(b['r_boss'] + 0.5 - b['r_hole'])))
+    d = np.maximum(d, cyl_in(P, c_out - N * (8.0 + g(8.0)), c_out, hub['housing_r'] + 0.5))
     sx, ez = unit(st['axis']), unit(st['strut_axis'])
     ey = np.cross(ez, sx)
     loc = (P - np.asarray(st['rp'])) @ np.stack([sx, ey, ez], axis=1)
     ax = np.abs(loc[:, 0])
-    slab = np.minimum(np.minimum(18.5 - ax, ax - 13.0), np.minimum(46.5 - np.abs(loc[:, 2]), 21.0 - np.abs(loc[:, 1])))
+    slab = np.minimum(np.minimum(18.5 - ax, ax - 13.0 + g(5.5)), np.minimum(46.5 - np.abs(loc[:, 2]), 21.0 - np.abs(loc[:, 1])))
     d = np.maximum(d, slab)
     for q in st['holes']:
-        d = np.maximum(d, cyl_in(P, q['a0'], q['a1'], 15.0))
-    d = np.maximum(d, cyl_in(P, lbj['boss0'], lbj['boss1'], 17.0))
-    d = np.maximum(d, cyl_in(P, tre['boss0'], tre['boss1'], 14.5))
+        d = np.maximum(d, cyl_in(P, q['a0'], q['a1'], 15.0 + g(15.0 - q['r'])))
+    d = np.maximum(d, cyl_in(P, lbj['boss0'], lbj['boss1'], 17.0 + g(17.0 - lbj['r0']), ext=(0.0, g(0.0))))   # 테이퍼 구멍은 boss1 쪽이 막혀 있다(원본 살 12.5 / 4.5 mm)
+    d = np.maximum(d, cyl_in(P, tre['boss0'], tre['boss1'], 14.5 + g(14.5 - tre['r0']), ext=(0.0, g(0.0))))
     for lug in cal['lugs']:
         d = np.maximum(d, cyl_in(P, lug['c0'], lug['c1'], lug['r'] + 0.5))
     an = unit(np.asarray(ab['c1']) - np.asarray(ab['c0']))
@@ -168,6 +171,14 @@ def main():
         ok = np.all((ijk >= 0) & (ijk < np.array(x.shape)), axis=1)
         b = np.zeros(len(P), bool)
         b[ok] = x[ijk[ok, 0], ijk[ok, 1], ijk[ok, 2]]
+        cf = os.path.join(src, 'cast_fields.npz')
+        if os.path.exists(cf):
+            # 주조 형상(to_cast.py): 기둥의 구간 끝 [bot, top] 을 복셀 계단이 아니라 연속값 그대로 쓴다(핵 범위 [cl, cu] 안은 복셀값).
+            c = np.load(cf)
+            i2, k2 = np.clip(ijk[:, 0], 0, x.shape[0] - 1), np.clip(ijk[:, 2], 0, x.shape[2] - 1)
+            y, fp = P[:, 1], c['fp'][i2, k2] & ok
+            with np.errstate(invalid='ignore'):                               # 기둥이 없는 곳은 NaN → 복셀값 그대로
+                b = np.where(y > c['cu'][i2, k2], fp & (y <= c['top'][i2, k2]), np.where(y < c['cl'][i2, k2], fp & (y >= c['bot'][i2, k2]), b))
         B = b.reshape(n)
         # 복셀 계단 평활: 0/1 장을 σ = 0.35 h 로 흐리고, 체적이 복셀 체적과 같아지는 등치값 t 를 쓴다.
         # (부호거리장을 σ = 0.6 h 로 평활하면 1칸 굵기 부재가 사라진다 — vf20 에서 러그·타이로드 암이 끊겼다.)
@@ -185,7 +196,20 @@ def main():
         fK = with_stock(sK(P), P)
         fND = np.minimum(fK, nondesign_prims(P))
         fA = SDF(ds.vertices, ds.faces)(P)                                  # 허용 공간(설계 공간 STL)
-        f = np.minimum(np.maximum(fT + off, fND), np.maximum(fA, fND))
+        fKeep = np.minimum(fK, nondesign_prims(P, rec.get('keep', 0.0)))     # 체결부 둘레에 남기는 현재 살(to_cast.py --keep)
+        f = np.minimum(np.maximum(fT + off, fKeep), np.maximum(fA, fND))
+        if rec.get('keep', 0.0) > 0:
+            # 가는 설계 살(돌기, 얇은 막, 뾰족한 끝)을 지운다: 지름 약 2r 의 공이 들어가는 살에서 0.75 mm 넘게 떨어진 곳. 볼록 모서리도 조금 둥글어진다.
+            # 경계가 계단이 되지 않게 거리장 gO = (r + 0.75 − 공이 들어가는 속까지의 거리)로 잘라 내고, 비설계 체결부(fND)는 그대로 둔다.
+            # 굵기는 가공 구멍·가공면을 메운 형상에서 잰다 — 가공면 밑을 깎으면 그 위의 가공 여유 층이 홀로 떠서 재메싱이 깨지고,
+            # 구멍 둘레 보스 벽(원본 치수)을 가는 살로 보면 그 둘레의 원본 살까지 지워진다.
+            r = 0.5 * (rec['keep'] - 0.5) - 0.5
+            tl = tools_sdf(P)
+            S = ((f > 0) | (tl > 0)).reshape(n)
+            gO = r + 0.75 - ndimage.distance_transform_edt(~(ndimage.distance_transform_edt(S) * hs > r)).ravel() * hs
+            sel = (f > 0) & (tl <= 0) & (gO < f)
+            print('   removed slivers (thinner than about %.0f mm): %d cells' % (2 * r, (sel & (np.maximum(gO, fND) <= 0)).sum()))
+            f[sel] = np.maximum(gO, fND)[sel]
         info = dict(source=src, h=h, offset=off)
     m = to_mesh(f, lo, n, hs)
     m.export(out)
@@ -196,4 +220,5 @@ def main():
           % (os.path.basename(out), m.volume, info['volume_ratio'], info['mass_kg'], len(m.faces), m.is_watertight, time.time() - t0))
 
 
-main()
+if __name__ == '__main__':
+    main()

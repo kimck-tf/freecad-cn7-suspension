@@ -1,0 +1,244 @@
+{
+ "shape": "geom/pipe/c12_b_tess.stl",
+ "volume_mesh": 647900.5713445308,
+ "watertight": true,
+ "voxel": 1.0,
+ "volume_voxel": 648256.0,
+ "topology": {
+  "bodies": 1,
+  "cavities": 0,
+  "through_holes": 10,
+  "through_holes_not_functional": 8,
+  "not_functional_unlocated": 1,
+  "other_openings": [
+   {
+    "at": [
+     -34.5,
+     -770.6,
+     264.5
+    ],
+    "cells": 498,
+    "closes": 1,
+    "radius": 2.0,
+    "in_base": true
+   },
+   {
+    "at": [
+     -31.5,
+     -748.2,
+     329.4
+    ],
+    "cells": 29,
+    "closes": 1,
+    "radius": 2.0,
+    "in_base": true
+   },
+   {
+    "at": [
+     -34.6,
+     -772.5,
+     334.3
+    ],
+    "cells": 1345,
+    "closes": 1,
+    "radius": 4.0,
+    "in_base": false
+   },
+   {
+    "at": [
+     7.2,
+     -705.8,
+     402.6
+    ],
+    "cells": 1169,
+    "closes": 1,
+    "radius": 4.0,
+    "in_base": true
+   },
+   {
+    "at": [
+     11.3,
+     -696.2,
+     453.6
+    ],
+    "cells": 1068,
+    "closes": 1,
+    "radius": 4.0,
+    "in_base": true
+   },
+   {
+    "at": [
+     34.7,
+     -777.7,
+     265.4
+    ],
+    "cells": 1161,
+    "closes": 1,
+    "radius": 4.0,
+    "in_base": true
+   },
+   {
+    "at": [
+     34.7,
+     -776.6,
+     334.5
+    ],
+    "cells": 1233,
+    "closes": 1,
+    "radius": 4.0,
+    "in_base": true
+   }
+  ],
+  "base_through_holes": 10,
+  "base_not_functional": 11,
+  "new_openings": 2
+ },
+ "functional_holes": {
+  "bore": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 0.0
+  },
+  "hub_bolt1": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 0.0
+  },
+  "hub_bolt2": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 0.0
+  },
+  "hub_bolt3": {
+   "blocked_mm_in_tool": 4.0,
+   "blocked_mm_in_extension": 0.0
+  },
+  "hub_bolt4": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 0.0
+  },
+  "strut_bolt1": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 0.0
+  },
+  "strut_bolt2": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 0.0
+  },
+  "lbj_taper": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 10.0
+  },
+  "tre_taper": {
+   "blocked_mm_in_tool": 0.0,
+   "blocked_mm_in_extension": 3.0
+  }
+ },
+ "draw_y": {
+  "columns": 20350,
+  "multi_interval_columns": 1933,
+  "footprint_holes": 6,
+  "footprint_hole_cells": [
+   5494,
+   128,
+   127,
+   88,
+   61,
+   1
+  ],
+  "base_multi_interval_columns": 1961,
+  "columns_with_more_intervals_than_base": 135,
+  "more_interval_patches": [
+   13,
+   13,
+   5,
+   4,
+   4,
+   4,
+   3,
+   3,
+   3,
+   2
+  ]
+ },
+ "thickness": {
+  "t_min_required": 12.0,
+  "samples_design": 75851,
+  "samples_wall": 66854,
+  "samples_original_wall": 13150,
+  "original_wall_below": 3226,
+  "original_wall_min": 2.5386276125907896,
+  "min": 2.4072277811472302,
+  "p0_1": 3.8112638476767606,
+  "p1": 5.162693430611398,
+  "p5": 10.859356333874167,
+  "median": 24.972729036654346,
+  "frac_below": 0.07163339788470133,
+  "frac_below_minus_half": 0.06014449575450618,
+  "frac_below_8": 0.028917771488157308,
+  "frac_below_12": 0.07163339788470133,
+  "thinnest": [
+   {
+    "p": [
+     28.1,
+     -738.7,
+     411.2
+    ],
+    "t": 2.4072277811472302
+   },
+   {
+    "p": [
+     28.0,
+     -738.3,
+     411.2
+    ],
+    "t": 2.5714129615342243
+   },
+   {
+    "p": [
+     28.1,
+     -735.2,
+     413.9
+    ],
+    "t": 2.723202463891357
+   },
+   {
+    "p": [
+     27.9,
+     -735.5,
+     413.2
+    ],
+    "t": 3.0271620407700537
+   },
+   {
+    "p": [
+     27.6,
+     -736.1,
+     411.7
+    ],
+    "t": 3.06911187171936
+   },
+   {
+    "p": [
+     27.9,
+     -735.7,
+     413.0
+    ],
+    "t": 3.0860757794696836
+   },
+   {
+    "p": [
+     29.8,
+     -732.7,
+     414.5
+    ],
+    "t": 3.155050507932901
+   },
+   {
+    "p": [
+     30.3,
+     -735.0,
+     412.0
+    ],
+    "t": 3.1589044027030466
+   }
+  ]
+ }
+}
