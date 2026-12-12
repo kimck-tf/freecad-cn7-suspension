@@ -1,0 +1,78 @@
+{
+ "run": "C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt\\to/runs/c8_g",
+ "off": 0.75,
+ "sigma_field": 1.5,
+ "up_field": 2,
+ "sigma_outline": 2.0,
+ "knot_spacing": 1.875,
+ "fp_cells": 2752,
+ "field": {
+  "min_thickness_in_fp": 7.730182587343165,
+  "p1_thickness": 9.347485214112135
+ },
+ "surfaces": {
+  "top": {
+   "poles": [
+    164,
+    164
+   ],
+   "fit_max": 0.33949529182689275,
+   "fit_p99": 0.16429422029302038,
+   "overshoot_mid": 2.016018058183022,
+   "pole_y": [
+    -778.3266939700592,
+    -679.222304401689
+   ],
+   "data_y": [
+    -774.4383611609885,
+    -679.2573455609286
+   ],
+   "param_check": 4.547473508864641e-13
+  },
+  "bot": {
+   "poles": [
+    164,
+    164
+   ],
+   "fit_max": 0.4595682170887585,
+   "fit_p99": 0.17521865702428416,
+   "overshoot_mid": 1.7473565527150186,
+   "pole_y": [
+    -803.6859050827038,
+    -703.6989212291244
+   ],
+   "data_y": [
+    -803.2500108920303,
+    -704.0198438638761
+   ],
+   "param_check": 5.684341886080801e-13
+  }
+ },
+ "smoothing_dev": {
+  "top_p50": 0.6910135747099275,
+  "top_p99": 10.544222541257652,
+  "bot_p50": 0.5778698830895905,
+  "bot_p99": 11.460307543171036
+ },
+ "heightfield": {
+  "volume": 620114.6875,
+  "faces": 4,
+  "valid": true,
+  "n_solids": 1,
+  "face_kinds": {
+   "SurfaceOfExtrusion": 2,
+   "BSplineSurface": 2
+  },
+  "step_mb": 6.225275
+ },
+ "keep": {
+  "volume": 302619.40625,
+  "faces": 237,
+  "n_solids": 6
+ },
+ "mesh_parts": {
+  "P": 6,
+  "T": 20
+ },
+ "seconds": 509.9775187969208
+}

@@ -1,0 +1,111 @@
+{
+ "source": "C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/geom/pipe/c8_g_b1_hf.brep",
+ "valid": {
+  "isValid": true,
+  "check": "ok",
+  "n_solids": 1,
+  "n_shells": 1,
+  "shells_closed": [
+   true
+  ]
+ },
+ "volume": {
+  "volume": 147061.84716229117,
+  "mass_kg": 4.401091713925982,
+  "area": 53035.97519231433,
+  "volume_mesh": 619872.0723839413,
+  "mass_kg_mesh": 4.401091713925982
+ },
+ "faces": {
+  "n": 4,
+  "kinds": {
+   "SurfaceOfExtrusion": 2,
+   "BSplineSurface": 2
+  },
+  "n_edges": 6,
+  "n_machined": 3,
+  "n_cast": 1
+ },
+ "continuity": {
+  "n_shared_edges": 4,
+  "n_nonmanifold_edges": 0,
+  "cast_cast": {
+   "n": 0,
+   "length": 0.0,
+   "g1_n": 0,
+   "g1_len": 0.0,
+   "soft_n": 0,
+   "sharp_n": 0,
+   "sharp_len": 0.0,
+   "angle_p50": null,
+   "angle_max": null
+  },
+  "cast_machined": {
+   "n": 2,
+   "length": 2836.1693696700813,
+   "g1_n": 0,
+   "g1_len": 0.0,
+   "soft_n": 0,
+   "sharp_n": 2,
+   "sharp_len": 2836.1693696700813,
+   "angle_p50": 96.41588317553442,
+   "angle_max": 130.76788639224188
+  },
+  "machined_machined": {
+   "n": 2,
+   "length": 903.7041388921205,
+   "g1_n": 0,
+   "g1_len": 0.0,
+   "soft_n": 0,
+   "sharp_n": 2,
+   "sharp_len": 903.7041388921205,
+   "angle_p50": 109.85370480402632,
+   "angle_max": 118.90631556897578
+  }
+ },
+ "tessellation": {
+  "n_triangles": 2517864,
+  "deflection": 0.02,
+  "closed": true,
+  "components": 1,
+  "cast_area": 74949.95865327114,
+  "machined_area": 33385.034496804365
+ },
+ "draft": {
+  "cast_area": 74949.95865327114,
+  "unsigned_area_frac": {
+   "<0.5": 0.24157561046449358,
+   "<1": 0.24591969723063092,
+   "<2": 0.2483340319920283,
+   "<3": 0.2486227371560685
+  },
+  "signed_area_frac": {
+   "<0": 0.013224691162532748,
+   "<0.5": 0.24538785823100456,
+   "<1": 0.24734649297389272,
+   "<2": 0.24860578326121716
+  },
+  "signed_negative_beyond_1deg_frac": 0.0014267957432617768
+ },
+ "curvature_radius": {
+  "sampled": {
+   "n": 1160,
+   "min": 2.2329391888257653,
+   "p1": 2.8422678215133157,
+   "p5": 4.582189610097467,
+   "p50": 18.107909925557834,
+   "max": 465980111.3615414
+  },
+  "n_nonplanar_cast_faces": 1,
+  "sharp_cast_edges": 0,
+  "sharp_cast_edge_len": 0.0
+ },
+ "step_roundtrip": {
+  "valid": true,
+  "n_solids": 1,
+  "faces": 4,
+  "volume_rel_diff": 0.1747411577463145,
+  "step_mb": 6.225275
+ },
+ "seconds": 318.6167104244232
+}

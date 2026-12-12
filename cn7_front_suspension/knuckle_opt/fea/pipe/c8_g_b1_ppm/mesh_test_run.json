@@ -1,0 +1,47 @@
+{
+  "version": "3.0.0",
+  "startTime": "2026-12-12T22:24:33.0070481+09:00",
+  "endTime": "2026-12-12T22:54:33.0229618+09:00",
+  "durationSeconds": 1800.0159136999998,
+  "exitCode": 4,
+  "exitStatus": "TimedOut",
+  "error": "The run exceeded the time limit of 1800 s.",
+  "invocation": {
+    "arguments": "-f C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/geom/pipe/c8_g_b1_hf.step -u MM_TON_S_C --script C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/scripts/ppm_mesh_test.py --scriptArgs 4 1 -g No -x Yes -w C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/fea/pipe/c8_g_b1_ppm --report C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/fea/pipe/c8_g_b1_ppm/mesh_test_run.json --timeout 1800",
+    "workDirectory": "C:\\_PYTHON\\0_CK_Project\\20. FreeCad_MCP\\cn7_front_suspension\\knuckle_opt\\fea\\pipe\\c8_g_b1_ppm",
+    "file": "C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/geom/pipe/c8_g_b1_hf.step",
+    "script": "C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/scripts/ppm_mesh_test.py",
+    "scriptArguments": "4 1",
+    "save": null,
+    "journal": null,
+    "regenerationFile": null,
+    "parameters": null,
+    "parametersExport": null,
+    "unitSystem": "MM_TON_S_C",
+    "rpc": "Off",
+    "showGui": "No",
+    "overwrite": "No",
+    "onPrompt": "Fail",
+    "timeoutSeconds": 1800,
+    "settingsFile": null,
+    "settingsSaved": false
+  },
+  "commands": [
+    {
+      "name": "Clear",
+      "seconds": 0.035223899999999995
+    },
+    {
+      "name": "Set new model properties",
+      "seconds": 0.010373499999999999
+    },
+    {
+      "name": "Import file",
+      "seconds": 14.1646225
+    }
+  ],
+  "messages": [],
+  "prompts": [],
+  "jobs": [],
+  "artifacts": []
+}

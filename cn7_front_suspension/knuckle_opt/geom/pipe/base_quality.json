@@ -1,0 +1,95 @@
+{
+ "source": "C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/geom/pipe/base.brep",
+ "valid": {
+  "isValid": true,
+  "check": "ok",
+  "n_solids": 1,
+  "n_shells": 1,
+  "shells_closed": [
+   true
+  ]
+ },
+ "volume": {
+  "volume": 663199.9735601114,
+  "mass_kg": 4.70871981227679,
+  "area": 107295.32600591215
+ },
+ "faces": {
+  "n": 18825,
+  "kinds": {
+   "Plane": 18719,
+   "Cylinder": 75,
+   "BSplineSurface": 28,
+   "Cone": 3
+  },
+  "n_edges": 30370,
+  "n_machined": 1510,
+  "n_cast": 17315
+ },
+ "continuity": {
+  "n_shared_edges": 30369,
+  "n_nonmanifold_edges": 0,
+  "cast_cast": {
+   "n": 25474,
+   "length": 73190.28294710974,
+   "g1_n": 3947,
+   "g1_len": 11776.073717621766,
+   "soft_n": 16563,
+   "sharp_n": 4964,
+   "sharp_len": 13804.635424014006,
+   "angle_p50": 3.4627800703006995,
+   "angle_max": 115.15143710175029
+  },
+  "cast_machined": {
+   "n": 1668,
+   "length": 2424.3959853248057,
+   "g1_n": 14,
+   "g1_len": 26.217621816442094,
+   "soft_n": 211,
+   "sharp_n": 1443,
+   "sharp_len": 2028.7460253306574,
+   "angle_p50": 50.318222974668465,
+   "angle_max": 156.40358856842087
+  },
+  "machined_machined": {
+   "n": 3227,
+   "length": 5522.698902814732,
+   "g1_n": 154,
+   "g1_len": 1311.3059765658807,
+   "soft_n": 310,
+   "sharp_n": 2763,
+   "sharp_len": 3933.9805061847287,
+   "angle_p50": 40.51065361098835,
+   "angle_max": 150.7733986134165
+  }
+ },
+ "tessellation": {
+  "n_triangles": 50232,
+  "deflection": 0.02,
+  "cast_area": 61542.9116150612,
+  "machined_area": 45751.69339005553
+ },
+ "draft": {
+  "cast_area": 61542.9116150612,
+  "unsigned_area_frac": {
+   "<0.5": 0.08736628942551199,
+   "<1": 0.13197199432619985,
+   "<2": 0.18690207598778794,
+   "<3": 0.22485511040162415
+  }
+ },
+ "curvature_radius": {
+  "sampled": null,
+  "n_nonplanar_cast_faces": 0,
+  "sharp_cast_edges": 4964,
+  "sharp_cast_edge_len": 13804.635424014006
+ },
+ "step_roundtrip": {
+  "valid": true,
+  "n_solids": 1,
+  "faces": 18825,
+  "volume_rel_diff": 2.442292440693519e-08,
+  "step_mb": 22.042569
+ },
+ "seconds": 25.057443618774414
+}

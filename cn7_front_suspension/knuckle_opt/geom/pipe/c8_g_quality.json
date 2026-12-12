@@ -1,0 +1,102 @@
+{
+ "source": "C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/geom/pipe/c8_g.brep",
+ "valid": {
+  "isValid": true,
+  "check": "ok",
+  "n_solids": 1,
+  "n_shells": 1,
+  "shells_closed": [
+   true
+  ]
+ },
+ "volume": {
+  "volume": 595409.3149864718,
+  "mass_kg": 4.22740613640395,
+  "area": 112672.56433359768
+ },
+ "faces": {
+  "n": 26527,
+  "kinds": {
+   "Plane": 26442,
+   "Cylinder": 44,
+   "BSplineSurface": 38,
+   "Cone": 3
+  },
+  "n_edges": 42225,
+  "n_machined": 3099,
+  "n_cast": 23428
+ },
+ "continuity": {
+  "n_shared_edges": 42224,
+  "n_nonmanifold_edges": 0,
+  "cast_cast": {
+   "n": 34689,
+   "length": 91739.86341687336,
+   "g1_n": 2384,
+   "g1_len": 6317.037440796066,
+   "soft_n": 20671,
+   "sharp_n": 11634,
+   "sharp_len": 31305.39909286506,
+   "angle_p50": 6.252288396554463,
+   "angle_max": 94.33687677660586
+  },
+  "cast_machined": {
+   "n": 1375,
+   "length": 2495.6630023197354,
+   "g1_n": 10,
+   "g1_len": 25.118982614321833,
+   "soft_n": 203,
+   "sharp_n": 1162,
+   "sharp_len": 1999.9525899432901,
+   "angle_p50": 36.3941715699901,
+   "angle_max": 156.33107111210848
+  },
+  "machined_machined": {
+   "n": 6160,
+   "length": 10718.912062909287,
+   "g1_n": 429,
+   "g1_len": 1497.4032323471588,
+   "soft_n": 2416,
+   "sharp_n": 3315,
+   "sharp_len": 5056.948300136041,
+   "angle_p50": 11.602512429013709,
+   "angle_max": 164.18405189172117
+  }
+ },
+ "tessellation": {
+  "n_triangles": 47054,
+  "deflection": 0.02,
+  "cast_area": 70603.14841353131,
+  "machined_area": 42068.648240715156
+ },
+ "draft": {
+  "cast_area": 70603.14841353131,
+  "unsigned_area_frac": {
+   "<0.5": 0.06786780956955635,
+   "<1": 0.10451776732871916,
+   "<2": 0.15589249508419614,
+   "<3": 0.19243768555589644
+  },
+  "signed_area_frac": {
+   "<0": 0.11660337101483176,
+   "<0.5": 0.14658338124018544,
+   "<1": 0.1649289772542102,
+   "<2": 0.1975004741411685
+  },
+  "signed_negative_beyond_1deg_frac": 0.06041120992549107
+ },
+ "curvature_radius": {
+  "sampled": null,
+  "n_nonplanar_cast_faces": 0,
+  "sharp_cast_edges": 11634,
+  "sharp_cast_edge_len": 31305.39909286506
+ },
+ "step_roundtrip": {
+  "valid": true,
+  "n_solids": 1,
+  "faces": 26527,
+  "volume_rel_diff": 1.1324104691149116e-09,
+  "step_mb": 30.71874
+ },
+ "seconds": 34.527440786361694
+}

@@ -12,6 +12,7 @@
 사용: python make_shape.py base <out.stl> [hs=1.0]
       python make_shape.py <run_dir> <offset_mm> <out.stl> [hs=1.0] [sigma_h=0.35]
       sigma_h = 평활 폭 / 복셀 크기. 가장 가는 부재가 복셀 4칸 이상일 때만 키운다(1칸 부재는 0.35 를 넘기면 끊긴다).
+      환경변수 KN_FT_MESH=<닫힌 STL> 이면 설계 살 fT 를 그 메시의 부호거리로 쓴다(경로 B3; offset 은 질량 맞춤용 — c8_g 재현에서 0.35).
 """
 import json
 import os
@@ -193,6 +194,9 @@ def main():
                 hi_t = t
         print('   smoothing: sigma %.2f mm, level %.3f, volume %.0f -> %.0f mm3' % (sg * hs, t, B.sum() * hs ** 3, (G > t).sum() * hs ** 3))
         fT = ((G - t) * sg * hs * 2.5066).ravel()                           # 면 근처에서 거리[mm] 꼴(평면 기울기 1/(σ√2π)) — off 는 |off| ≲ σ 에서만 뜻이 있다
+        if os.environ.get('KN_FT_MESH'):                                    # 경로 B3: 설계 살을 매끈한 높이장 몸통(make_brep_hf.py 의 _hf.stl)의 부호거리로 바꾼다
+            fT = mesh_sdf(os.environ['KN_FT_MESH'])[0](P)
+            print('   design body from %s (signed distance; the blurred voxel field is not used)' % os.environ['KN_FT_MESH'])
         fK = with_stock(sK(P), P)
         fND = np.minimum(fK, nondesign_prims(P))
         fA = SDF(ds.vertices, ds.faces)(P)                                  # 허용 공간(설계 공간 STL)
