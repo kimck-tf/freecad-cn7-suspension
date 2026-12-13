@@ -2,7 +2,8 @@
 import json, datetime
 
 J = lambda n: json.load(open(f"raw_{n}.json", encoding="utf-8"))
-R = {n: J(n) for n in ["opt1", "opt2", "opt2full", "w1core", "w1wrap", "w1draft", "w2core", "w2post"]}
+R = {n: J(n) for n in ["opt1", "opt2", "opt2full", "w1core", "w1wrap", "w1draft", "w2core", "w2post", "w3core"]}
+# w3core(12-14 추가) = fce9ee97…jsonl 의 3차(매끈한 형상) 구간: 요청 12-13 10:11:03 ~ "그대로 한계로 기록하고 커밋해"(12-14 05:39:28) 직전
 
 def prompts(r, full_ids=()):
     out = []
@@ -81,12 +82,21 @@ MILESTONES = [
     ("docs_update", "2026-12-11 20:53:11", "2차 후속", "루트 CLAUDE.md·README.md 작성(사용자 20:49 요청). 이 시점부터 모델이 claude-opus-5-5 로 바뀜(20:49:40)", "Write 도구 호출, assistant message.model", "exact"),
     ("commit_opt2", "2026-12-12 10:24:03", "2차 후속", "커밋 8e894b7 '두 번째 형상 최적화(주조성 제약) 추가' + 5e210d6(루트 문서), master 로 fast-forward(사용자 10:21 'main으로 merge 해'). 10:25:36 커밋 2df8785 는 CN7 전륜 모델 v2(너클 작업 아님)", "git commit 명령 결과 + git log", "exact"),
     ("deck_request", "2026-12-12 10:39:48", "발표 준비", "슬라이드 제작 요청 — 이후 이벤트는 지표에서 제외", "사람 입력", "exact"),
+    ("opt3_prompt", "2026-12-13 10:11:03", "3차", "매끈한 최종 형상 요청(사람): '최종 최적화 결과의 표면이 울퉁불퉁해서 … 엔지니어링적으로 정확한 지오메트리가 아니더라도 매끈하게 보여줄 수 있다면'", "사람 입력 원문", "exact"),
+    ("brep_render", "2026-12-13 11:35:02", "3차", "첫 시도(원본 CAD 에 B-spline 조각을 끼운 기둥 교체 B-rep, 4.302 kg) 렌더 비교 그림 전달 — 10:17 '좋아 진행해봐' 후 1.3 h", "SendUserFile compare_smooth_cad.png", "exact"),
+    ("brep_rejected", "2026-12-13 21:47:28", "3차", "사람 판정: '이 방법은 못쓰겠는데? … 이질적으로 결합된 모습' → 폐기. 렌더 전달 후 10.2 h 공백(사람 부재)", "사람 입력 원문", "exact"),
+    ("sdf_start", "2026-12-13 22:59:05", "3차", "/compact 뒤 'HANDOFF.md 문서 확인하고 진행해' → 거리장 방식 착수(23:00 make_smooth_sdf.py 작성)", "사람 입력 + Write", "exact"),
+    ("sdf_render", "2026-12-13 23:26:50", "3차", "거리장 방식 다섯 판 끝에 sdf5 렌더 비교 그림 전달(착수 후 28분)", "SendUserFile compare_sdf.png", "exact"),
+    ("opt3_adopted", "2026-12-14 00:25:03", "3차", "사람 판정: '이 방법으로 진행 … 이 결과를 세번째 결과로 하자 … 강성해석 진행' → 3차 결과 지정", "사람 입력 원문", "exact"),
+    ("opt3_fe", "2026-12-14 01:01:05", "3차", "해석 솔리드(가공 여유를 비설계 체결부로 제한, mmgs 0.3) CalculiX 18 단위하중 완료 — 병진 12/15 ≥ 1.0", "백그라운드 완료 알림(00:50:21 실행)", "exact"),
+    ("final_report_3", "2026-12-14 01:11:35", "3차", "강성·틈·주조성 확인과 보고서 9절·HANDOFF 갱신 후 최종 보고 — 3차 핵심 종료(지정 후 47분)", "assistant 텍스트", "exact"),
 ]
 
 timeline = {
     "generated_kst": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M:%S"),
     "sources": {
-        "opt1": o1["file"], "opt2": o2["file"],
+        "opt1": o1["file"], "opt2": o2["file"], "opt3": R["w3core"]["file"],
+        "note_opt3": "opt3(12-14 추가)는 세션 전체가 아니라 3차 구간(12-13 10:11:03 ~ 12-14 01:11:35)만 잘라 셈. totals_excluding_deck_phase 는 1·2차만.",
         "note": "opt2 지표는 슬라이드 요청(2026-12-12 10:39:48 KST) 직전까지로 자름. opt2 세션은 아직 진행 중(발표 자료 제작)이며 그 부분은 post_cutoff 에 따로 둠.",
     },
     "definitions": {
@@ -107,6 +117,7 @@ timeline = {
     "sessions": {
         "opt1_SIMP": {**session_summary(o1), "human_prompts": prompts(o1, full_ids=(0, 13, 14)), "cost_state_session_total": cost1},
         "opt2_castable": {**session_summary(o2), "human_prompts": prompts(o2, full_ids=(0,))},
+        "opt3_smooth": {**session_summary(R["w3core"]), "human_prompts": prompts(R["w3core"], full_ids=(0,))},
     },
     "windows": {},
     "post_cutoff_opt2_deck_phase": {
@@ -143,7 +154,8 @@ for w, label in [("w1core", "1차 핵심: 첫 프롬프트 ~ 최종 검증 보�
                  ("w1wrap", "1차 마무리: /brain·보고서 응력 반영·커밋(12-10 23:07 ~ 12-11 00:56)"),
                  ("w1draft", "2차 프롬프트 다듬기(12-11 00:59 ~ 01:04)"),
                  ("w2core", "2차 핵심: 프롬프트 ~ 최종 보고(12-11 01:10 ~ 08:01)"),
-                 ("w2post", "2차 후속: HTML 보고서·SIMP 질의·문서·병합(12-11 08:47 ~ 12-12 10:28)")]:
+                 ("w2post", "2차 후속: HTML 보고서·SIMP 질의·문서·병합(12-11 08:47 ~ 12-12 10:28)"),
+                 ("w3core", "3차 핵심: 매끈한 형상 요청 ~ 강성 확인 최종 보고(12-13 10:11 ~ 12-14 01:11)")]:
     r = R[w]
     timeline["windows"][w] = {
         "label": label, "first_kst": r["first_event_kst"], "last_kst": r["last_event_kst"],

@@ -28,6 +28,18 @@ LOCAL = {
     'c0a4045cffea4aa15837fe806982515c': 'deck_img/ppm_window_results_v2.png',
     '8b60b2a30e6a2b39b00b77494bb3caba': 'deck_img/stress_tre_y_simp_v2.png',
     '06137f0a0d954b2b8df7fb2ca8928981': 'deck_img/cast_view_c8_g_2p.png',
+    # 12-14 추가(조합 하중·3차 결과). 아티팩트에 아직 올리지 않은 로컬 키: md5('local:<경로>')
+    'd7ec1931841606f28321670038a10e39': 'cap/shape_c8_g_sdf5_fe_fo.png',
+    'c12e355fce519b78c62bd70d0e669f62': 'cap/shape_c8_g_sdf5_fe_ri.png',
+    'ca008e96aa13fa0f2f1f0581b5b6a463': 'deck_img/chart_smooth.png',
+    'fcedbcaf7b045d2269b7450aed64eb99': 'deck_img/chart_combo.png',
+    'ea9c3c6202771d60119a190332405298': 'deck_img/smooth_knuckle_base_fine_out.png',
+    '4f92ed9ab2ee54dfa9278da33a049f0b': 'deck_img/smooth_knuckle_base_fine_in.png',
+    '3ad38d95d842c892eb5e88f3aca6f8ff': 'deck_img/smooth_c8_g_tess_out.png',
+    '3eb0e1ca2f4f51e42f72a9129f3f4d33': 'deck_img/smooth_c8_g_tess_in.png',
+    'c0d1ddeeee59b77b5095158ecee78bb9': 'deck_img/smooth_c8_g_sdf5_out.png',
+    '6a01310dbb8c341d6b343d868521070b': 'deck_img/smooth_c8_g_sdf5_in.png',
+    'aa603c05e88e4031f943a2c11af78a62': 'deck_img/smooth_c8_g_sc5_out.png',
 }
 HEAD = '''<!DOCTYPE html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">

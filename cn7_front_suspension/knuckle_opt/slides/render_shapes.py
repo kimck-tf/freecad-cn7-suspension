@@ -14,7 +14,9 @@ from mpl_toolkits.mplot3d.art3d import Poly3DCollection  # noqa: E402
 
 GEO = r'C:\_PYTHON\0_CK_Project\20. FreeCad_MCP\cn7_front_suspension\knuckle_opt\geom\pipe'
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cap')
-SHAPES = {'base': (0.62, 0.64, 0.68), 'h25w2_vf19': (0.37, 0.58, 0.86), 'c8_g': (0.93, 0.55, 0.36), 'c12_e': (0.30, 0.70, 0.62)}
+SHAPES = {'base': (0.62, 0.64, 0.68), 'h25w2_vf19': (0.37, 0.58, 0.86), 'c8_g': (0.93, 0.55, 0.36), 'c12_e': (0.30, 0.70, 0.62),
+          'c8_g_sdf5_fe': (0.55, 0.45, 0.85)}
+LATER = {'c8_g_sdf5_fe'}   # 12-14 에 더한 세 번째 결과(해석 솔리드): 기존 그림의 자르기 상자를 바꾸지 않게 상자 계산에서 뺀다
 VIEWS = {'fo': (20, -60), 'ri': (20, 120)}
 light = np.array([0.3, -0.5, 0.8])
 light /= np.linalg.norm(light)
@@ -39,7 +41,7 @@ for name, rgb in SHAPES.items():
 # 같은 방향끼리 공통 여백으로 자른다
 for vk in VIEWS:
     ims = {n: Image.open(os.path.join(OUT, 'shape_%s_%s.png' % (n, vk))) for n in SHAPES}
-    boxes = [im.getbbox() for im in ims.values()]
+    boxes = [im.getbbox() for n, im in ims.items() if n not in LATER]   # LATER 는 이 상자에서 1~2 px 나가지만 10 px 여백 안이다
     box = (min(b[0] for b in boxes) - 10, min(b[1] for b in boxes) - 10, max(b[2] for b in boxes) + 10, max(b[3] for b in boxes) + 10)
     for n, im in ims.items():
         im.crop(box).save(os.path.join(OUT, 'shape_%s_%s.png' % (n, vk)))

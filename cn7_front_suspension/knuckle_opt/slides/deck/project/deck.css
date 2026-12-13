@@ -1,5 +1,5 @@
 /* CN7 너클 경량화 — 공용 규칙. 색: 잉크 #13202F · 종이 #F5F5F0 · 패널 #E9EBE5 · 주황 강조 #E8692E(면) / #A8481A(글자)
-   형상 계열색: 원본 #8B929B · SIMP #257DE0 · 주조 8 mm #E8692E · 주조 12 mm #00A887 */
+   형상 계열색: 원본 #8B929B · SIMP #257DE0 · 주조 8 mm #E8692E · 주조 12 mm #00A887 · 3차 매끈한 형상 #7B5BD6 */
 body { font-family: 'IBM Plex Sans KR', Arial, sans-serif; color: #13202F; word-break: keep-all; }
 section { box-sizing: border-box; word-break: keep-all; padding: 128px; background: #F5F5F0; color: #13202F; display: flex; flex-direction: column; }
 section.dark { background: #13202F; color: #F5F5F0; }
@@ -31,12 +31,14 @@ p { font-size: 28px; line-height: 1.5; margin: 0; color: #4A5462; }
 .card.blue { border-top: 6px solid #257DE0; }
 .card.aqua { border-top: 6px solid #00A887; }
 .card.gray { border-top: 6px solid #8B929B; }
+.card.vio { border-top: 6px solid #7B5BD6; }
 .shot { border: 1px solid #C9CDC6; border-radius: 10px; box-shadow: 0 10px 30px rgba(19, 32, 47, 0.16); background: #FBFBF8; }
 .dark .shot { border-color: #2E4157; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
 
 .big { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 96px; font-weight: 700; line-height: 1; letter-spacing: -2px; color: #13202F; }
 .big.acc { color: #C4541F; }
 .big.blue { color: #1F6CC4; }
+.big.vio { color: #5E43B8; }
 .dark .big { color: #F5F5F0; }
 .dark .big.acc { color: #F08A55; }
 .unit { font-size: 32px; font-weight: 600; color: #4A5462; }

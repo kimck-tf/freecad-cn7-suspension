@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""슬라이드용 차트 PNG (stats.json 만 읽는다). TO 가상환경 python."""
+"""슬라이드용 차트 PNG. 1·2번은 stats.json, 3·4번(12-14 추가)은 결과 JSON 을 직접 읽는다(읽기만). TO 가상환경 python."""
 import json
 import os
 
@@ -104,5 +104,73 @@ ax.set_ylabel('15개 입력점 중 최소 강성비')
 ax.legend(loc='upper right', frameon=False, fontsize=17, handletextpad=0.3, borderaxespad=0.2)
 fig.subplots_adjust(left=0.11, right=0.98, top=0.97, bottom=0.12)
 fig.savefig(os.path.join(OUT, 'chart_candidates.png'), facecolor=SURF)
+plt.close(fig)
+
+# 3) 세 번째 결과(매끈한 형상)의 강성비: 두 번째 8 mm → 세 번째, 병진 15 케이스
+RES = os.path.join(HERE, '..', 'fea', 'pipe')
+
+
+def jl(*p):
+    return json.load(open(os.path.join(RES, *p), encoding='utf-8'))
+
+
+kb = jl('base', 'base_stiffness.json')['cases']
+k2 = jl('c8_g', 'c8_g_stiffness.json')['cases']
+k3 = jl('c8_g_sdf5_fe', 'c8_g_sdf5_fe_stiffness.json')['cases']
+VIO = '#7B5BD6'
+fig, ax = plt.subplots(figsize=(10.0, 6.6), dpi=100, facecolor=SURF)
+style(ax)
+ax.axvspan(0.9, 1.0, color='#F3D9CC', zorder=0)
+ax.axvline(1.0, color=INK, lw=2, zorder=1)
+for c in cases:
+    r2, r3 = k2[c]['k'] / kb[c]['k'], k3[c]['k'] / kb[c]['k']
+    y = ypos[c]
+    ax.plot([r2, r3], [y, y], color='#B9BEB6', lw=2.5, zorder=2)
+    ax.scatter([r2], [y], s=110, color=COL['c8_g'], edgecolor=SURF, linewidth=2, zorder=3)
+    ax.scatter([r3], [y], s=130, color=VIO, edgecolor=SURF, linewidth=2, zorder=4)
+    if r3 < 1.0:
+        ax.text(r3 - 0.008, y, '%.3f' % r3, color='#A8481A', fontsize=17, va='center', ha='right', fontweight='bold')
+for k in range(1, 5):
+    ax.axhline(3 * k - 0.5, color='#C9CDC6', lw=1, zorder=0)
+ax.set_yticks(range(n))
+ax.set_yticklabels([label(c) for c in reversed(cases)])
+ax.set_xlim(0.9, 1.52)
+ax.set_title('입력점 강성비  (형상 / 원본, 1.0 이상이면 합격)', fontsize=20, color=INK, loc='left', pad=14)
+ax.scatter([], [], s=110, color=COL['c8_g'], edgecolor=SURF, label='2차 주조 8 mm (4.227 kg)')
+ax.scatter([], [], s=130, color=VIO, edgecolor=SURF, label='3차 매끈한 형상 (4.327 kg)')
+ax.legend(loc='lower right', frameon=False, fontsize=17, handletextpad=0.3, borderaxespad=0.2)
+fig.subplots_adjust(left=0.165, right=0.98, top=0.9, bottom=0.06)
+fig.savefig(os.path.join(OUT, 'chart_smooth.png'), facecolor=SURF)
+plt.close(fig)
+
+# 4) 조합 하중(타이어 접지점 하중, 단위 하중 결과의 중첩): 강성비 · 응력비
+S = {s['job'][:-2]: s['cases'] for s in jl('strength_baseline.json')['shapes']}
+LOADS = [('BUMP_3.5G', '노면 충격 3.5 g'), ('BRAKE_1.5G', '제동 1.5 g'),
+         ('CORNER_2G_IN', '선회 2 g (안쪽으로)'), ('CORNER_2G_OUT', '선회 2 g (바깥쪽으로)'),
+         ('CP_FY', '접지점 횡력만'), ('WC_FX', '전후력만 (제동 없음)'), ('CP_MZ', '복원 모멘트만')]
+m = len(LOADS)
+fig, axes = plt.subplots(1, 2, figsize=(16.64, 5.7), dpi=100, sharey=True, facecolor=SURF)
+for ax, title, fn, xlim, bad in ((axes[0], '강성비  (변형 에너지 원본 / 형상)',
+                                  lambda L, j: S['base'][L]['energy'] / S[j][L]['energy'], (0.78, 1.2), (0.78, 1.0)),
+                                 (axes[1], '응력비  (99.9 백분위, 형상 / 원본)',
+                                  lambda L, j: S[j][L]['p999'] / S['base'][L]['p999'], (0.7, 1.7), (1.0, 1.7))):
+    style(ax)
+    ax.axvspan(*bad, color='#F3D9CC', zorder=0)
+    ax.axvline(1.0, color=INK, lw=2, zorder=1)
+    for key in ('h25w2_vf19', 'c8_g', 'c12_e'):
+        xs = [fn(L, key) for L, _ in LOADS]
+        ys = [m - 1 - i + off[key] for i in range(m)]
+        ax.scatter(xs, ys, s=110, color=COL[key], edgecolor=SURF, linewidth=2, zorder=3, label=NAME[key])
+    ax.axhline(m - 2.5, color='#8B929B', lw=1.5, ls='--', zorder=0)
+    ax.set_xlim(*xlim)
+    ax.set_title(title, fontsize=20, color=INK, loc='left', pad=14)
+axes[0].set_yticks(range(m))
+axes[0].set_yticklabels([t for _, t in reversed(LOADS)])
+axes[0].text(0.79, m - 1, '← 원본보다 무름', color='#A8481A', fontsize=17, ha='left', va='center')
+axes[1].text(1.69, m - 1, '원본보다 높음 →', color='#A8481A', fontsize=17, ha='right', va='center')
+h, l = axes[0].get_legend_handles_labels()
+fig.legend(h, l, loc='lower center', ncol=3, frameon=False, fontsize=19, bbox_to_anchor=(0.6, -0.005), handletextpad=0.3, columnspacing=2.0)
+fig.subplots_adjust(left=0.165, right=0.985, top=0.89, bottom=0.17, wspace=0.08)
+fig.savefig(os.path.join(OUT, 'chart_combo.png'), facecolor=SURF)
 plt.close(fig)
 print('ok')
