@@ -1,0 +1,61 @@
+{
+  "version": "3.0.0",
+  "startTime": "2026-12-14T00:51:51.8487793+09:00",
+  "endTime": "2026-12-14T01:01:05.4962212+09:00",
+  "durationSeconds": 553.6474419,
+  "exitCode": 0,
+  "exitStatus": "Ok",
+  "error": null,
+  "invocation": {
+    "arguments": "-f C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/fea/pipe/c8_g_sdf5_fe/c8_g_sdf5_fe_mesh.inp -u MM_TON_S_C --script C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/scripts/ppm_knuckle_model.py --scriptArgs 4 1 c8_g_sdf5_fe  nodes -g No -x Yes -w C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/fea/pipe/c8_g_sdf5_fe --report C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/fea/pipe/c8_g_sdf5_fe/c8_g_sdf5_fe_run.json --timeout 3600",
+    "workDirectory": "C:\\_PYTHON\\0_CK_Project\\20. FreeCad_MCP\\cn7_front_suspension\\knuckle_opt\\fea\\pipe\\c8_g_sdf5_fe",
+    "file": "C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/fea/pipe/c8_g_sdf5_fe/c8_g_sdf5_fe_mesh.inp",
+    "script": "C:/_PYTHON/0_CK_Project/20. FreeCad_MCP/cn7_front_suspension/knuckle_opt/scripts/ppm_knuckle_model.py",
+    "scriptArguments": "4 1 c8_g_sdf5_fe  nodes",
+    "save": null,
+    "journal": null,
+    "regenerationFile": null,
+    "parameters": null,
+    "parametersExport": null,
+    "unitSystem": "MM_TON_S_C",
+    "rpc": "Off",
+    "showGui": "No",
+    "overwrite": "No",
+    "onPrompt": "Fail",
+    "timeoutSeconds": 3600,
+    "settingsFile": null,
+    "settingsSaved": false
+  },
+  "commands": [
+    {
+      "name": "Clear",
+      "seconds": 0.023781
+    },
+    {
+      "name": "Set new model properties",
+      "seconds": 0.0080979
+    },
+    {
+      "name": "Import file",
+      "seconds": 4.3970633999999995
+    },
+    {
+      "name": "Run Python script",
+      "seconds": 546.8683537
+    }
+  ],
+  "messages": [],
+  "prompts": [],
+  "jobs": [
+    {
+      "name": "c8_g_sdf5_fe",
+      "status": "OK",
+      "inputFile": "C:\\_PYTHON\\0_CK_Project\\20. FreeCad_MCP\\cn7_front_suspension\\knuckle_opt\\fea\\pipe\\c8_g_sdf5_fe\\c8_g_sdf5_fe.inp",
+      "resultFile": "C:\\_PYTHON\\0_CK_Project\\20. FreeCad_MCP\\cn7_front_suspension\\knuckle_opt\\fea\\pipe\\c8_g_sdf5_fe\\c8_g_sdf5_fe.frd"
+    }
+  ],
+  "artifacts": [
+    "C:\\_PYTHON\\0_CK_Project\\20. FreeCad_MCP\\cn7_front_suspension\\knuckle_opt\\fea\\pipe\\c8_g_sdf5_fe\\c8_g_sdf5_fe.inp",
+    "C:\\_PYTHON\\0_CK_Project\\20. FreeCad_MCP\\cn7_front_suspension\\knuckle_opt\\fea\\pipe\\c8_g_sdf5_fe\\c8_g_sdf5_fe.frd"
+  ]
+}

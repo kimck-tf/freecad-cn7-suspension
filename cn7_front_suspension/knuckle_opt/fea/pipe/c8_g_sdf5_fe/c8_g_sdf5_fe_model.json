@@ -1,15 +1,15 @@
 {
  "faces": null,
  "n_set_nodes": {
-  "HUB_FIX": 22755,
-  "STRUT": 1645,
-  "LBJ": 719,
-  "TRE": 466,
-  "CAL_U": 1261,
-  "CAL_L": 1324
+  "HUB_FIX": 21400,
+  "STRUT": 2515,
+  "LBJ": 1600,
+  "TRE": 1836,
+  "CAL_U": 1042,
+  "CAL_L": 1366
  },
- "nodes": 323544,
- "elements": 192041,
+ "nodes": 378992,
+ "elements": 227738,
  "cases": [
   "STRUT_X",
   "STRUT_Y",

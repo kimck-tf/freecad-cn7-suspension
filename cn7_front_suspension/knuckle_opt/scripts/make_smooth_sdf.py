@@ -106,16 +106,16 @@ def main():
         fA = ndimage.gaussian_filter(fA.reshape(n), sa / hs).ravel()
     log('keep / non-design / allowed-space fields')
     f = np.minimum(smax(fT + off, fKeep, r), np.maximum(fA, fND))
-    del fKeep, fND, fA, fT, ND if not stock else fT
+    del fKeep, fND, fA, fT
     T = tools_sdf(P).astype(np.float32)
     del P
     if not stock:
         f = np.minimum(f, np.maximum(-T, fK))                              # 가공: (공구 − 원본) 을 날카롭게 뺀다
     if edge > 0:
         f = ndimage.gaussian_filter(f.reshape(n), edge / hs).ravel()
-    if stock:
-        f = np.maximum(f, np.minimum(fK + STOCK, T + 0.3))                 # 해석용: 가공 여유 → make_cad.py 가 깎는다
-    del fK, T
+    if stock:                                                              # 해석용: 비설계 체결부의 공구 둘레에 가공 여유 → make_cad.py 가 깎는다
+        f = np.maximum(f, np.minimum(np.minimum(fK + STOCK, T + 0.3), ND))
+    del fK, T, ND
     log('field assembled (smooth-max r %.1f mm, %s, edge blur %.2f mm)' % (r, 'machining stock %.1f mm' % STOCK if stock else 'machining subtracted', edge))
 
     m = to_mesh(f, lo, n, hs)
