@@ -1,0 +1,19 @@
+<section id="castwhy" lang="ko">
+<p class="eyebrow">2차 · 방법 검토</p>
+<h2>SIMP로는 주조성 제약을 다룰 수 없다 → 새 정식화</h2>
+<div class="row" style="gap:40px">
+<table class="t" style="width:1020px">
+<tr><th style="width:290px">제약</th><th>현 SIMP 코드 (밀도 + 필터 + 투영)</th><th style="width:130px">판단</th></tr>
+<tr><td>1. 단일 중실체, 공동 금지</td><td>연결성·공동을 제약하는 항이 없다</td><td>보장 못 함</td></tr>
+<tr><td>2. 관통 개구부 금지</td><td>강성 대비 질량을 줄이면 트러스가 나오는 것이 본래 성질 (1차: 11개)</td><td><b>불가</b></td></tr>
+<tr><td>3. 빼기 방향 포켓만</td><td>빼기 방향 개념이 없어 언더컷이 자유롭게 생긴다</td><td><b>불가</b></td></tr>
+<tr><td>4. 최소 두께</td><td>필터 반경은 굵기를 대략 정할 뿐 하한이 아니다 (1차: 8 mm 미만 8.3 %)</td><td>보장 못 함</td></tr>
+</table>
+<div class="col grow" style="gap:20px">
+<div class="card gray" style="gap:8px"><p class="pill line" style="align-self:flex-start">대안 A · 미채택</p><h3>SIMP + 주조 방향 투영</h3><p class="cap">언더컷은 막지만 관통 창·갈라진 암은 못 막고, 동결된 솔버 정식화를 바꿔야 한다</p></div>
+<div class="card acc" style="gap:8px"><p class="pill acc" style="align-self:flex-start">대안 B · 채택</p><h3>높이장 형상 최적화</h3><p class="cap">제약을 형상 표현 자체에 넣는다 — 솔버 저장소는 고치지 않고 FE 모듈만 불러 씀</p></div>
+</div>
+</div>
+<p class="lead" style="margin-top:32px">지시 후 <b>13분</b> 만에 검토를 마치고 방식 전환 (01:10 지시 → 01:23 높이장 방식 착수)</p>
+<aside>2차 지시에는 "SIMP가 이 제약을 다룰 수 있는지 먼저 검토하라"는 단계가 있었습니다. AI는 코드를 직접 읽고 네 제약 중 둘은 불가, 둘은 보장 못 함으로 판단했습니다. 대안 두 개를 비교해, 위상최적화 저장소를 건드리지 않는 높이장 형상 최적화를 새로 만들기로 했습니다. 여기까지 13분이 걸렸습니다.</aside>
+</section>

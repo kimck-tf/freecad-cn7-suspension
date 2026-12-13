@@ -48,8 +48,9 @@ LH(운전석) = Y < 0, LH 하드포인트는 RH 의 Y 대칭. 조향 입력은 �
 
 - CN7 전륜 모델(형상·기구학·조향·검증·렌더·보고서)을 고치거나 다시 만들 때 → `README.md` §CN7 전륜 모델 먼저 읽기
 - 너클 경량화를 이어서 하거나 결과를 설명할 때 → `cn7_front_suspension/knuckle_opt/HANDOFF.md` 먼저 읽기
-  (첫 번째 최적화 11절, 두 번째(주조성 제약) 12절, 스크립트 표 6절·12.3절)
+  (첫 번째 최적화 11절, 두 번째(주조성 제약) 12절, 스크립트 표 6절·12.3절, 품질 검사·강도 기준선 14~15절,
+  매끈한 최종 형상: 16절 기둥 교체 B-rep 은 실패 기록, **17절 거리장 방식이 지금 할 일**)
 - 너클 경량화의 결과·한계를 인용할 때 → `cn7_front_suspension/knuckle_opt/REPORT_knuckle_lightweight.md`
-  (1~6절 첫 번째, 7절 두 번째. HTML 은 `scripts/make_report_html.py` 로 다시 만든다)
+  (1~6절 첫 번째, 7절 두 번째, 8절 선회·전후 조합 하중의 한계. HTML 은 `scripts/make_report_html.py` 로 다시 만든다)
 - 첫 번째 최적화의 계획·결정 D1~D8·초기 기록 → `cn7_front_suspension/knuckle_opt/PLAN_knuckle_lightweight.md`
 - 위상최적화 솔버 옵션·제약을 쓸 때 → `16. Topology Optimization/CLAUDE.md`

@@ -39,6 +39,21 @@ def label(k):
     return '%s %s' % (NAME[p], d)
 
 
+SB = {s['job'][:-2]: s['cases'] for s in J('fea/pipe/strength_baseline.json')['shapes']}   # 조합 하중 검증(strength_baseline.py)
+
+
+def sb_note(n):
+    """접지점 조합 하중에서의 응력비·강성비 요약 문장 (/쌍둥이)"""
+    c = SB[n]
+    rng = lambda ks, key: (min(c[k][key] for k in ks), max(c[k][key] for k in ks))
+    cor, vb = ('CORNER_2G_IN', 'CORNER_2G_OUT'), ('BUMP_3.5G', 'BRAKE_1.5G')
+    return ('타이어 접지점 하중으로 조합해 보면(단위 하중 해석 결과의 중첩, 새 해석 없음) 선회 2 g 에서 응력이 %+.0f~%+.0f %% 높고 강성비는 %.2f~%.2f 입니다. '
+            '제동 없는 전후력(휠 센터)에서는 응력 %+.0f %%, 강성비 %.2f 입니다. 수직 충격과 제동에서는 응력비 %.2f~%.2f, 강성비 %.2f~%.2f 입니다. '
+            '최적화 하중에 없던 스트럿 클램프 모멘트 경로가 물러진 결과이고, 다시 최적화하지 않고 한계로 남겼습니다(보고서 md 8절).'
+            % (tuple(100 * (v - 1) for v in rng(cor, 'stress_ratio')) + rng(cor, 'stiffness_ratio')
+               + (100 * (c['WC_FX']['stress_ratio'] - 1), c['WC_FX']['stiffness_ratio']) + rng(vb, 'stress_ratio') + rng(vb, 'stiffness_ratio')))
+
+
 # ---- 비 막대 그림 (SVG): 강성비와 응력비에 같이 쓴다
 W, LX, RX, RH, TOP = 680, 150, 640, 24, 26
 
@@ -228,6 +243,7 @@ SECOND = f'''
     <li><b>체결부 자체의 원본 벽은 판정에서 따로 셌습니다.</b> 보어 링 5 mm, 허브 볼트 보스 5.8 mm, 클램프 면판 5.5 mm 는 비설계 영역의 원본 치수라 그대로입니다.</li>
     <li><b>빼기 방향은 Y(허브 축) 하나로 정했습니다.</b> 구배, 필렛, 분할선, 코어 설계는 넣지 않았습니다. 원본 형상도 Y 방향으로는 언더컷이 있어 실제 금형 분할은 다를 수 있습니다.</li>
     <li><b>스트럿 모멘트 강성은 첫 번째와 같이 판정에서 뺐습니다.</b> 8 mm 형상에서 {', '.join('%s %.2f' % (k.split('_')[1], rc[C8][k]) for k in moms)} 입니다.</li>
+    <li><b>선회와 전후 하중에서는 원본보다 나쁩니다.</b> {sb_note(C8)}</li>
     <li><b>강도와 피로는 검토하지 않았습니다.</b> 최적 형상의 메싱은 첫 번째와 같이 gmsh 입니다.</li>
   </ol>
 </section>
@@ -475,6 +491,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
   <ol>
     <li><b>메싱 도구가 요청과 다릅니다.</b> 원본 너클의 기준 해석은 PrePoMax 로 메싱했지만, 최적 형상은 PrePoMax 메셔가 실패하거나 끝나지 않아 gmsh 로 사면체 메시를 만들었습니다. 모델 구성과 해석은 PrePoMax + CalculiX 입니다.</li>
     <li><b>스트럿 모멘트 강성이 낮아졌습니다</b> (%(mom)s). 계획에서 판정에 넣지 않기로 한 항목이고 최적화 하중에도 없었습니다.</li>
+    <li><b>선회와 전후 하중에서는 원본보다 나쁩니다.</b> %(sbnote)s</li>
     <li><b>강도와 피로는 검토하지 않았습니다.</b> 강성만 제약했습니다. %(pending)s</li>
     <li><b>양산 형상은 아닙니다.</b> 가는 막대 다발은 없어졌고 표면도 매끄러워졌지만, 주조 구배, 분할선, 필렛은 반영하지 않았습니다. CAD 재설계의 출발점입니다.</li>
   </ol>
@@ -566,7 +583,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 </body>
 </html>
 ''' % dict(second=SECOND, summary=SUMMARY, o1=tp[FIN]['new_openings'], t1=100 * th[FIN]['frac_below_8'], m1=M1, m0=M0, dm=100 * (M1 / M0 - 1), rmin=ratio[kmin], rminname=label(kmin), mom=mom, svg=SVG, stiff=stiff, cands=cands, clear=clear, stress=STRESS,
-           col6=COL6, mesh3=MESH3, mold=M_OLD, margin=100 * (ratio[kmin] - 1), dmass=1000 * (M1 - M_OLD),
+           col6=COL6, mesh3=MESH3, sbnote=sb_note(FIN), mold=M_OLD, margin=100 * (ratio[kmin] - 1), dmass=1000 * (M1 - M_OLD),
            pending=(('같은 단위 하중에서 타이로드 케이스의 응력이 %+.0f~%+.0f %% 올랐고, 나머지 병진 케이스는 %+.0f~%+.0f %% 범위입니다.' % (TRE_LO, TRE_HI, OTH_LO, OTH_HI))
                     if st else '채택 형상의 응력 비교는 PC 메모리 부족으로 해석이 중단돼 아직 없습니다.'),
            img1=img('geom/pipe/render_%s.png' % FIN), img2=img('geom/pipe/fcstd_%s.png' % FIN))

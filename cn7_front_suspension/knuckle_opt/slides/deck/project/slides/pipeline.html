@@ -1,0 +1,28 @@
+<section id="pipeline" lang="ko">
+<p class="eyebrow">1차 · 절차</p>
+<h2>한 사이클: 최적화 → CAD → 메시 → 해석 → 되먹임</h2>
+<div class="row" style="gap:10px;align-items:stretch">
+<div class="card rise" style="--i:1;width:0;flex:1;padding:24px 20px;gap:10px"><p class="mono" style="font-size:28px;font-weight:700;color:#A8481A">1</p><h3 style="font-size:28px">설계 공간 복셀화</h3><p class="cap">Python</p></div>
+<p class="arrow" style="font-size:32px">→</p>
+<div class="card rise" style="--i:2;width:0;flex:1;padding:24px 20px;gap:10px;border-color:#257DE0"><p class="mono" style="font-size:28px;font-weight:700;color:#A8481A">2</p><h3 style="font-size:28px">SIMP 최적화</h3><p class="cap">GPU, 160회 반복</p></div>
+<p class="arrow" style="font-size:32px">→</p>
+<div class="card rise" style="--i:3;width:0;flex:1;padding:24px 20px;gap:10px"><p class="mono" style="font-size:28px;font-weight:700;color:#A8481A">3</p><h3 style="font-size:28px">평활 등치면 재메싱</h3><p class="cap">Python, mmg</p></div>
+<p class="arrow" style="font-size:32px">→</p>
+<div class="card rise" style="--i:4;width:0;flex:1;padding:24px 20px;gap:10px"><p class="mono" style="font-size:28px;font-weight:700;color:#A8481A">4</p><h3 style="font-size:28px">솔리드 + 체결부 가공</h3><p class="cap">FreeCAD → STEP</p></div>
+<p class="arrow" style="font-size:32px">→</p>
+<div class="card rise" style="--i:5;width:0;flex:1;padding:24px 20px;gap:10px"><p class="mono" style="font-size:28px;font-weight:700;color:#A8481A">5</p><h3 style="font-size:28px">2차 사면체 메시</h3><p class="cap">gmsh</p></div>
+<p class="arrow" style="font-size:32px">→</p>
+<div class="card rise" style="--i:6;width:0;flex:1;padding:24px 20px;gap:10px"><p class="mono" style="font-size:28px;font-weight:700;color:#A8481A">6</p><h3 style="font-size:28px">18 스텝 정적 해석</h3><p class="cap">PrePoMax + CalculiX</p></div>
+<p class="arrow" style="font-size:32px">→</p>
+<div class="card acc rise" style="--i:7;width:0;flex:1;padding:24px 20px;gap:10px"><p class="mono" style="font-size:28px;font-weight:700;color:#A8481A">7</p><h3 style="font-size:28px">강성비 판정</h3><p class="cap">15개 ≥ 1.000?</p></div>
+</div>
+<div class="row center fade" style="--i:8;gap:24px;margin-top:24px;padding:24px 32px;border:2px dashed #E8692E;border-radius:16px">
+<p class="mono" style="font-size:48px;color:#C4541F;line-height:1">↺</p>
+<p class="lead"><b>미달이면 2로:</b> 케이스별 보정계수(복셀 예측 ÷ CalculiX 결과)를 가중치에 되먹여 다시 최적화</p>
+</div>
+<div class="row" style="gap:32px;margin-top:24px">
+<div class="card grow" style="width:0"><h3>기준 '쌍둥이'</h3><p>원본 너클도 3~6을 똑같이 통과시켜 비교 — 재구성 오차가 판정에 섞이지 않게</p></div>
+<div class="card grow" style="width:0"><h3>사이클 1회</h3><p>SIMP 1회 약 70분, 재구성·메시·해석은 형상당 10분 안팎 — 사람 손을 거치지 않고 연속 실행</p></div>
+</div>
+<aside>이 그림이 이번 작업의 핵심 루프입니다. 위상최적화 결과는 복셀이라 바로 해석할 수 없습니다. 그래서 매끈한 표면으로 다시 만들고, FreeCAD에서 솔리드로 바꾼 뒤 체결부를 원본 치수로 가공하고, 메시를 만들어 CalculiX로 검증합니다. 검증에서 미달이 나오면 보정계수를 되먹여 다시 최적화합니다. 비교 기준은 원본을 같은 경로로 통과시킨 쌍둥이 형상이라, 재구성 과정의 오차가 판정을 흐리지 않습니다.</aside>
+</section>

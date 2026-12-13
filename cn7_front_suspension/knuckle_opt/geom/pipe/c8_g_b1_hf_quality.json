@@ -23,24 +23,13 @@
    "BSplineSurface": 2
   },
   "n_edges": 6,
-  "n_machined": 3,
-  "n_cast": 1
+  "n_machined": 1,
+  "n_cast": 3
  },
  "continuity": {
   "n_shared_edges": 4,
   "n_nonmanifold_edges": 0,
   "cast_cast": {
-   "n": 0,
-   "length": 0.0,
-   "g1_n": 0,
-   "g1_len": 0.0,
-   "soft_n": 0,
-   "sharp_n": 0,
-   "sharp_len": 0.0,
-   "angle_p50": null,
-   "angle_max": null
-  },
-  "cast_machined": {
    "n": 2,
    "length": 2836.1693696700813,
    "g1_n": 0,
@@ -51,7 +40,7 @@
    "angle_p50": 96.41588317553442,
    "angle_max": 130.76788639224188
   },
-  "machined_machined": {
+  "cast_machined": {
    "n": 2,
    "length": 903.7041388921205,
    "g1_n": 0,
@@ -61,6 +50,17 @@
    "sharp_len": 903.7041388921205,
    "angle_p50": 109.85370480402632,
    "angle_max": 118.90631556897578
+  },
+  "machined_machined": {
+   "n": 0,
+   "length": 0.0,
+   "g1_n": 0,
+   "g1_len": 0.0,
+   "soft_n": 0,
+   "sharp_n": 0,
+   "sharp_len": 0.0,
+   "angle_p50": null,
+   "angle_max": null
   }
  },
  "tessellation": {
@@ -85,27 +85,29 @@
    "<1": 0.24734649297389272,
    "<2": 0.24860578326121716
   },
-  "signed_negative_beyond_1deg_frac": 0.0014267957432617768
+  "signed_negative_beyond_1deg_frac": 0.0014267957432617768,
+  "signed_negative_beyond_5deg_frac": 7.71153301767492e-05
  },
  "curvature_radius": {
   "sampled": {
-   "n": 1160,
-   "min": 2.2329391888257653,
-   "p1": 2.8422678215133157,
-   "p5": 4.582189610097467,
-   "p50": 18.107909925557834,
-   "max": 465980111.3615414
+   "n": 47686,
+   "min": 0.29240034574651097,
+   "p1": 1.3916341852398928,
+   "p5": 2.1734467253976346,
+   "p50": 7.570057544363996,
+   "max": 381786476.245084
   },
-  "n_nonplanar_cast_faces": 1,
-  "sharp_cast_edges": 0,
-  "sharp_cast_edge_len": 0.0
+  "n_nonplanar_faces_sampled": 4,
+  "sharp_cast_edges": 2,
+  "sharp_cast_edge_len": 2836.1693696700813
  },
  "step_roundtrip": {
   "valid": true,
   "n_solids": 1,
   "faces": 4,
-  "volume_rel_diff": 0.1747411577463145,
+  "volume_rel_diff": 3.889147652436615e-06,
+  "volume_rel_diff_brep": 0.1747411577463145,
   "step_mb": 6.225275
  },
- "seconds": 318.6167104244232
+ "seconds": 1090.5380682945251
 }

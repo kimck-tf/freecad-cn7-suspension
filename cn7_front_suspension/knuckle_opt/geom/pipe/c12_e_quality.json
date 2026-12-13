@@ -11,8 +11,10 @@
  },
  "volume": {
   "volume": 627069.1232452422,
-  "mass_kg": 4.4521907750412195,
-  "area": 106756.95840925508
+  "mass_kg": 4.452382036589374,
+  "area": 106756.95840925508,
+  "volume_mesh": 627096.0614914611,
+  "mass_kg_mesh": 4.452382036589374
  },
  "faces": {
   "n": 24045,
@@ -66,6 +68,8 @@
  "tessellation": {
   "n_triangles": 44134,
   "deflection": 0.02,
+  "closed": true,
+  "components": 1,
   "cast_area": 64615.26490073665,
   "machined_area": 42140.831962580436
  },
@@ -83,11 +87,12 @@
    "<1": 0.160014850595972,
    "<2": 0.19613258166795702
   },
-  "signed_negative_beyond_1deg_frac": 0.059907353433537265
+  "signed_negative_beyond_1deg_frac": 0.059907353433537265,
+  "signed_negative_beyond_5deg_frac": 0.011247753030249148
  },
  "curvature_radius": {
   "sampled": null,
-  "n_nonplanar_cast_faces": 0,
+  "n_nonplanar_faces_sampled": 83,
   "sharp_cast_edges": 9655,
   "sharp_cast_edge_len": 26278.93372403793
  },
@@ -95,8 +100,9 @@
   "valid": true,
   "n_solids": 1,
   "faces": 24045,
-  "volume_rel_diff": 2.203590087175401e-10,
+  "volume_rel_diff": 3.3012558957351547e-07,
+  "volume_rel_diff_brep": 2.203590087175401e-10,
   "step_mb": 27.966186
  },
- "seconds": 30.70752453804016
+ "seconds": 143.2464301586151
 }

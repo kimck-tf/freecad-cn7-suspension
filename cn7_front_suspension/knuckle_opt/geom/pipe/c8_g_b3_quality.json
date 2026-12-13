@@ -29,17 +29,17 @@
   "n_cast": 25588
  },
  "continuity": {
-  "n_shared_edges": 46009,
-  "n_nonmanifold_edges": 0,
+  "n_shared_edges": 46007,
+  "n_nonmanifold_edges": 1,
   "cast_cast": {
-   "n": 37909,
-   "length": 96135.57848052561,
+   "n": 37908,
+   "length": 96134.32159591086,
    "g1_n": 2780,
    "g1_len": 7113.4855310300045,
-   "soft_n": 22669,
+   "soft_n": 22668,
    "sharp_n": 12460,
    "sharp_len": 32243.901455171155,
-   "angle_p50": 5.837946286559122,
+   "angle_p50": 5.837663097157557,
    "angle_max": 114.13737857412146
   },
   "cast_machined": {
@@ -54,14 +54,14 @@
    "angle_max": 153.62137562492074
   },
   "machined_machined": {
-   "n": 6652,
-   "length": 11444.450735512211,
+   "n": 6651,
+   "length": 11443.807659956587,
    "g1_n": 432,
    "g1_len": 1514.1461297437681,
    "soft_n": 2702,
-   "sharp_n": 3518,
-   "sharp_len": 5253.403659976645,
-   "angle_p50": 11.318763680628905,
+   "sharp_n": 3517,
+   "sharp_len": 5252.760584421019,
+   "angle_p50": 11.316060990918938,
    "angle_max": 148.80338551945692
   }
  },
@@ -87,11 +87,12 @@
    "<1": 0.1818177161340322,
    "<2": 0.2018934873111041
   },
-  "signed_negative_beyond_1deg_frac": 0.08285073845736417
+  "signed_negative_beyond_1deg_frac": 0.08285073845736417,
+  "signed_negative_beyond_5deg_frac": 0.015222000378405919
  },
  "curvature_radius": {
   "sampled": null,
-  "n_nonplanar_cast_faces": 0,
+  "n_nonplanar_faces_sampled": 92,
   "sharp_cast_edges": 12460,
   "sharp_cast_edge_len": 32243.901455171155
  },
@@ -99,8 +100,9 @@
   "valid": true,
   "n_solids": 1,
   "faces": 28957,
-  "volume_rel_diff": 1.2856416504922933e-09,
+  "volume_rel_diff": 1.0066606692515076e-07,
+  "volume_rel_diff_brep": 1.2856416504922933e-09,
   "step_mb": 33.464668
  },
- "seconds": 39.71335244178772
+ "seconds": 194.0626678466797
 }

@@ -1,0 +1,20 @@
+<section id="problem" lang="ko">
+<p class="eyebrow">1차 · 문제 정의</p>
+<h2>15개 입력점 강성을 지키면서 질량 최소화</h2>
+<div class="row" style="gap:48px">
+<div class="col" style="width:900px;gap:16px">
+<img class="shot" src="/_blob/a85aafc94c363a252e6241bea88f5643" alt="PrePoMax 해석 모델: 하중점 5개(RP)와 강체 연결, 허브 체결부 고정" style="width:900px;height:441px;object-fit:contain">
+<p class="cap">PrePoMax 해석 모델 (다시 구동해 캡처) — 노랑: 입력점 기준점(RP)과 강체 연결, 초록: 허브 체결부 고정</p>
+</div>
+<table class="kv grow">
+<tr><td>목적</td><td>질량 최소화</td></tr>
+<tr><td>제약</td><td>입력점 5곳 × X·Y·Z = 강성 15개, 모두 원본 이상</td></tr>
+<tr><td>입력점</td><td>스트럿 클램프, 하부 볼조인트, 타이로드 엔드, 캘리퍼 러그 상·하</td></tr>
+<tr><td>하중</td><td>각 1000 N, k = F / u</td></tr>
+<tr><td>구속</td><td>허브 베어링 체결부 고정</td></tr>
+<tr><td>재료</td><td>구상흑연주철 E 169 GPa, ν 0.275</td></tr>
+<tr><td>보존</td><td>볼트·테이퍼 구멍, 장착면 = 원본 CAD 면</td></tr>
+</table>
+</div>
+<aside>사람의 지시를 AI가 해석 가능한 문제로 옮긴 것입니다. 입력점 다섯 곳에 세 방향 하중을 각각 걸어 강성 15개를 정의했고, 모두 원본 이상이어야 합격입니다. 스트럿 모멘트 세 개도 계산했지만 판정에서는 뺐습니다. 이 점은 고찰에서 다시 다룹니다.</aside>
+</section>

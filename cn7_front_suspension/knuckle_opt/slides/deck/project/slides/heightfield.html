@@ -1,0 +1,19 @@
+<section id="heightfield" lang="ko">
+<p class="eyebrow">2차 · 높이장 매개변수화</p>
+<h2>제약을 '형상을 표현하는 방식'에 넣는다</h2>
+<p class="lead" style="margin:-16px 0 28px 0">금형 빼기 방향 Y(허브 축)의 기둥마다 살은 <b>한 구간</b> — 변수는 중간 웹 위·아래로 쌓는 높이 둘 (약 9,700개)</p>
+<div class="row" style="gap:40px">
+<div class="col" style="width:900px;gap:12px">
+<img class="shot" src="/_blob/06137f0a0d954b2b8df7fb2ca8928981" alt="8 mm 안의 윤곽 지도와 Y 방향 두께 지도" style="width:900px;height:477px;object-fit:contain">
+<p class="cap"><span class="chip" style="background:#9467BD"></span>뼈대 <span class="chip" style="background:#D62728;margin-left:16px"></span>원본과 겹친 살 <span class="chip" style="background:#FF7F0E;margin-left:16px"></span>깎인 곳 <span class="chip" style="background:#2CA02C;margin-left:16px"></span>새로 붙은 곳</p>
+</div>
+<table class="kv grow">
+<tr><td>제약 1</td><td>기둥마다 살 한 구간, 웹은 늘 남김 → <b>공동이 생길 수 없다</b></td></tr>
+<tr><td>제약 2</td><td>윤곽 = 이어진 뼈대에서 자라는 폭 → <b>끊김·갈라짐 없음</b></td></tr>
+<tr><td>제약 3</td><td>포켓은 ±Y로만 열림 → <b>언더컷 없음</b></td></tr>
+<tr><td>제약 4</td><td>열림 연산(7.5 mm 원판) + 웹 두께 하한</td></tr>
+<tr><td>풀이</td><td>체적 최소, 강성 15개 제약, MMA. FE·민감도는 기존 모듈 재사용</td></tr>
+</table>
+</div>
+<aside>핵심 아이디어는 제약을 벌칙으로 거는 대신 형상을 표현하는 방식에 넣는 것입니다. 허브 축 방향 기둥마다 살을 한 구간만 허용하면 내부 공동과 언더컷이 원리적으로 생기지 않습니다. 윤곽은 체결부와 원본 암 중심선을 이은 뼈대에서 폭이 자라는 식이라 암이 끊기거나 갈라지지 않습니다. 왼쪽 지도의 보라색이 뼈대입니다.</aside>
+</section>

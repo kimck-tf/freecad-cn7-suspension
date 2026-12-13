@@ -1,0 +1,16 @@
+{
+ "source": "to/runs/c8_g",
+ "offset": 0.75,
+ "hs": 0.75,
+ "sigma_xz": 4.0,
+ "sigma_y": 1.5,
+ "r": 4.0,
+ "level": 0.4713588214479387,
+ "volume": 601541.7993345124,
+ "mass_kg": 4.270946775275038,
+ "watertight": true,
+ "faces": 518220,
+ "n_bodies": 1,
+ "volume_base_cad": 666336.9855179285,
+ "seconds": 184.74346899986267
+}

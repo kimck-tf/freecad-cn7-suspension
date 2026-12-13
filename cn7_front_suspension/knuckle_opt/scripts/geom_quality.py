@@ -8,10 +8,14 @@
             GQ_ROUNDTRIP=0 이면 STEP 왕복(10번)을 건너뛴다
 
   면 분류: 면(또는 테셀레이션 삼각형)의 대표점이 가공 공구(tools.json) 안 또는 0.5 mm 안이면 '가공면', 나머지는 '주조면'.
+           대각 20 mm 넘는 면은 UV 7×7 격자점의 과반으로 정한다(면 몇 장짜리 NURBS 몸통에서 한 점 분류는 면 전체를 가공면으로 만든다).
   5번 연속성: 두 면이 공유하는 모서리마다 3점에서 양쪽 면의 바깥 법선 사이 각. 0.5° 미만 = G1, 10° 초과 = 날카로운 모서리.
   7번 구배: 주조면 삼각형의 법선 n 과 빼기 방향 Y 사이 — 구배각 = asin(|n·ŷ|) (벽이 Y 와 평행하면 0°).
            GQ_FIELDS 가 있으면 부호 = sign(y − y_p)·(n·ŷ) — 음수는 분할면에서 빠지지 않는 면(언더컷 쪽).
-  8번 곡률 반경: 주조면 가운데 평면이 아닌 면의 UV 격자 표본에서 1/max|κ| (평면 패싯의 꺾임은 5번의 날카로운 모서리로 센다).
+           패싯 형상에서는 구배 0° 인 수직 벽의 삼각형 법선이 ± 로 흩어져 '< 0°'·'< −1°' 비율의 대부분이 잡음이다 — 실제 언더컷 후보는 '< −5°' 로 본다.
+  8번 곡률 반경: 평면이 아닌 면의 UV 격자 표본(약 1 mm 간격, 면당 최대 300²) 가운데 주조면 위의 점에서 1/max|κ|
+           (표본점마다 가공면 여부를 가린다. 평면 패싯의 꺾임은 5번의 날카로운 모서리로 센다).
+  10번 STEP 왕복: 체적은 같은 조건의 테셀레이션 체적끼리 비교한다(B-spline 면이 많으면 Shape.Volume 이 틀려 가짜 차이가 난다).
 """
 import json
 import math
@@ -88,14 +92,20 @@ info['volume'] = dict(volume=sol.Volume, mass_kg=sol.Volume * RHO * 1e3, area=so
 info['faces'] = dict(n=len(FACES), kinds=kinds, n_edges=len(sol.Edges))
 log('valid %s  V %.0f  faces %d' % (info['valid']['isValid'], sol.Volume, len(sol.Faces)))
 
-# --- 면 분류(가공면 / 주조면): 면 위의 한 점(UV 중앙이 면 밖이면 첫 모서리 중점)
-fpt = []
-for f in FACES:
+# --- 면 분류(가공면 / 주조면): 면 위의 한 점(UV 중앙이 면 밖이면 첫 모서리 중점), 대각 20 mm 넘는 면은 UV 7×7 격자점의 과반
+fpt, fidx = [], []
+for fi, f in enumerate(FACES):
     u0, u1, v0, v1 = f.ParameterRange
-    um, vm = 0.5 * (u0 + u1), 0.5 * (v0 + v1)
-    p = f.valueAt(um, vm) if f.isPartOfDomain(um, vm) else f.Edges[0].valueAt(0.5 * sum(f.Edges[0].ParameterRange))
-    fpt.append((p.x, p.y, p.z))
-machined = tools_sdf(np.asarray(fpt)) > -0.5
+    q = []
+    if f.BoundBox.DiagonalLength > 20.0:
+        q = [f.valueAt(u, v) for u in np.linspace(u0, u1, 9)[1:-1] for v in np.linspace(v0, v1, 9)[1:-1] if f.isPartOfDomain(u, v)]
+    if not q:
+        um, vm = 0.5 * (u0 + u1), 0.5 * (v0 + v1)
+        q = [f.valueAt(um, vm) if f.isPartOfDomain(um, vm) else f.Edges[0].valueAt(0.5 * sum(f.Edges[0].ParameterRange))]
+    fpt += [(p.x, p.y, p.z) for p in q]
+    fidx += [fi] * len(q)
+fidx = np.asarray(fidx)
+machined = np.bincount(fidx, weights=tools_sdf(np.asarray(fpt)) > -0.5, minlength=len(FACES)) > 0.5 * np.bincount(fidx, minlength=len(FACES))
 info['faces'].update(n_machined=int(machined.sum()), n_cast=int((~machined).sum()))
 
 # --- 5. 면 사이 연속성
@@ -178,16 +188,18 @@ if fields:
     ds = np.degrees(np.arcsin(np.clip(s, -1.0, 1.0)))
     draft['signed_area_frac'] = {'<%g' % th: float(w[ds < th].sum() / Ac) for th in (0.0, 0.5, 1.0, 2.0)}
     draft['signed_negative_beyond_1deg_frac'] = float(w[ds < -1.0].sum() / Ac)
+    draft['signed_negative_beyond_5deg_frac'] = float(w[ds < -5.0].sum() / Ac)   # 패싯 잡음을 넘는 실제 언더컷 후보
 info['draft'] = draft
 log('draft: unsigned <1deg area %.1f %%' % (100 * draft['unsigned_area_frac']['<1']))
 
-# --- 8. 곡률 반경(주조면 중 평면이 아닌 면)
-rad = []
-for f, m in zip(FACES, machined):
-    if m or isinstance(f.Surface, Part.Plane):
+# --- 8. 곡률 반경(평면이 아닌 면의 표본점 가운데 주조면 위의 것 — 면 단위 분류는 큰 면에서 틀리므로 점마다 가린다)
+rad, rpt, nfc = [], [], 0
+for f in FACES:
+    if isinstance(f.Surface, Part.Plane):
         continue
     u0, u1, v0_, v1_ = f.ParameterRange
-    n = int(np.clip(math.sqrt(abs(f.Area)) / 2.0, 6, 80))          # B-spline 면은 Area 가 음수로 나오기도 한다
+    n = int(np.clip(f.BoundBox.DiagonalLength / 1.0, 6, 300))      # 약 1 mm 간격(면 넓이 Area 는 B-spline 면에서 음수로도 나와 쓰지 않는다)
+    n0 = len(rad)
     for u in np.linspace(u0, u1, n):
         for v in np.linspace(v0_, v1_, n):
             if not f.isPartOfDomain(u, v):
@@ -196,10 +208,14 @@ for f, m in zip(FACES, machined):
                 k = max(abs(x) for x in f.curvatureAt(u, v))
             except Exception:
                 continue
+            p = f.valueAt(u, v)
+            rpt.append((p.x, p.y, p.z))
             rad.append(1.0 / k if k > 1e-12 else 1e12)
-info['curvature_radius'] = dict(sampled=stats(rad), n_nonplanar_cast_faces=int(sum(1 for f, m in zip(FACES, machined) if not m and not isinstance(f.Surface, Part.Plane))),
+    nfc += len(rad) > n0
+rad = np.asarray(rad)[tools_sdf(np.asarray(rpt)) <= -0.5] if rad else rad
+info['curvature_radius'] = dict(sampled=stats(rad), n_nonplanar_faces_sampled=nfc,
                                 sharp_cast_edges=cont['cast_cast']['sharp_n'], sharp_cast_edge_len=cont['cast_cast']['sharp_len'])
-log('curvature samples %d' % len(rad))
+log('curvature samples on cast surface %d (non-planar faces %d)' % (len(rad), nfc))
 
 # --- 10. STEP 왕복
 if os.environ.get('GQ_ROUNDTRIP', '1') != '0':
@@ -207,8 +223,12 @@ if os.environ.get('GQ_ROUNDTRIP', '1') != '0':
     sol.exportStep(tmp)
     r = Part.read(tmp)
     rs = max(r.Solids, key=lambda q: q.Volume) if r.Solids else r
+    pr, tr = MeshPart.meshFromShape(Shape=rs, LinearDeflection=0.02, AngularDeflection=math.radians(5.0), Relative=False).Topology   # 위 테셀레이션과 같은 조건·같은 식
+    Pr, Tr = np.asarray([(p.x, p.y, p.z) for p in pr]), np.asarray(tr, int)
+    vr = abs(np.einsum('ij,ij->i', Pr[Tr[:, 0]], np.cross(Pr[Tr[:, 1]], Pr[Tr[:, 2]])).sum()) / 6.0
     info['step_roundtrip'] = dict(valid=bool(r.isValid()), n_solids=len(r.Solids), faces=len(rs.Faces),
-                                  volume_rel_diff=float(abs(rs.Volume - sol.Volume) / sol.Volume), step_mb=os.path.getsize(tmp) / 1e6)
+                                  volume_rel_diff=float(abs(vr - vol_mesh) / vol_mesh), volume_rel_diff_brep=float(abs(rs.Volume - sol.Volume) / abs(sol.Volume)),
+                                  step_mb=os.path.getsize(tmp) / 1e6)
     os.remove(tmp)
     log('roundtrip: %s' % info['step_roundtrip'])
 

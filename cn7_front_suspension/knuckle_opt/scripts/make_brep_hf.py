@@ -5,11 +5,12 @@
   1) 높이장 top·bot: 윤곽 밖은 조화 연장 → 칸 안 일정값으로 UPF 배 올림 → 가우스 σ = SIGF → top + OFF, bot − OFF.
      단차(이웃 기둥 높이 차, 최대 55 mm)는 벽 대신 σ 폭의 가파른 경사가 된다 — c8_g 자체가 σ 2 mm 3D 평활의 등치면이라 같은 성질.
      (단차마다 면을 나누는 방식은 성분 몸통 합집합이 0.1 mm 급 모서리와 삼각화 안 되는 면을 만들어 버렸다 — HANDOFF 14절)
-  2) 면: top·bot 각각 scipy 3차 보간 스플라인 하나 → 극점을 Greville 점 (x, y, z) 에 놓아 Part.BSplineSurface
+  2) 면: top·bot 각각 3차 B-spline 하나(기본은 매듭 간격 HF_KS 의 최소제곱, HF_KS 가 고운 격자 간격 이하면 보간) → 극점을 Greville 점 (x, y, z) 에 놓아 Part.BSplineSurface
      (y = f(x, z) 를 정확히 나타낸다, 축 순환 불필요).
   3) 높이장 몸통 = 윤곽 기둥 − (top 면 위) − (bot 면 아래). 윤곽 기둥: 칸 마스크를 0.5 mm 로 올려 σ = SIGO 로 흐린 뒤
      OFF 만큼 바깥 등치선 → 주기 B-spline 곡선 → Y 로 돌출.
   4) 원본 너클 ∩ 체결부 유지 영역 nondesign_prims(keep) — make_shape 의 fKeep 과 같은 정의의 해석적 솔리드.
+     (지금의 B3 사슬은 이 솔리드를 쓰지 않는다 — B-rep 불리언 재시험용으로 내보낸다, HANDOFF 15.4절)
   5) 내보내기: <OUT>_hf.brep/.step(높이장 NURBS 몸통), <OUT>_hf.stl(그 테셀레이션), <OUT>_keep.brep(원본 ∩ 유지 영역), <OUT>_hf.json.
      높이장 몸통 ∪ 유지 영역과 가공 절삭은 OCC 불리언이 실패해 경로 B3 로 한다(KN_FT_MESH=<OUT>_hf.stl bash scripts/cast_geom.sh … — make_shape.py 가 설계 살만 이 몸통으로 바꾼다).
   make_shape 의 허용 공간 자르기·가는 살 제거·가공 여유(STOCK)는 하지 않는다(틈·두께는 따로 실측).

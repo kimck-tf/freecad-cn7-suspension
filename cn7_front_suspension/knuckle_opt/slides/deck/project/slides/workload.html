@@ -1,0 +1,22 @@
+<section id="workload" lang="ko">
+<p class="eyebrow">자동화 작업량</p>
+<h2>AI가 돌린 일의 양</h2>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+<div class="tile rise" style="--i:1"><p class="n acc">666</p><p class="l">정적 해석</p><p class="s">CalculiX 37회 × 18 스텝, 계산 4.5 h</p></div>
+<div class="tile rise" style="--i:2"><p class="n acc">3,638</p><p class="l">GPU 최적화 반복</p><p class="s">SIMP 1,600 + 주조 형상 2,038, 계산 10.1 h</p></div>
+<div class="tile rise" style="--i:3"><p class="n">40</p><p class="l">헤드리스 PrePoMax 세션</p><p class="s">해석 모델 자동 구성</p></div>
+<div class="tile rise" style="--i:4"><p class="n">29</p><p class="l">gmsh 메시</p><p class="s">2차 사면체, 최대 150만 방정식</p></div>
+<div class="tile rise" style="--i:5"><p class="n">27</p><p class="l">솔리드 재구성</p><p class="s">등치면 → FreeCAD 솔리드 → STEP</p></div>
+<div class="tile rise" style="--i:6"><p class="n">12</p><p class="l">보정 되먹임</p><p class="s">CalculiX 결과 → 최적화 가중치</p></div>
+<div class="tile rise" style="--i:7"><p class="n">16 · 6</p><p class="l">주조성 실측 · 간섭 검사</p><p class="s">간섭: 부품 23개 × 조향 37자세</p></div>
+<div class="tile rise" style="--i:8"><p class="n">865</p><p class="l">회귀 테스트</p><p class="s">솔버 확장 검증 (840 + GPU 25)</p></div>
+</div>
+<div class="row fade" style="--i:9;gap:56px;margin-top:20px;padding:24px 32px;background:#13202F;border-radius:16px">
+<p style="color:#F5F5F0;font-size:28px"><b>사람 입력 23회</b></p>
+<p style="color:#F5F5F0;font-size:28px"><b>AI 응답 703회</b></p>
+<p style="color:#F5F5F0;font-size:28px"><b>도구 호출 835회</b></p>
+<p style="color:#F5F5F0;font-size:28px"><b>백그라운드 장시간 작업 50건</b></p>
+</div>
+<p class="cap" style="margin-top:8px">결과 폴더와 대화 기록에서 집계. 발표 자료 제작은 제외.</p>
+<aside>이 숫자들은 결과 폴더와 대화 기록에서 자동으로 집계했습니다. 정적 해석 666번, GPU 최적화 반복 3,600여 번을 사람이 직접 설정하고 돌렸다면 해석 설정만으로도 상당한 시간이 들었을 것입니다. 사람이 친 입력은 23번입니다.</aside>
+</section>

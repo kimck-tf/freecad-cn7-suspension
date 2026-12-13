@@ -1,0 +1,31 @@
+<section id="tldr" lang="ko">
+<p class="eyebrow">한 장 요약</p>
+<h2>사람은 목표와 제약을 정하고, AI가 CAE 사이클을 돌렸다</h2>
+<div class="row" style="gap:32px">
+<div class="card blue grow rise" style="--i:1;gap:8px;width:0">
+<img src="/_blob/7443701b31e0cc9a9272a1be000e9375" alt="1차 SIMP 위상최적화 형상" style="height:250px;object-fit:contain">
+<p class="big blue" style="font-size:80px">−31%</p>
+<p class="lead" style="font-size:28px">1차 SIMP · 4.709 → 3.245 kg</p>
+<p class="cap">가장 가볍지만 관통 개구부 11개 — 주조품으로는 곤란</p>
+</div>
+<div class="card acc grow rise" style="--i:2;gap:8px;width:0">
+<img src="/_blob/22516771718a95cf7c7346bf1495a035" alt="2차 주조성 제약 최적화 형상(최소 두께 8 mm)" style="height:250px;object-fit:contain">
+<p class="big acc" style="font-size:80px">−10%</p>
+<p class="lead" style="font-size:28px">2차 주조성 제약 · 4.227 kg</p>
+<p class="cap">단일 중실체, 개구부 0, 최소 두께 8 mm</p>
+</div>
+<div class="card gray grow rise" style="--i:3;gap:8px;width:0">
+<img src="/_blob/888d62a28e1a205ab1eab01502f82d18" alt="원본 너클 형상" style="height:250px;object-fit:contain">
+<p class="big" style="font-size:80px">15/15</p>
+<p class="lead" style="font-size:28px">입력점 강성 유지</p>
+<p class="cap">두 결과 모두 원본 이상 (최소 강성비 1.059 / 1.026)</p>
+</div>
+</div>
+<div class="row fade" style="--i:4;gap:56px;margin-top:32px;padding:24px 32px;background:#13202F;border-radius:16px">
+<p style="color:#F5F5F0;font-size:28px"><b>사람 입력 23회</b> <span style="color:#9FB0C2">(과제 지시 2건)</span></p>
+<p style="color:#F5F5F0;font-size:28px"><b>AI 도구 호출 835회</b></p>
+<p style="color:#F5F5F0;font-size:28px"><b>정적 해석 666회</b></p>
+<p style="color:#F5F5F0;font-size:28px"><b>GPU 최적화 반복 3,638회</b></p>
+</div>
+<aside>세 숫자로 요약하면 −31 %, −10 %, 15/15입니다. 1차는 제약 없이 가장 가벼운 형상을 찾았고, 2차는 주조로 만들 수 있게 제약을 걸었습니다. 두 결과 모두 15개 입력점 강성은 원본 이상입니다. 아래 띠는 작업량입니다. 사람 입력 23회 가운데 과제를 정의한 지시는 2건이고, 나머지는 질문·승인·커밋 지시였습니다.</aside>
+</section>

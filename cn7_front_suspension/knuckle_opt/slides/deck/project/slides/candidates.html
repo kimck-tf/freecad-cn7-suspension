@@ -1,0 +1,16 @@
+<section id="candidates" lang="ko">
+<p class="eyebrow">반복 개선</p>
+<h2>후보 20개를 거쳐 채택: 미달이면 보정해서 다시</h2>
+<div class="row" style="gap:48px">
+<img src="/_blob/e5b774db488e0959c710fa6a7e15d2f6" alt="후보 20개의 질량과 최소 강성비 산점도. 1.0 아래는 불합격, 별표가 채택 형상" style="width:1000px;height:661px;object-fit:contain">
+<div class="col grow" style="gap:24px;justify-content:center">
+<ul class="pts">
+<li>후보마다 CAD 재구성 → CalculiX 18 스텝으로 판정 (4 mm 메시)</li>
+<li>복셀 모델은 실제 형상보다 강성을 낮게 본다 (2차 8 mm 안에서 10~36 %)</li>
+<li>케이스별 보정계수 = 복셀 강성비 ÷ CalculiX 강성비 × 1.02 를 되먹여 재최적화</li>
+<li>되먹임 12회, 솔리드 재구성 27회 — 판정과 재시도는 AI가 스스로 결정</li>
+</ul>
+</div>
+</div>
+<aside>점 하나가 CAD까지 만들어 해석한 후보 하나입니다. 1.0 아래 붉은 영역은 강성 미달입니다. 미달이 나오면 AI가 어느 케이스가 얼마나 모자랐는지 보고 그 케이스의 가중치를 올려 다시 최적화했습니다. 별표가 최종 채택안입니다.</aside>
+</section>
